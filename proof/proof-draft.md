@@ -2,7 +2,11 @@ AI draft, not yet checked by a mathematician
 
 # Signed circle weights for sum-intersecting families
 
-**Private computer-assisted proof candidate for Berger and Mani, Conjecture 1.2.** This draft gives a proposed proof for every n using exact external arithmetic. The calculation through n equal to 50 is supplemented by bounds independent of n in every degree. The external verifiers and the correspondence between their inputs and the mathematical case splits are part of the argument. No Lean proof has been checked, and no claim of priority is made.
+**Private computer-assisted proof candidate · 14 December 2026 · run 12m.** The proposed argument covers all natural numbers n. Its external checks cover 71, 105, 148 and 201 normalized profiles in degrees six, seven, eight and nine respectively. The finite computation through n = 50 is a separate check. The conclusion depends on both the mathematical case splits and the exact certificate programs. No priority claim is made.
+
+**Verification status.** Lean has checked the conditional reduction `BergerMani.remaining` in the [local checkpoint](../../notes/arxiv-2304.14167.lean). Its hypotheses still require the primitive grid score inequalities in degrees 3–13 and the degree-14 energy bound. The conjecture has no complete Lean proof here. The [private audit](arxiv-2304.14167-audit.md) records which checks have been repeated independently, including the first-loss rule for degree nine, profile 612, list 119.
+
+**Reproduction.** The [consolidated replay guide](../../notes/arxiv-2304.14167/REPLAY.md) gives the eleven archives in order, the build steps, the numerical checks and the expected inventories. The [SHA-256 manifest](../../notes/arxiv-2304.14167/r12/SHA256SUMS) identifies this draft, the guide, the archives and the conditional Lean checkpoint. Stage counts in the body describe progress at the time of each calculation. The final counts appear above and in the closing inventory.
 
 ## Problem and source
 
@@ -9807,6 +9811,6 @@ The profile calculations at degrees six through nine now exhaust the normalized 
 
 ### Verification and scope
 
-Extract all overlays before starting. Before HOW10.md run `bash r12/imports.sh` to build the additional import dependencies listed in HOW12.md. Use REPLAY.md from run4d including its Run four section, ADDENDUM.md from run4e-addendum and the successive HOW files, ending with HOW12.md. Each later run overlays the preceding files. Multiple archives with the same run number are alternative snapshots, so only the named one for that run is needed apart from explicitly named addenda. The argument uses exact checks of supplied data. Optimizer histories, floating-point diagnostics and samples of individual cells are not substitutes for the exhaustive upper bounds.
+Use the [consolidated replay guide](../../notes/arxiv-2304.14167/REPLAY.md) outside the extraction directory. The file of the same name inside run4d covers only the first stage. Extract all eleven archives before building the libraries, including the sources restored in run12m. The argument uses exact checks of supplied data. Optimizer histories, floating-point diagnostics and samples of individual cells are not substitutes for the exhaustive upper bounds.
 
 The conclusion depends on the correctness of the mathematical reductions and of these external verifiers. The calculation establishes no general assertion that a stronger distribution of sum-free sets exists, and no uniqueness classification for extremal families. This is a private AI draft awaiting human review and formal verification.
