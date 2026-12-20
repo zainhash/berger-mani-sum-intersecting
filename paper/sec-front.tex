@@ -1,0 +1,143 @@
+\section{Introduction}\label{sec:intro}
+
+A family $\F$ of subsets of $[n]=\{1,\dots,n\}$ is \emph{sum-intersecting} if for all $A,B\in\F$, with $A=B$ allowed, there are $x,y,z\in A\cap B$ with $x+y=z$, where $x=y$ is allowed. Berger and Mani~\cite{BM} introduced these families as an additive analogue of intersecting families. They proved that every sum-intersecting family satisfies $|\F|\le 0.32\cdot 2^{n}$, and conjectured the optimal bound.
+
+\begin{theorem}[Berger--Mani Conjecture 1.2]\label{thm:main}
+For every $n\ge 0$, every sum-intersecting family $\F\subseteq 2^{[n]}$ satisfies $4|\F|\le 2^{n}$.
+\end{theorem}
+
+The bound is attained for every $n\ge2$ by the family of all supersets of $\{1,2\}$, which is sum-intersecting because $1+1=2$. In this paper we prove Theorem~\ref{thm:main}. The proof is computer-assisted.
+
+\subsection{Strategy}
+We follow the signed Fourier method of Berger and Mani. For $t$ uniform in $[0,1)$ the set
+\[
+S(t)=\{x\in[n]:\{xt\}\in[1/3,2/3)\}
+\]
+is sum-free. For any real function $h$ on finite sets of positive integers, the sum-intersecting property forces a cancellation identity in the Walsh--Fourier expansion of $\mathbf 1_{\F}$ (Lemma~\ref{lem:fourier}). If the averaged multiplier
+\[
+L(T)=1+(-1)^{|T|}\,\E_t\,h\bigl(T\cap S(t)\bigr)
+\]
+satisfies $L(\varnothing)=4$ and $L(T)\ge0$ for all nonempty $T$, then $4|\F|\le 2^n$. Berger and Mani's bound comes from simple choices of $h$. To reach the sharp constant we construct an explicit $h$ supported on sets of size at most three (Section~\ref{sec:multiplier}). The idea of weighting a pair by its reduced ratio is due to \texttt{@brennanmceachran}~\cite{LTS}. We then prove
+\begin{equation}\label{eq:goal}
+L(T)\ge 0\qquad\text{for every nonempty finite set $T$ of positive integers.}
+\end{equation}
+Since $h$ is invariant under dilation, so is $L$, and $L$ does not depend on $n$. We organise the proof by the \emph{degree} $k=|T|$.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Degree $k$ & Method \\
+\midrule
+$1,2,3$ & Explicit formulas; a finite exceptional search (Section~\ref{sec:small}) \\
+$4,5$ & Case analysis with exact finite checks (Section~\ref{sec:deg45}) \\
+$6$--$9$ & $525$ profiles, each closed by an exact price certificate (Section~\ref{sec:deg69}) \\
+$10$--$13$ & Parity and divisibility profiles; three translates; energy bounds (Section~\ref{sec:deg1013}) \\
+$\ge14$ & Second-moment tail estimate (Section~\ref{sec:tail}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+As an independent consistency check, \eqref{eq:goal} is also verified exhaustively for all $T\subseteq[50]$ (Section~\ref{sec:finite}). Apart from closing one finite family of degree-four cases with entries at most $40$ (Section~\ref{sec:deg45}), it serves as an independent consistency check.
+
+\subsection{Nature of the proof}
+Every computational step reduces to integer or rational arithmetic on explicitly described finite data. Numerical optimisation is used only to \emph{find} weights and prices. Every certificate is verified independently of the optimiser. All programs, inputs and outputs are public, together with a step-by-step replay guide (Appendix~\ref{app:replay}). The argument and the certificates were produced with substantial AI assistance and then audited independently, as described in Section~\ref{sec:ai}. The reduction of Theorem~\ref{thm:main} to the numerical inequalities has been checked in Lean~4. The numerical inequalities themselves have not been formalised.
+
+\section{The Fourier reduction}\label{sec:fourier}
+
+\begin{lemma}\label{lem:sumfree}
+For every $t\in[0,1)$ the set $S(t)$ is sum-free: there are no $x,y\in S(t)$ (allowing $x=y$) with $x+y\in S(t)$.
+\end{lemma}
+\begin{proof}
+If $\{xt\},\{yt\}\in[1/3,2/3)$ then $\{xt\}+\{yt\}\in[2/3,4/3)$, so $\{(x+y)t\}\in[2/3,1)\cup[0,1/3)$.
+\end{proof}
+
+\begin{lemma}\label{lem:fourier}
+Let $h$ be a real function on finite subsets of $[n]$ with $h(\varnothing)=3$, and define $L$ as above. If $L(T)\ge 0$ for every nonempty $T\subseteq[n]$, then every sum-intersecting $\F\subseteq2^{[n]}$ satisfies $4|\F|\le 2^n$.
+\end{lemma}
+
+\begin{proof}
+Put $N=2^n$ and, for $T\subseteq[n]$, $w_T=\sum_{A\in\F}(-1)^{|A\cap T|}$. Then
+\[
+\sum_{T}w_T^2=\sum_{A,B\in\F}\ \sum_T(-1)^{|A\cap T|+|B\cap T|}=N|\F|,
+\]
+because for $A\ne B$ the inner sum vanishes. To see this, toggle a fixed point of the symmetric difference in $T$.
+
+Fix $t$ and $A,B\in\F$, allowing $A=B$. Since $A\cap B$ contains a solution of $x+y=z$ and $S(t)$ is sum-free, at least one of $x,y,z$ lies outside $S(t)$. Choose such a $u\in(A\cap B)\setminus S(t)$. The involution $T\mapsto T\triangle\{u\}$ leaves $T\cap S(t)$ unchanged. It also leaves $(-1)^{|A\cap T|+|B\cap T|}$ unchanged, since $u\in A\cap B$, and it reverses $(-1)^{|T|}$. Hence
+\[
+\sum_{T}(-1)^{|T|}\,h\bigl(T\cap S(t)\bigr)\,(-1)^{|A\cap T|+|B\cap T|}=0 .
+\]
+Summing over $A,B$ and averaging over $t$ gives $\sum_T(L(T)-1)w_T^2=0$, that is, $\sum_TL(T)w_T^2=N|\F|$. Now $L(\varnothing)=1+h(\varnothing)=4$ and $w_\varnothing=|\F|$. Dropping the nonnegative terms with $T\ne\varnothing$ yields $4|\F|^2\le N|\F|$.
+\end{proof}
+
+\begin{remark}
+No positivity of $h$ is required. Membership in $S(t)$ is constant on the intervals of the grid of mesh $1/Q$, where $Q=3\operatorname{lcm}(1,\dots,n)$, so the average over $t$ may be replaced by an exact average over $Q$ points. Every computation below uses this kind of exact averaging, or exact integration of piecewise-polynomial functions.
+\end{remark}
+
+\section{The multiplier}\label{sec:multiplier}
+
+\begin{definition}\label{def:h}
+Let $U$ be a finite set of positive integers. Set $h(\varnothing)=3$ and $h(\{x\})=-3$. If $|U|\in\{2,3\}$, divide $U$ by $\gcd(U)$ and sort the result. If every reduced entry is at most $10$ and the reduced tuple appears in Table~\ref{tab:h}, then $h(U)$ is the tabulated value divided by $1000$. Otherwise $h(U)=1.582$ for a pair and $h(U)=0$ for a triple. Finally $h(U)=0$ for $|U|\ge4$.
+\end{definition}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rr@{\qquad}rr@{\qquad}rr@{\qquad}rr}
+\toprule
+tuple & $1000h$ & tuple & $1000h$ & tuple & $1000h$ & tuple & $1000h$\\
+\midrule
+$(1,3)$ & 687  & $(2,3)$ & 1500 & $(4,5)$ & 1500 & $(7,9)$ & 1500\\
+$(1,4)$ & 1073 & $(2,5)$ & 918  & $(4,7)$ & 1500 & $(7,10)$ & 376\\
+$(1,5)$ & 1500 & $(2,7)$ & 1582 & $(4,9)$ & 1500 & $(8,9)$ & 1500\\
+$(1,6)$ & 1359 & $(2,9)$ & 1500 & $(5,6)$ & 285  & $(9,10)$ & 1383\\
+$(1,7)$ & 1566 & $(3,4)$ & 2150 & $(5,7)$ & 1500 & $(1,3,5)$ & 1000\\
+$(1,8)$ & 1500 & $(3,5)$ & 2110 & $(5,8)$ & 1162 & $(1,3,10)$ & 1000\\
+$(1,9)$ & 2013 & $(3,7)$ & 1500 & $(5,9)$ & 1500 & $(1,4,7)$ & 1000\\
+$(1,10)$ & 2150 & $(3,8)$ & 1898 & $(6,7)$ & 1500 & $(2,3,8)$ & 1000\\
+ & & $(3,10)$ & 2150 & $(7,8)$ & 1500 & $(2,5,8)$ & 384\\
+ & & & & & & $(3,4,10)$ & 785\\
+ & & & & & & $(4,5,6)$ & 1000\\
+\bottomrule
+\end{tabular}
+\caption{The $37$ tabulated values of $1000\,h$ on primitive sorted pairs and triples with entries at most $10$.}\label{tab:h}
+\end{table}
+
+The values were found by linear programming on finite test families, with pair values capped at $2.15$. Nothing below depends on how they were found. The pair $(2,7)$ is listed with the default value $1.582$ for bookkeeping. Among pairs of units modulo $3$, only $(1,10)$ exceeds the default value. Some checks in the computational archive were run with an earlier table, \texttt{c215}, which differs only in the value $1600$ for $(2,7)$. Lowering a pair value can only increase $L$ in odd degree, so odd-degree checks run with \texttt{c215} remain valid. Degree four uses the final table \texttt{cfix} throughout. The large-degree majorants are unaffected, and the equal-residue exceptional sets in degree twelve cannot contain the ratio $2:7$.
+
+Throughout, $\chi$ denotes the nonprincipal Dirichlet character modulo $3$.
+
+\begin{lemma}[Pair probabilities]\label{lem:pair}
+Let $a,b$ be coprime positive integers. The probability that both $a$ and $b$ lie in $S(t)$ is
+\[
+P(a,b)=\frac19\Bigl(1+\frac{2\chi(ab)}{ab}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+The indicator of $[1/3,2/3)$ has mean $1/3$ and nonconstant Fourier coefficients $-\sqrt3\,\chi(j)/(2\pi j)$. In $\int_0^1 f(at)f(bt)\,dt$ the surviving pairs of frequencies are $(bj,-aj)$ with $j\ne0$. Summing $\chi(abj^2)\,\tfrac{3}{4\pi^2 j^2 ab}$ over $j\ne0$ gives $\chi(ab)\cdot\tfrac{2}{9ab}$.
+\end{proof}
+
+\section{Degrees one, two and three}\label{sec:small}
+
+\subsection*{Degree one} A singleton lies in $S(t)$ with probability $1/3$, so $L(\{x\})=1-\tfrac13\cdot 3=0$.
+
+\subsection*{Degree two} For a pair $T$ with reduced entries $a,b$, $h(T\cap S)$ is $3$, $-3$ or $h(T)$ according as $0$, $1$ or $2$ entries hit. A short computation gives $L(T)=(9+h(T))P(a,b)$. Since $h(T)\ge0.285$ for every pair, this is nonnegative.
+
+\subsection*{Degree three}
+Let $T$ be a triple. For each of its pairs let $W=(9+h_{\mathrm{pair}})P$, and let $R$ be the probability that all three entries hit. The function $3-6X+\sum_{\text{pairs}}(9+h_{\mathrm{pair}})\mathbf 1[\text{both hit}]$, where $X$ is the number of hits, agrees with $h(T\cap S)$ when $X\le2$. When $X=3$ it equals $12+\sum h_{\mathrm{pair}}$. Hence
+\[
+L(T)=4-\sum_{\text{pairs}}W+\Bigl(12+\sum h_{\mathrm{pair}}-h(T)\Bigr)R,
+\]
+and the bracket is at least $11$.
+
+\begin{lemma}\label{lem:W}
+For every coprime pair, $W\le1.679$. Moreover $W>4/3$ only for the reduced pairs $(1,4),(1,7),(1,10),(2,5),(1,13)$, and each of these has $P\ge1/9$.
+\end{lemma}
+\begin{proof}
+For $b\le10$ this is a finite check over the table. For $b>10$ we have $h=1.582$, and $W>4/3$ forces $ab<15$ with $\chi(ab)=1$.
+\end{proof}
+
+If no pair of $T$ has $W>4/3$, then $L(T)\ge 4-3\cdot\frac43=0$. Otherwise, after dividing by the gcd, $T=\{ag,bg,c\}$ with $(a,b)$ exceptional and $\gcd(c,g)=1$.
+
+\emph{Large $g$ or $c$.} If $g\ge20$ or $c\ge1000$, each other pair has a reduced entry at least $20$, so its $W$ is at most $(10.582/9)(1+2/20)<1.294$. It then suffices to show $11R\ge0.267$. Conditioning on $u=\{gt\}$, the $g$ lifts of $u$ form a uniformly spaced grid for $\{ct\}$, so $R\ge P\lfloor g/3\rfloor/g$, which suffices when $g\ge20$. Alternatively, the hit proportion is $1/c$-periodic with mean $1/3$ and pointwise deviation at most $1/g$, and the simultaneous $a,b$ hit set is a union of at most $a+b$ intervals. This gives $R\ge P/3-(a+b)/(cg)$, which suffices for $c\ge1000$ and $g\ge2$. For $g=1$ the bound $R\ge P/3-2(a+b)/(9c)$ holds and suffices.
+
+\emph{The finite remainder.} The remaining cases are $1\le g<20$ and $1\le c<1000$, with $\gcd(c,g)=1$ and three distinct entries, for each exceptional pair. They were checked exactly by \texttt{tr215.cpp}. It splits $[0,1)$ at all hit endpoints over the common denominator $3\operatorname{lcm}(ag,bg,c)\le 3\cdot247^2\cdot999$ and sums integer weights. Across $60{,}335$ tests the minimum slack was at least $0.00594$.
+

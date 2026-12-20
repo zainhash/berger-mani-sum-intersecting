@@ -1,0 +1,90 @@
+\section{An independent check for \texorpdfstring{$n\le 50$}{n <= 50}}\label{sec:finite}
+
+This section verifies \eqref{eq:goal} directly for every $T\subseteq[50]$, with code independent of the degree-by-degree arguments. It is used in the proof only for the degree-four quadruples with two disjoint doubling pairs and entries at most $40$ (Section~\ref{sec:deg45}). Since $L(T)$ depends only on $T$, a check on $[N]$ covers every ground set $[n]$ with $n\le N$.
+
+\subsection*{Atoms} Let $Q=3\operatorname{lcm}(1,\dots,N)$. The hit set $S(t)\cap[N]$ is constant between consecutive breakpoints $(3j+a)Q/(3i)$, with $a\in\{1,2\}$ and $0\le j<i\le N$. Sweeping $t$ and merging equal masks gives the \emph{atoms}: distinct hit masks with their exact probabilities. Each probability is rounded down to a multiple of $10^{-12}$. The total error in any expected weight, measured in thousandths, is then at most $3000$ times the number of atoms, in units of $10^{-12}$. Every comparison below includes this allowance.
+
+\subsection*{Branch and bound on $[42]$} The program \texttt{c42.cpp} traverses subsets in increasing order. For each atom with current hit set $U$ it maintains upper bounds for $h$ and $-h$ over all supersets reachable in the subtree:
+\begin{itemize}
+\item $(3000,3000)$ for no hits;
+\item $(2150,3000)$ for one hit;
+\item $(\max(1000,1000h(U)),0)$ for two hits;
+\item $(1000h(U),0)$ for three or more hits.
+\end{itemize}
+These follow by inspecting the possible supersets of $U$. If an atom has no eligible future hit, its exact value is used. A subtree is discarded when both weighted upper bounds, including the allowance, are below $1000$. For $N=42$ there are $614$ atoms and $Q=657180569218773600$. The run visited $97{,}772{,}356$ nodes and pruned $86{,}805{,}784$ subtrees. The smallest slack among visited sets of size at least three was $4261904983458\cdot10^{-15}$, before the rounding allowance. All endpoints fit in signed $64$-bit integers, and scaled products use $128$-bit arithmetic.
+
+\subsection*{Extension to $n=50$} The ground set is then extended one element at a time, testing only sets that contain the new element $n$, in degrees $5$ to $11$. The degree bounds of Sections~\ref{sec:small} and~\ref{sec:tail} cover the other degrees. The programs \texttt{inc.cpp} and \texttt{tight.cpp} repeat the atom computation with $128$-bit signed endpoints. For each $n\le50$, $3\operatorname{lcm}(1,\dots,n)\cdot10^{12}<2^{127}$.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & atoms & visited & pruned & min.\ slack $\times10^{15}$\\
+\midrule
+43 & 656 & 32{,}787{,}856 & 22{,}166{,}655 & 168851048918408\\
+44 & 676 & 38{,}691{,}970 & 26{,}417{,}093 & 81479409662152\\
+45 & 712 & 22{,}843{,}452 & 17{,}313{,}365 & 34722222462461\\
+46 & 734 & 23{,}969{,}068 & 18{,}306{,}697 & 128305138588770\\
+47 & 780 & 29{,}856{,}364 & 23{,}009{,}441 & 183301117817298\\
+48 & 804 & 36{,}713{,}078 & 28{,}486{,}999 & 5983333623933\\
+49 & 846 & 41{,}580{,}523 & 32{,}482{,}652 & 65436508247053\\
+50 & 866 & 57{,}104{,}695 & 44{,}597{,}942 & 5970370713714\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every case the minimum slack exceeds the rounding allowance of at most $3000$ times the number of atoms, in units of $10^{-15}$.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:conclusion}
+Sections~\ref{sec:small}, \ref{sec:deg45}, \ref{sec:deg69}, \ref{sec:deg1013} and \ref{sec:tail} together give $L(T)\ge0$ for every nonempty finite set $T$ of positive integers, and $L(\varnothing)=4$. Lemma~\ref{lem:fourier} therefore gives $4|\F|\le 2^n$ for every sum-intersecting $\F\subseteq2^{[n]}$. Equality holds for the supersets of $\{1,2\}$. \qed
+
+\section{Verification, limitations and AI assistance}\label{sec:ai}
+
+\subsection*{What has been checked}
+An adversarial audit was carried out over sixteen review rounds. Where possible it used code written independently of the original verifiers, and it rechecked:
+\begin{itemize}[leftmargin=*]
+\item the reduction to \eqref{eq:goal} and the finite check through $50$;
+\item degrees $1$--$5$, $10$--$11$ and $\ge12$;
+\item the exhaustiveness of the profile lists;
+\item all $525$ profile certificates in degrees $6$--$9$, replayed from the archives.
+\end{itemize}
+The audit found one implementation defect, described in Section~\ref{sec:deg69}. It does not affect any bound.
+
+\subsection*{Formal verification} Lemma~\ref{lem:fourier}, together with the reduction to the finitely many numerical inequalities used in degrees $3$--$13$ and the degree-$14$ energy bound, has been checked in Lean~4 (\texttt{lean/BergerMani-conditional.lean}). The numerical inequalities themselves are certified by the external C++ and Python verifiers described above, not in Lean.
+
+\subsection*{Limitations} The correctness of the theorem depends on the mathematical case analysis and on those verifiers. The work has not yet been refereed. We especially welcome scrutiny of the admissible-state deletions in Section~\ref{sec:deg69}.
+
+\subsection*{AI assistance} The multiplier, the case analysis, the certificates, the audit and a first draft of this text were produced between 12 and 15 December 2026 by AI agents (OpenAI Codex models) set up and directed by the author. The author takes full responsibility for the content. The final case was certified on 13 December 2026 at 23:54~UTC, and the archives were committed to the public repository~\cite{repo} at 23:59~UTC.
+
+\subsection*{Acknowledgements} We thank Aaron Berger and Nitya Mani for the method and the problem, and \texttt{@brennanmceachran} for the pair-ratio weighting idea shared on Left to Solve~\cite{LTS}.
+
+\appendix
+\section{Reproducing the computations}\label{app:replay}
+
+All code and data are in the repository~\cite{repo}. The eleven certificate archives must be replayed in the order below. Their SHA-256 digests are listed in \texttt{replay/SHA256SUMS-replay-archives.txt}.
+
+\begin{center}\small
+\begin{tabular}{rll}
+\toprule
+Stage & Archive & Content\\
+\midrule
+1 & \texttt{run4d} & Base calculation\\
+2 & \texttt{run4e-addendum} & Degrees ten and eleven\\
+3 & \texttt{run5f} & Corrected fifth stage\\
+4 & \texttt{run5-712-addendum} & Degree eleven, profile 712\\
+5 & \texttt{run6c} & End of degree eleven; first combined census\\
+6 & \texttt{run7n} & Corrected parity cases\\
+7 & \texttt{run8n} & End of degree six\\
+8 & \texttt{run9p} & End of degree eight\\
+9 & \texttt{run10u} & End of degree seven\\
+10 & \texttt{run11t} & Degree nine, next $33$ profiles\\
+11 & \texttt{run12m} & Degree nine, final $25$ profiles; census\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Requirements:} Python~3.10 with NumPy and SciPy, and a C++17 compiler with signed \texttt{\_\_int128} support. The guide \texttt{replay/REPLAY.md} gives the exact commands, the expected inventories and the expected outputs at each stage. The command \texttt{python3 r12/census.py --complete} checks that the union of certified profiles equals the full list of $71+105+148+201$ profiles.
+
+\begin{thebibliography}{9}
+\bibitem{BM} A.~Berger and N.~Mani, \emph{On sum-intersecting families of positive integers}, European J.\ Combin.\ \textbf{120} (2024); arXiv:2304.14167.
+\bibitem{LTS} Left to Solve, problem \texttt{arxiv-2304.14167}, \url{https://lefttosolve.com/p/arxiv-2304.14167}.
+\bibitem{repo} Z.~Hashmi, \emph{berger-mani-sum-intersecting} (code, certificates and audit), \url{https://github.com/zainhash/berger-mani-sum-intersecting}.
+\end{thebibliography}

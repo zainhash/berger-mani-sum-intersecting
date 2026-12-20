@@ -1,0 +1,295 @@
+\section{Degrees four and five}\label{sec:deg45}
+
+In this section we prove \eqref{eq:goal} for $|T|=4$ and $|T|=5$. The argument is a case analysis. Each case is closed either by a short written estimate or by an exact finite computation. The computations are in integer or rational arithmetic. All programs named below are in the repository's replay archives, and the replay guide (Appendix~\ref{app:replay}) gives their order, inputs and expected outputs. Degree four uses the final table \texttt{cfix} throughout. Some degree-five checks use the earlier table \texttt{c215}, which is valid in odd degree (Section~\ref{sec:multiplier}).
+
+\subsection{Conventions and common tools}\label{ssec:45tools}
+
+\paragraph{Normalisation and counts.} Since $L$ is invariant under dilation we always divide $T$ by its gcd. A \emph{unit} is an entry prime to $3$. A \emph{higher} entry (or \emph{nonunit}) is a multiple of $3$. After normalisation $T$ contains a unit, and we write $m\ge1$ for the number of units. The pair formula (Lemma~\ref{lem:pair}) is written $P=(1+2e)/9$, where $e=e(x,y)=\chi(ab)/(ab)$ for the reduced ratio $x:y=a:b$. A pair with one unit and one higher entry has $e=0$. Weights are often given in thousandths.
+
+Several relations recur. A \emph{doubling pair} is $\{x,2x\}$, which never hits jointly ($P=0$). An \emph{additive triple} is $\{a,b,a+b\}$, which never hits jointly by Lemma~\ref{lem:sumfree}. A triple is \emph{resonant} if twice one entry is the sum or the absolute difference of the other two. A \emph{ten edge} is a pair of reduced ratio $1:10$. It is the only pair of units whose weight $2.150$ exceeds the default $1.582$ (Section~\ref{sec:multiplier}).
+
+\paragraph{Three translates.} Write $S_j=S(t+j/3)$ for $j=0,1,2$. Each unit lies in exactly one $S_j$, and we call $j$ its \emph{label} (or \emph{bin}). A higher entry lies in all three $S_j$ or in none. Since $t\mapsto t+j/3$ preserves measure,
+\begin{equation}\label{eq:45Y}
+3L(T)=3+(-1)^{k}\,\E\,Y,\qquad Y=\sum_{j=0}^{2}h(T\cap S_j).
+\end{equation}
+Hence in odd degree we need $\E Y\le3$, and in even degree $\E Y\ge-3$. Two units \emph{collide} when their labels agree. The collision probability is $C=3P=(1+2e)/3$.
+
+\paragraph{Six translates and odd frequencies.} Some degree-five cases also use the phases $t+1/2$ and $2t$. If $x$ is odd then, outside a null set, exactly one of the following holds: $x\in S(t)$, $x\in S(t+1/2)$, or $2x\in S(t)$. Indeed the translates of the middle third by $0$ and $1/2$ are disjoint, and their complement is the preimage of the middle third under doubling. Applied at each $t+j/3$, this means an odd unit has different labels at $t$ and $t+1/2$. Its third (missing) label is the label of $2x$ at $t$. An even entry has the same hit set at $t$ and $t+1/2$. In the six-translate arguments $Y$ is the sum of the six scores in thousandths, and the target is $\E Y\le6000$.
+
+\paragraph{Centred triples.} Put $G=3\cdot\mathbf 1_{[1/3,2/3)}-1$. For a triple $v=(a,b,M)$, $0<a<b<M$, $\gcd(v)=1$, let $T(v)=\int_0^1G(at)G(bt)G(Mt)\,dt$. If $R$ is the probability that all three entries hit, expanding $\prod(1+G)$ gives
+\begin{equation}\label{eq:45R}
+27R=1+2\textstyle\sum_{\text{pairs}}e+T.
+\end{equation}
+For three units the probability of a triple collision is $3R$. For a primitive integer vector $r\perp v$ put $p=|r_1r_2r_3|$. Define the \emph{plane value} $P(r)=0$ if $p=0$ or $3\mid p$, and $P(r)=-\chi(p)/p$ otherwise.
+
+\begin{lemma}[Plane estimate]\label{lem:plane}
+Let $r$ be a primitive integer vector orthogonal to $v$. Then
+\[
+|T(v)-P(r)|\le\frac{3\bigl(J(a)|r_2|+J(b)|r_1|\bigr)}{4M}\le\frac{9(|r_1|+|r_2|)}{2M},
+\]
+where $J(x)=\min\bigl(6,3(A+B+\min(A,B))\bigr)$, and $A,B$ are $\lceil n/3\rceil/n$ for $n=x/\gcd(x,y)$ and $n=x/\gcd(x,z)$, with $y,z$ the other two entries.
+\end{lemma}
+
+\begin{proof}
+Put $w=(r_2,-r_1,0)/M$. Average the three phases $tv+sw$ over independent uniform $t\in[0,1)$ and $s\in[-1/2,1/2]$. A character with index $n$ survives the $t$-integration only if $n\cdot v=0$. Then $n\times r$ is an integral multiple of $v$ by primitivity, so $n\cdot w\in\mathbb Z$. The $s$-integration kills it unless $n$ is a multiple of $r$. On the multiples of $r$ the product of the rescaled Fourier coefficients equals $\chi(p)/p$ times the value at $(j,j,-j)$. Those values sum to $-1$, because the three uncentred events at two independent phases and their sum are pairwise independent and cannot all hold. Fej\'er means justify the exchange of sum and integral. So the averaged value is $P(r)$. Now move one phase at a time. Away from boundary coincidences, the derivative in the phase of $x$ is $3$ times the difference of the average products of the other two factors over the two endpoint grids of $x$. Each such average lies in an interval of width $J(x)$. Since $\E|s|=1/4$, the stated error follows.
+\end{proof}
+
+\begin{proposition}[Centred triple bound]\label{prop:triple}
+If $M\ge96$ then $T(v)\le0.535$ for resonant $v$ and $T(v)\le0.270$ otherwise.
+\end{proposition}
+
+\begin{proof}
+For $M>800$, Minkowski's theorem applied to the lattice $\{ar_1+br_2\equiv0\bmod M\}$ of index $M$ gives a primitive $r$ with $l=|r_1|+|r_2|\le\sqrt{2M}$. If $p=2$ the plane value is $1/2$, the triple is resonant and $l\le3$. Otherwise a positive plane value needs $p\ge5$. For $p=5$ use $l\le6$. For $p\ge8$ and $l\le23$ use $1/8+4.5\cdot23/801$. For $l\ge24$ use $p\ge l-1$ and $1/23+4.5\sqrt{2/801}$. A nonpositive plane value needs only the error term. For $61\le M\le800$, \texttt{planebound.cpp} enumerates all $70{,}790{,}760$ primitive triples. It tries $r=(-x,j,(ax-bj)/M)$ with the bound of Lemma~\ref{lem:plane}, rounding $A,B$ up to hundredths. The remaining $108{,}339$ triples are integrated exactly by \texttt{tripleT.cpp}. The seven exceptions all have $M\le95$ (file \texttt{planeexceptions}). All comparisons are in integers.
+\end{proof}
+
+In degree five we also use lower bounds of the same type. They are stated in the form ``$T\ge-\tau$ except for relations of absolute coefficient product $p$ in a given set and a finite list of primitive exceptions''. Each list was produced by the same plane search with exact integration as fallback, up to a stated maximum, and by the analytic argument above beyond it. The lists are \texttt{E5}, \texttt{E5a}, \texttt{E4odd}, \texttt{neg450log}, \texttt{low4data}, \texttt{lo115b} and \texttt{lo160}. For the late cases we use a sharper estimate.
+
+\begin{lemma}[Second-derivative estimate]\label{lem:second}
+For $v=(a,b,M)$ as above and primitive $r\perp v$,
+\[
+|T(v)-P(r)|\le\frac92\cdot\frac{a r_1^2+b r_2^2+M r_3^2}{abM}.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose an integral $u$ with $u\cdot v=1$ and set $w=r\times u$, so that $v\times w=r$. Let $F(s)$ be the integral over $t$ of the three factors at phases $v_it+w_is$. It is $1$-periodic with mean $P(r)$, by the character calculation in Lemma~\ref{lem:plane}. After a small generic shift of the three arguments, $F$ is continuous and piecewise linear in $s$. When boundaries of coordinates $i,j$ cross, the derivative jumps by at most $18$ times the relative speed $|r_k|/(v_iv_j)$. For each of the four choices of boundaries there are exactly $|r_k|$ crossings, by the index of the lattice image. So the second derivative has total variation at most $72\sum r_k^2/(v_iv_j)$ and total mass zero. Integrating twice against the periodic kernel $s(1-s)/2$ and centring bounds $|F(0)-P(r)|$ by $1/16$ of this variation. The shifts are removed by continuity.
+\end{proof}
+
+From Lemma~\ref{lem:second}, $|T|\le0.08$ on triples with at most one coordinate divisible by $3$, except for relations of nonzero absolute product at most $16$ prime to $3$ and the $917$ triples of \texttt{opt80}. The finite part is \texttt{stepopt.cpp}, which visits $715{,}801{,}922$ triples with $3{,}960{,}427$ exact integrations. Likewise $|T|\le0.05$ except for relations of product at most $20$ prime to $3$ and the $9529$ triples of \texttt{opt50}. That finite part is \texttt{strong.cpp}, which visits $5{,}307{,}459{,}735$ triples with $27{,}023{,}699$ exact integrations. Both exception lists are sufficient, not claimed to be necessary.
+
+\paragraph{Extension of a fixed base.} Many cases end with a fixed primitive set $U$ of size $k-1$ and an unknown extra entry. Write the full set as $gU\cup\{c\}$ with $\gcd(g,c)=1$, and put $N=\sum_{u\in U}u$. Suppose every new pair has reduced maximum above $10$. Then the change in score when $c$ hits takes values in an interval of width $11.15$ (in degree five, $[-6,5.15]$). Conditional on $\{gt\}$, the hit probability of $c$ differs from $1/3$ by at most $2/(3g)$. The deviation is periodic of period $1/c$, and its centred primitive has oscillation at most $2/(9cg)$. The score of $U$ is constant on at most $2N$ intervals. Hence, if $\delta>0$ is the slack when $c$ is replaced by an independent hit of probability $1/3$, it suffices to check
+\begin{equation}\label{eq:45ext}
+g\le\frac{11.15}{3\delta},\qquad cg\le\frac{2\cdot11.15\,N}{9\delta}.
+\end{equation}
+If some new pair is small, then $g\le10$ and $c\le10\max U$, and those cases are swept directly. The verifiers \texttt{test5.cpp} (degree five, also for lists of complete five-sets) and \texttt{ext4.cpp} implement this. They sort, skip repeated entries, and sweep integer endpoints on a multiple of $3\operatorname{lcm}$ with $128$-bit sums. \texttt{ext4.cpp} computes the exact correlation through the primitive of $G$. For each $z$ it tests all $g$ at once when the sign permits. All finite tests use weak inequalities at the cutoffs.
+
+\paragraph{Plane-to-line comparison.} Suppose integer relations of rank $k-2$ are imposed on the frequency vector, so that the solutions form a plane. Let $D$ be the skew matrix of complementary signed minors, divided by its gcd. Its row space is the plane. A primitive point $v$ is admissible only if it passes necessary congruence tests modulo $2$ and $3$ (residues and parities) and has all entries positive and distinct. These tests are justified by the vanishing of the minors after $v$ is adjoined. Let $S_i$ be the absolute row sums of $D$. Shifting along row $i$ divided by $v_i$ turns the line $tv$ into the Haar measure on the plane modulo one. The proof is by characters: for integral $n\perp v$, $Dn$ is an integral multiple of $v$. By the union bound the score error is at most $3S_i/v_i$. If $v_i>hS_i$ with $h\ge10$, then every nonproportional pair has reduced maximum above ten, because a smaller ratio would give a nonzero multiple $Dn$ of $v$ with maximum at most $10S$. So all weights take their plane values. One therefore evaluates a reference point of large maximum and picks $h$ with reference slack at least the comparison cost (for example $0.05+3/h$). Then every point with $v_i\le hS_i$ is swept directly, together with every direction that could raise a weight. If the rank reaches $k-1$, the unique primitive positive direction is tested. If four coordinates are proportional, the extension check above applies. The audit points out that omitting a redundant relation is safe only when its consequences are kept as fixed moments or by further branching. It also notes that a plane must be retained in the dependent fourth-row case. The implementations do both.
+
+\subsection{Degree four}\label{ssec:deg4}
+
+Let $|T|=4$, normalised. We split by the number $m\in\{1,2,3,4\}$ of units. This is exhaustive since $m\ge1$. The degree is even, so we need $\E Y\ge-3$ in \eqref{eq:45Y}.
+
+\subsubsection{One unit}
+Let $x$ be the unit and $y_1,y_2,y_3$ the higher entries. Let $P_{ij}$ be the pair probabilities and $R$ the triple probability of the $y$'s, $w_i=1000h(\{x,y_i\})$ and $h_{ij}=1000h(\{y_i,y_j\})$. Discard the nonnegative triple weights. Counting $0,1,2,3$ hits among the $y$'s, with probabilities $\sum P-R$, $1-2\sum P+3R$, $\sum P-3R$ and $R$, gives
+\[
+3000L\ge-3000+15000\textstyle\sum P_{ij}-21000R+\sum_i w_i\bigl(\tfrac13-\sum_{j\ne i}P_{ij}+R\bigr)+2\sum h_{ij}(P_{ij}-R).
+\]
+The only $y/x$ ratios with weight below $1383$ are $3$, $6$ and $6/5$. Enumerate which of them occur and use $1383$ elsewhere. For the other pairs the pair formula gives $P=0$ (ratio $2$), $P=1/15$ (ratio $5$, weight $1500$), $1/12\le P<1/9$, or $P\ge1/9$, with weight lower bound $0$ in the last two cases. At least one $P$ is at least $1/9$, since three pairwise negative character values are impossible. Two ratios $2$ force the third ratio $4$, and two ratios $5$ force $25$. At fixed $R$ the bound increases in each $P_{ij}$, and it is piecewise linear in $R$. So it suffices to test endpoints, and then to replace $R$ by $\min P$. The rational enumeration \texttt{one215.py} gives the minimum $1231/12$. Thus $L\ge1231/36000$.
+
+\subsubsection{Two units}
+Let the units be $x,y$, with reduced ratio $a:b$, $a<b$, and let $z_1,z_2$ be the higher entries.
+
+\emph{Doubling ($b=2$).} The units have different labels. If $0$, $1$ or $2$ higher entries hit, the total over the three translates is $-3$, at least $-3$, or nonnegative.
+
+\emph{General inequality.} Let $C$ be the collision probability and $h$ the weight of the units. Let $w$ and $P$ be the weight and joint probability of $z_1,z_2$, and let $B_i$ be (a lower bound for) the sum of the two weights from $z_i$ to the units. Let $T_i=T(x,y,z_i)$ after normalisation, and $S=B_1+B_2$. Then
+\begin{equation}\tag{A}\label{eq:A}
+3L\ge\frac{(1-C)S}{3}+C\Bigl(1+\frac h3\Bigr)+(3+w-S)P-\sum_i\frac{(12+h+B_i)T_i}{9}.
+\end{equation}
+Indeed, without a collision the lower bounds for three times the conditional slack are $0$, $B_i$ and $3+w$ when neither, only $z_i$, or both higher entries hit. With a collision they are $9+h$, $-3$ and $3+2w$. The probability of a collision together with a hit of $z_i$ is $C/3+T_i/9$. For $(3+w-S)P$ take the minimum of $0$ and $(3+w'-S)p'/9$ over $(w',p')=(1.073,1.50)$, $(.285,1)$, $(.376,1.08)$, $(.918,1.20)$, $(1.5,1.31)$. These rectangles give $w\ge w'$ and $9P\le p'$ from the table and the pair formula. The last one covers reduced maxima above $10$.
+
+\emph{$b\ge96$.} Here $47/144\le C\le49/144$ and $h=1.582$. Take $B_i=3.164$ if both mixed pairs at $z_i$ have reduced maximum above $10$, and $B_i=1.867$ otherwise (at most one can be small). In the latter case $T_i\le0.2$. This follows from $|T_i|\le4/g$ and $|T_i|\le4(u+v)/(cg)$ for $(ug,vg,c)$ with $u,v\le10$, and the remaining $4403$ triples are checked by \texttt{specialT.cpp}. If not both triples are resonant, use Proposition~\ref{prop:triple} in \eqref{eq:A}. Testing both endpoints of $C$ in \texttt{m2cert.py} gives a minimum $22573/600000$ for the right side. If both are resonant, the four entries are, up to scaling, $2a,2b$ and two of $a-b,4a+2b,2a+4b$, with $a\equiv b\pmod 3$ signed and $|a|<|b|$. All weights are then default, and comparison with two independent phases costs at most $24/|b|$. The three reference scores at $(1001,1003)$ exceed $0.63$ (\texttt{m2cert.py}), and $24/96+24/1003<0.63$.
+
+\emph{$3\le b\le95$.} Write each higher entry as $c/g$ relative to $(a,b)$. Retain it if its actual $B_i$ differs from $3.164$ or if $T_i>1/5$. This needs only $g\le20$ and $c\le\max(20(a+b)/g,10b)$. With both entries omitted, \eqref{eq:A} holds for every unit pair, with minimum $28621/45000$ (\texttt{m2cert.py}). \texttt{mixed2.cpp} computes $T_i$ exactly by the jump formula. Each retained entry is tested against an omitted one at the worst bound $0.2$. For pairs of retained entries the actual $P,w$ are used, and an exact sweep is made when the bound is negative. All $4115$ sweeps pass, with minimum slack above $0.00598$. For the $13$ triples where this fails (\texttt{mixedlog}), write the set as $ga',gb',gc',d$. With an independent fourth hit, $L\ge1+2/9-(4418/3000)(13/18)>0.15$. Then \eqref{eq:45ext} with $N=a'+b'+c'$ leaves $g\le30$ and $d\le\max(10\max(a',b',c'),17N/g)$. \texttt{hard2.cpp} performs these $7848$ sweeps, with minimum above $0.0307$.
+
+\subsubsection{Three units}
+Let $x,y,z$ be the units and $d$ the higher entry. For unit pair $i$ let $w_i$ be its weight, $b_i$ the weight from the omitted unit to $d$, and $e_i$ its character term. Put $H=\sum w_i$ and $S=H+\sum b_i$. Let $T_0$ be the centred product of the units, $T_i$ that of pair $i$ with $d$, and $Q$ the probability of four hits. Discarding the nonnegative three-hit weights, inclusion--exclusion gives
+\begin{equation}\tag{B}\label{eq:B}
+27L\ge6+S+\sum(6+4w_i+2b_i-2S)e_i-(12+H)T_0-\sum(12+w_i+S-H-b_i)T_i+(15+S)\,27Q.
+\end{equation}
+Use $27Q\ge0$ or $27Q\ge\sum e_i+\sum T_i/2$. The second bound holds because, when $d$ hits, the number of colliding unit pairs is at most one plus twice the indicator of a triple collision. Both right sides decrease in every $T$.
+
+\emph{Two resonant triples.} Up to scaling the set is $2a,2b$ together with two of $a+b$, $b-a$, $4a+2b$, $|4a-2b|$, $2a+4b$, $|2a-4b|$. For $b>80$ all weights are default, and the comparison costs at most $30/b$. \texttt{doubleR.py} checks that the fifteen scores at $(1001,1003)$ exceed $0.478$, and $0.478-30/80-30/1003>0$. \texttt{twoR.cpp} checks the $29{,}458$ cases with $b\le80$, with least slack above $0.00426$.
+
+\emph{All primitive triples have maximum above $100$, and at most one is resonant.} Two small pairs (both reduced entries at most $10$) cannot meet. For a resonant triple each reduced pair has maximum at least $34$. In a doubling pair the mixed centred product is $0$ and $T_0\le1/11$. \texttt{m3big.py} enumerates the $784$ choices of small ratios and resonance positions. It uses $0.535/0.270$ (and $0.268$ for both triples containing a $1:5$ ratio) and the admissible sign patterns of the $e_i$. The result is $27L\ge288041/11000000$.
+
+\emph{Some triple has primitive maximum at most $100$.} \texttt{small100.cpp} lists all $104{,}710$ such primitive triples (three units, or two units and a higher entry). \texttt{smallm3.cpp} applies \eqref{eq:B} with the known base moment, $0.270$ elsewhere, and $[-1/11,1/11]$ for new unit character terms. This settles all but $16$ bases, provided the following are tested separately: small new pairs, new resonant triples, and new triples of primitive maximum at most $100$ with centred product above $0.270$. That gives $7{,}121{,}382$ tests, then $7216$ exact sweeps with minimum $L=0.006$. Centred products are rounded up and slope contributions down, in millionths. For the $16$ bases in \texttt{m3log}, \texttt{hard3.py} computes independent extra-entry scores above $0.15$. \texttt{hard3.cpp} then checks $32{,}947$ quadruples, with minimum above $0.00426$.
+
+\subsubsection{Four units}
+Here every entry has a label. Put $C_{ij}=3P_{ij}$ and $b_{ij}=\min(h(\{i,j\}),1.5)$. Let $a=0.75$ if some pair has ratio $7:10$, and $a=0.6$ otherwise. Checking the bin profiles $211$, $310$, $220$ and $400$ gives
+\[
+3+Y\ge-3-a+\sum_{\text{colliding }i,j}(a+b_{ij}).
+\]
+For $400$ the right side is $-3+5a+9$, which is $9$ when $a=0.6$. When $a=0.75$ one $b$ equals $0.376$, which lowers the right side by $1.124$. With $\mathrm{loss}(i,j)=(a+1.5)/3-C_{ij}(a+b_{ij})$, it follows that $3L\ge a-\sum\mathrm{loss}$. The doubling graph on four units is a union of paths. So the subcases below are exhaustive, as the audit confirms: disjoint doubling pairs, overlapping doubling pairs (containing $\{x,2x,4x\}$), exactly one doubling pair, and none.
+
+\emph{Equal residues modulo $3$.} Only the ratios $2:5$, $5:8$, $7:10$ have positive loss, at most $0.093$, $0.093$ and $<0.364$. The graph of positive losses is triangle-free. If it is disconnected, the bound is positive. If it is connected, \texttt{common.py} sweeps the $86$ primitive possibilities exactly, with maximum entry $1000$ and minimum $L=301603/525000$.
+
+\emph{Two disjoint doubling pairs $\{x,2x\},\{y,2y\}$.} Only profiles $211$ and $220$ occur, and $3L=\sum_{\text{cross}}(9+h)C_{ij}-12$ exactly. If some cross pair has reduced entries at most $10$, all entries of the primitive quadruple are at most $40$ and the case is finite. These quadruples lie in $[40]$ and are covered by the exhaustive check over $[42]$ of Section~\ref{sec:finite}. Otherwise the four cross character terms sum to $e$ (odd case, $e\ge-1/5$) or $-e/2$ (even case, $e\le1/4$). Hence $\sum C\ge4/3-2/15=1.2$, which suffices.
+
+\emph{No doubling pair.} In thousandths with $A\in\{600,750\}$, a violation needs total loss above $A$. A pair with reduced maximum above $10$ has loss at most $1500/(rs)$, or $1400/(rs)$ when $A=600$. For $A=600$ the largest loss is $280$. The two largest edges either form a triangle, whose loss is at most $5383/10$ (\texttt{nondouble.py}), or are disjoint. In both cases a third joining edge of loss above $10$ fixes the set. The $98$ sets in \texttt{nonsets} (maximum entry $680$) pass \texttt{noncheck.py} with minimum $L=10909/27500$. For $A=750$, start from a $7:10$ edge of loss $12738/35$. \texttt{seven.py} produces $474$ sets (maximum entry $9800$) in \texttt{sevensets}, which pass \texttt{sevencheck.py} with minimum $L=9587/28875$.
+
+\emph{Special triangles.} The primitive triangles $(2,7,10)$ and $(7,10,35)$ remain, together with $(1,2,4)$, which covers overlapping doubling pairs. Write the set as $g\cdot(\text{triangle})\cup\{c\}$. For an independent fourth hit, \texttt{special.py} gives $L=462/625$, $14977/22500$ and $2737/9000$. The discrepancy is at most $6/g$, or $6(1+2\sum t_i)/(4cg)$. So only $g\le20$ and $c\le350$ remain. The $4368$ quadruples per triangle give minima $1637/7500$, $41159/157500$ and $179/42000$.
+
+\emph{Exactly one doubling pair $x,2x$.} If the five other reduced products all exceed $220$, all those weights equal $w=1.582$ and triple weights vanish. For each of $y,z$ the two character terms against $x,2x$ sum to at least $-1/440$. With $r\le C_{yz}$ the probability of profile $310$,
+\[
+3L\ge\frac{(9+w)(4-2/220)}{3}-12-\frac{(3+2w)(1+2/220)}{3}>0.
+\]
+Otherwise there are two forms, with $\gcd(g,c)=\gcd(a,b)=1$:
+\begin{enumerate}[label=(\arabic*)]
+\item $x=ga$, $y=gb$, $z=c$, with $a\le220$ and $ab\le440$, and $N=3a+b$;
+\item $y=ga$, $z=gb$, $x=c$, with $ab\le220$, and $N=a+b$.
+\end{enumerate}
+With independent extra hits $L>0.22$ in form (1). This uses $L\ge1+P-(4418/3000)(1-2P)$ with $P\ge1/9+1/15$. In form (2), $L\ge1/2$. The change $D$ lies in $[-6,5.15]$. So, as in \eqref{eq:45ext}, $g>35$ or $cg>12N$ suffices. If a cross pair is small, then $g\le20$ and $c\le10\max(2a,b)$ or $c\le10\max(a,b)$. \texttt{fourfast.cpp} (input \texttt{cfix}) sweeps both ranges exactly, with $g\le35$, $ab\le440$ and $c\le13200$. That is $2{,}914{,}423$ quadruples counting repeats, with maximum entry $15400$ and no negative slack. The smallest value is $179/42000$, at $\{1,2,4,7\}$. Independently, the audit reconstructed $695$ distinct bases for this case and checked $388{,}364$ further quadruples from the disjoint small edge, with the same minimum.
+
+This completes degree four. All degree-four programs are run with the final table \texttt{cfix}; the replay guide installs \texttt{cfix} under the file name read by the Python programs, and we reran \texttt{one215.py}, \texttt{common.py}, \texttt{nondouble.py}, \texttt{noncheck.py}, \texttt{seven.py}, \texttt{sevencheck.py}, \texttt{special.py}, \texttt{m2cert.py}, \texttt{doubleR.py}, \texttt{m3big.py} and \texttt{hard3.py} in this way, reproducing every minimum stated above.
+
+\subsection{Degree five: the case split}\label{ssec:deg5split}
+
+Let $|T|=5$, normalised, so we need $\E Y\le3$. We split by $m$.
+\begin{itemize}[leftmargin=2em]
+\item $m=1$: a unique entry of lowest $3$-adic valuation (\S\ref{ssec:5m1}).
+\item $m=5$: all entries units (\S\ref{ssec:5m5}), split by additive triples and ten edges.
+\item $m=2$ and $m=3$ (\S\ref{ssec:5m2}, \S\ref{ssec:5m3}).
+\item $m=4$ (\S\ref{ssec:5m4}): first a doubling pair among the units, then an additive triple among the units without doubling. Otherwise we split by parity. Write a code $(o,\varepsilon)$, where $o\in\{0,\dots,4\}$ is the number of odd units and $\varepsilon\in\{0,1\}$ says whether the higher entry is odd. Primitivity excludes $00$, leaving $01,10,11,20,21,30,31,40,41$.
+\end{itemize}
+This is exhaustive. In the parity cases doubling and additive relations among the units are excluded. In $40$ and $41$ they are impossible anyway, since all units are odd.
+
+\subsection{Degree five, one unit}\label{ssec:5m1}
+Let $x$ be the unit and $p_j$ the probability of $j$ hits among the other four entries, which are invariant under the translates. No triple with exactly one unit has nonzero weight. So
+\[
+3L\ge6.85p_1+p_3+3p_4-\textstyle\sum(2w_{ij}-3)\Pr(\text{exactly }i,j\text{ hit among the four}).
+\]
+Divide the four by their gcd and let $m'$ be their number of units. If $m'\in\{1,2,3\}$, let $u$ be their bin sizes, $z$ their common higher count, $C=\sum\binom{u_i}2$ and $D=\binom z2$. For $f=(0,685,-130,100,300)$, direct substitution gives
+\[
+\sum_{i=1}^{3} f(u_i+z)\ \ge\
+\begin{cases}
+685+555z-1955D & (m'=1),\\
+-100+525z-30C-880D & (m'=2),\\
+(1565-2345z-455C)/2 & (m'=3).
+\end{cases}
+\]
+Use $\E z=(4-m')/3$, $\E D\le\binom{4-m'}2/6$, and $\E C\le0,1/2,11/8$ (the last from the energy table). Each gives a positive bound, and $w\le2.15$. If $m'=4$, every non-ten pair has $2w-3\le0.2$. So the losses are at most $0.2\cdot\frac23+1.1\cdot\frac2{15}r$, with $r$ the number of ten edges. Also $p_1\ge p_3$. Let $l$ be the number of odd entries among the four. Comparing $t$, $t+1/2$ and $2t$ shows that $2(p_1+p_3)$ is at least the probability that $l$ minus the number of odd entries hitting at $2t$ is odd. This probability is $2/3$ for $l=1$ and at least $1/3$ for $l=2$, and in both cases $r\le3$ since the ratio-ten graph consists of paths. For $l=3$ it is at least $\frac23(\frac19+\frac2{15})$, and $r\le1$. Since $6.85p_1+p_3\ge3.925(p_1+p_3)$, these cases follow. For $l=4$, $r=0$ and every centred product is at least $-0.4$. This is checked by \texttt{oddunit.cpp} on $378{,}947$ primitive odd unit triples with $M\le400$ ($748$ direct sweeps), and by the plane estimate beyond. Then $p_1\ge(8-4E+2\sum T)/27$, where each positive $e$ is at most $1/7$, and the claim follows.
+
+\subsection{Degree five, five units}\label{ssec:5m5}
+
+\paragraph{Profile bounds.} Give all pairs weight $1582$ and triples $0$ temporarily. Let $C$ and $R$ be the numbers of colliding pairs and colliding triples among the three bins. The five profiles $005,014,023,113,122$ have $(C,R)$ equal to $(10,10)$, $(6,4)$, $(4,1)$, $(3,1)$, $(2,0)$, and score sums $6000$, $0$, $4582$, $-6000$, $164$. So $Y\le A+BC-DR$ with $(A,B,D)=(-18680,9586,5918)/3$. If there is an additive triple, $005$ is impossible and $(-8754,4459,4500)$ also works. For a triple $J$ let $E_J$ be its sum of $e$ values, $T_J$ its centred product, $R_J=(1+2E_J+T_J)/9$, $t_J$ its weight (nonzero only at $(1,4,7)$, $(2,5,8)$), and $r_J$ its number of ten edges. Define the loss
+\[
+G_J=\frac{2(B-D)}{D}E_J-T_J+\frac9Dt_JR_J+\frac{1704}{D}r_J\Bigl(\frac25-R_J\Bigr).
+\]
+A sufficient condition for $L\ge0$ is $\sum_JG_J\le(3000-A-10B/3+10D/9)\cdot9/D$. The right sides are $10360/2959$ and $1418/375$. For the second choice one may instead drop the ten-edge term and add $0.4544$ per ten edge. Put $\beta=3668/2959$.
+
+\paragraph{Uniform triple tables.} For nonadditive primitive unit triples the first loss, before triple and ten-edge terms, is at most $0.280$. It is at most $0.340$ with a ratio $1:4$, apart from the $149$ rows of \texttt{E5}. The second loss is at most $0.220$. It is at most $0.280$ with a signed relation of product $4$, apart from the $14$ rows of \texttt{E5a}. For $M\le1800$ this is checked by \texttt{plan5.cpp} and \texttt{plan5a.cpp}, $248{,}183{,}838$ triples per table (the range $1101$--$1800$ for \texttt{E5} gives the empty file \texttt{E5b}). Beyond $1800$ it follows analytically from Lemma~\ref{lem:plane}. Only the integer columns of these files are used.
+
+\paragraph{No additive triple, no ten edge.} Call a triple high if its first loss exceeds $0.34$. There are $85$ such primitive triples (\texttt{gen5.py}), with threshold $3.501$. If the high triples cover five vertices, or four vertices with internal sum above $1.461$, the configuration is enumerated by matching ratios. If a unique high triple has loss $V>0.441$ (eleven possibilities), some new vertex $c/g$ has $2F(c/g)>3.501-V-1.02$. Here $F(c/g)\le\beta E_t+(2\beta+8)\sum t_i/(cg)$, which caps the product at $1023$. In all, $919$ base quadruples and $45{,}158$ full sets are produced, and $808{,}297$ direct sweeps pass.
+
+\paragraph{No additive triple, at least one ten edge.} With high threshold $0.39$ for triples containing a ten edge, \texttt{ratios.py} lists $86$ primitive high ten-edge triples. Here $\alpha=5112/5918$, $g\le400$ and $cg\le3000$. \texttt{gen10.py} sets aside every ten edge together with any of $224$ primitive blocks, and any two high triples on one ten edge. It treats two disjoint ten edges without high triples ($6\cdot0.39+4\cdot0.28=3.46$) and a single ten edge ($3\cdot0.39+6\cdot0.34+0.28=3.43$, using that the ratio-$4$/ratio-$10$ graph is bipartite). It then applies the unique-high test with the ten-edge correction, giving $4723$ bases. \texttt{reduce10.py} prunes these to $914$ bases and $4846$ full sets, and all $1{,}124{,}057$ checks in \texttt{test5.cpp} pass. For disjoint blocks $ga,gb,gc,z,10z$, independent phases give positive slack. The error is at most $66/g$ or $33(a+b+c)/(gz)$. \texttt{fastblocks.cpp} integrates the $1{,}288{,}183$ default-cross cases exactly and sends $25{,}614$ small-cross cases to direct sweeps. None fails. As the audit stresses, two disjoint prescribed pairs do not fix both scales, and this block calculation retains the relative scale.
+
+\paragraph{At least one additive triple.} Orient all entries to be $1\bmod 3$. Then an additive triple has signed sum zero, two additive triples share at most one entry, and there are at most two. On an additive triple $E=0$ and $T=-1$, which contributes $1$ to the second loss. The two special weights keep the loss below $0.220$, and the $14$ \texttt{E5a} rows have loss at most $0.406$. With one additive triple and no ten edge, two exceptional triples are needed ($1+0.406+8\cdot0.28<1418/375$). \texttt{addex.py} gives $11$ size-four bases and $834$ full sets, passing $2398$ direct tests. In the remaining cases three independent relations are needed. These are two additive triples with a product-four relation or exception, one additive triple with a ten edge and a further relation, two additive triples with a ten edge, or one additive triple with two ten edges. \texttt{rank.py} and \texttt{rank.cpp} enumerate all placements and reduce to $289$ plane representatives and $646$ lines. The plane comparison uses reference maximum at least $60S$ with reference slack at least $1/4$, and the errors are at most $3/15+3/60=1/4$. There are $1{,}001{,}089$ direct checks, and all pass.
+
+\subsection{Degree five, two units}\label{ssec:5m2}
+Let the units be in reduced ratio $a:b$ ($a<b$), with collision indicator $A$, mean $C$, weight $h$, and $d=9+h$. Let $Z_i$ be the three higher hit indicators, $n=\sum Z_i$, $w_{ij}$ the higher pair weights, and $B_i$ the sum of the two mixed weights at $i$. Put $F_i=\E(AZ_i)=C/3+T_i/9$. With $B=\max(3.164,\max_iB_i)$, for each $i$,
+\begin{equation}\tag{C}\label{eq:C}
+\E Y\le B-3+(12+h+2.15-2B)C-(12+h-2B)F_i,
+\end{equation}
+valid for $3.164\le B\le4.3$. A doubling pair has $C=0$, and \eqref{eq:C} suffices. A nonadditive centred triple has $T\ge-0.45$ except the nine primitive triples of \texttt{neg450log} (\texttt{neg450.cpp} through $800$, and the plane estimate beyond). At most one higher entry makes an additive triple with the units.
+
+\emph{$b\ge96$.} Use a nonadditive entry in \eqref{eq:C} if $B=3.164$. Otherwise use an entry attaining $B$, which has $T\ge-0.2$ (\texttt{specabs.cpp}) and $B\le3.732$. The bounds are below $2.904$ and $2.988$.
+
+\emph{$3\le b\le95$.} Use $(\tau,N)=(0.04,37)$ for $1:4$, $(0.09,22)$ for $1:7$ and $1:10$, and $(0.15,10)$ otherwise. An entry is \emph{good} if $T_i\ge-\tau$ and $B_i\le3.164$. If all three are good, subtract $A(d-\lambda n)$ with $\lambda=(d-1.582)/2$. The remainder has expectation at most $0.020$. This uses \texttt{basebound.py} on $1489$ normalised triples (maximum $176/9000$) when two higher ratios are small. So $\E Y\le0.020+(d-\lambda)C+\lambda\tau/3\le3$, verified by \texttt{cert2.py}. If there is a bad entry, it is listed with $g\le4/\tau$ and $cg\le4(a+b)/\tau$ (\texttt{m2create.py}, \texttt{anchor2.py}, \texttt{list2.py}). Choose an anchor. A second bad entry, or a small ratio between the anchor and another entry, fixes one of the $11{,}074$ bases in \texttt{m2bases}. These pass \texttt{ext4.cpp}, with $1{,}173{,}005$ small-ratio tests and $2{,}273{,}598$ values of $z$. Otherwise there is one anchor and two good entries. If the good pair has no small ratio, a twelve-row pointwise inequality, with $B_0=3.732$ or $4.3$, is verified in \texttt{cert2.py}. If it does have one, the $6294$ cases in \texttt{m2blocks} carry linear majorants in \texttt{bdual}, and \texttt{verifyblocks.py} checks $6292$ of them. The remaining configurations $(1,6,7)$ or $(1,9,10)$ with $(1,10)$ pass \texttt{rem2.cpp}, with $1191$ default comparisons and $212$ direct checks.
+
+\subsection{Degree five, three units}\label{ssec:5m3}
+Let the unit triple have primitive maximum $M$, signed pair sum $E$, triple collision probability $R$, weight $t$ and three-distinct-bin probability $D=1-C+2R$, where $C=1+2E/3$. Let $u_i$ be the unit pair weights raised to at least $1.582$, $C_i$ their collision probabilities, and $Z_1,Z_2$ the higher hits, with joint probability $P$ and weight $w$. For a higher entry $z$ put $\delta(z)=\max\bigl(0,\sum_jb_j-4.746,\max_i(b_{\mathrm{opp}\,i}-1.582+t_i)\bigr)$ and $B=(6+t)R+\sum u_i(C_i-R)+7.746D-4/3$. Then
+\begin{equation}\tag{D}\label{eq:D}
+\E Y\le B+(4.418+w)P-\tfrac23+(\delta_1+\delta_2)(\tfrac13-P)-16.746\Pr(D\text{ and neither higher entry hits}).
+\end{equation}
+For $\delta_1+\delta_2\le0$, $1.136$ or $1.704$, the two middle terms total at most $0.250$, $0.438$ or $0.550$.
+
+\emph{$M\le100$.} \texttt{select3.py} keeps $3407$ of the triples in \texttt{small100}. A violation needs a higher entry satisfying a necessary inequality, and \texttt{gather3.py}/\texttt{gather3.cpp} produce $5261$ quadruples. These pass \texttt{ext4.cpp} (mode 2), with $453{,}967$ default tests and $467{,}952$ direct sweeps. For $M>100$ the heavy unit ratios are $1:2$, $1:4$, $1:5$, $1:10$, $4:5$, $2:5$ and $5:8$ (\texttt{heavy.py}). The four bases in \texttt{heavy4} pass \texttt{ext4.cpp} (mode 3), with $84$ default comparisons and $164$ direct sweeps. Thereafter the correction is $0.550$ or $0.438$.
+
+\emph{Nonresonant, $M>100$.} The sufficient ceilings are $B\le2.450$ and $B\le2.562$, with $B=7.746-4/3-6.164C+(16.746-u)R+0.4u$ ($u=0.568$ with a ten edge, else $0$). \texttt{unit3.cpp} checks $248{,}020{,}056$ triples with $101\le M\le1800$ ($46{,}160$ fallback sweeps, no exceptions). Above $1800$ the plane estimate gives $T\le0.215$, or the pair-relation bounds.
+
+\emph{Resonant, $M>100$.} Write the triple as $x-3Y,x,x+3Y$. The distinct-bin event is $\|xu\|\ge3|v-1/3|$, with $u=3gt'$ and $v=\|Yu\|$. On the band $5/18\le v\le7/18$,
+\begin{equation}\tag{E}\label{eq:E}
+h\le0.032,\qquad\Pr(D\text{ and }I)-4/27-h\ge0.006,\qquad h=(B+0.438-3)/16.746.
+\end{equation}
+Each higher ratio $a/b$ shifts the band probability by $e(a,b)$ with $|e|\le4/(9ab)$. So a violation needs the two to sum to more than $0.006$. This leaves ratios with $ab\le450$, or one of $34$ ratios with $ab\le90$ together with a bounded second ratio (\texttt{apdesign.py}, \texttt{apbad.py}). \texttt{apcases.py} yields $883$ ratio pairs. These give $13{,}884$ explicit five-sets and, after \texttt{refineap.py}, $79$ plane patterns. \texttt{apsmart.cpp} performs $274{,}775$ sweeps plus the $13{,}884$ mixed checks, with minimum slack above $0.0654$.
+
+\subsection{Degree five, four units}\label{ssec:5m4}
+Let $z$ be the higher entry.
+
+\paragraph{A doubling pair $x,2x$ among the units.} Index the entries $x,2x,b,c,z$. Over the nine label assignments and both values of $Z$ (eighteen states), use the moment variables $e'_{uv}=(3D_{uv}-1)/2$, $T'_{uvs}=9R_{uvs}-1-2\sum e'$ and $T'_{uv4}=(9Z-3)D_{uv}$. Nonadditive triples satisfy $T\ge-0.22$, or $-0.28$ with a product-four relation, apart from the $216$ triples of \texttt{low4data}. \texttt{low4.cpp} checks $435{,}978{,}340$ triples through $1600$. In \texttt{dverify.py} the three sub-cases (no additive triple; one additive mixed triple; an additive unit triple, with cutoff $35$) are certified by $94$ nonnegative integer coefficient lists in \texttt{ddual}, each satisfying $10^6Y-\sum cv\le3000000$ on all states. The maximum left side is $523704091/175$. All reserved configurations have three independent relations (\texttt{drank.py}). They give $443$ all-unit and $1021$ mixed bases for \texttt{ext4.cpp} ($9520$ and $64577$ default comparisons, $22113$ and $62099$ direct sweeps), and $763$ planes for \texttt{drank.cpp} with $h\le20$ and $2{,}778{,}416$ direct checks.
+
+\paragraph{An additive triple $a,b,a+b$ and another unit $w$, no doubling.} The first three occupy exactly two labels. With $S$ the number of them sharing the label of $w$,
+\[
+\E Y\le B-\tfrac12\textstyle\sum F_i+\delta/3,\qquad B=1.609333\ldots-1.388E-\tfrac{16.746}9T+0.2272\cdot(\#\text{ten edges}),
+\]
+where $E=\sum e(i,w)$, $T=\sum T(i,j,w)$ and $F_i=T(i,w,z)$. Unit triples satisfy $T\ge-0.115$ except products $4,7,10$ and the $50$ triples of \texttt{lo115b} (\texttt{low115.cpp}, $294{,}487{,}052$ triples). Mixed triples satisfy $T\ge-0.160$ except products $4,7$ and the $100$ triples of \texttt{lo160} (\texttt{low160.cpp}, $550{,}532{,}633$ triples through $2050$). Without structure $B\le2.356$, and $2.390+0.42+0.568/3<3$. \texttt{arank.py} produces $786$ full sets (\texttt{test5.cpp}), $166$ all-unit and $207$ mixed bases ($4409$/$21141$ default comparisons, $10260$/$17311$ direct sweeps), and $1261$ planes (\texttt{arank.cpp}, $h\le20$, $1{,}779{,}076$ sweeps). For structured units, \texttt{aunit.cpp} checks $173$ planes with $h\le28$ and $110{,}466$ direct checks of $B$. The $74$ quadruples above threshold pass \texttt{ext4.cpp} ($2293$ default, $4228$ direct).
+
+\paragraph{Parity cases.} Table~\ref{tab:45parity} summarises the nine parity cases. All of them use the six translates and the moment certificate scheme. The moment certificates are nonnegative integer combinations of moment constraints, checked pointwise on every state by rational arithmetic. Branching on every exceptional relation raises the rank until a plane, a point or a base is reached, and these are closed as in \S\ref{ssec:45tools}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{0.9cm}p{5.3cm}p{8.2cm}@{}}
+\toprule
+Code & Main tools & Final computations\\
+\midrule
+41 & first profile bound at $t,t+\tfrac12,2t$; \texttt{E4odd} (\texttt{odd4.cpp}, $53{,}231{,}865$ triples) & $81$ high triples, max loss $0.72913$ (\texttt{odd4.py}); $(3,5,17,23)$ by \texttt{ext4.cpp}; $23$ full sets by \texttt{test5.cpp}\\
+01 & $Q\ge1/2,\,2/7,\,0.285,\,0.11$ for $o=1,2,3,4$ (\texttt{qodd.py}, $5409$ triples, max $4/11$) & \texttt{podd.py}: $13$+$27$ bases ($769$/$5780$ default, $695$/$1602$ direct); $17$ planes, \texttt{prank.cpp}, $h=10$, $440{,}566$ sweeps\\
+10 & $30$ states; \texttt{odual}, $1516$ certificates, max $35999880371/120\le3\cdot10^8$ & $77$+$188$ bases ($4606$/$20556$, $4338$/$11151$); $522$ of $530$ full sets distinct, pass \texttt{test5.cpp}; $15$ planes, \texttt{orank.cpp}, $46{,}047$ tests\\
+11 & $45$ states; \texttt{verify11.py}, \texttt{cert11} ($708$ entries) & $27002$ points; $296$+$2973$ bases ($27214$/$523200$, $16813$/$210190$); $12062$ planes, \texttt{plane11.cpp}, $1{,}543{,}569$ sweeps\\
+20, 30 & $56$ and $112$ rows; \texttt{a20.cpp} ($59766$, $4848$ exceptions); \texttt{slopes20/30} & see Table~\ref{tab:45twenty}\\
+31 & $320$ states, $51$ columns; \texttt{stat31.py}, \texttt{s31cert}, \texttt{replay31.py}; \texttt{auxplane.cpp}; \texttt{fast31.cpp} & see Table~\ref{tab:45twenty}\\
+40 & $336$ states, $63$ columns; \texttt{new50.py} ($960$ H, $22356$ F events) & \texttt{last40.cpp}: $1{,}187{,}747$ points, $91$ sweeps, min slack $>0.27279$\\
+21 & $308$ states, $52$ columns; \texttt{aux21.cpp} ($13546$ requests) & $41165$ sweeps, $621{,}410{,}590$ steps, min slack $>0.19816$\\
+\bottomrule
+\end{tabular}
+\caption{The nine parity cases with four units in degree five. Code $o\varepsilon$: $o$ odd units, $\varepsilon=1$ if the higher entry is odd. Pairs $x$/$y$ are counts for all-unit and mixed bases.}\label{tab:45parity}
+\end{table}
+
+\emph{Case 41 (all odd).} The three phases $t$, $t+1/2$ and $2t$ partition each frequency's hits. So the first five-unit profile bound applies with the modified loss $G=\beta E-T+(27/5918)t_JR+(9/5918)(1/3-R)\sum\delta$. The possible excesses are $528$ at $3:5$ and $431$ at $1:9$, and at most one excess edge occurs. The threshold is $3.501$, and $0.72913+9\cdot0.28<3.501$.
+
+\emph{Case 01 (four even units, odd $z$).} Let $Q$ be the probability of profile $310$ or $211$. Comparing occupancy parities at $t$ and $t+1/2$ gives the stated bounds on $Q$. For $o=4$ the bound uses a bipartite multigraph argument and $\Pr(\text{a pair agrees at both phases})=(1+5e)/6$. Then
+\[
+\E Y\le6.164-9.164/3-1.507Q+0.2272\cdot(\#\text{ten edges})+(\text{mixed triples}),
+\]
+where a mixed triple $(2,3,8)$ or $(3,4,10)$ contributes at most $0.25$. With exactly two ten edges, replace $1.507$ by $2.209$. Three ten edges force $(1,10,100,1000)$. The remaining structured cases give three independent relations, handled by \texttt{podd.py}.
+
+\emph{Cases 10 and 11 (one odd unit).} Here we compare $t$ with $t+1/2$. The even units keep their labels and the odd unit changes label. In case 11 the odd higher entry hits at most once over the two phases. In case 10 the fixed-ratio components (\texttt{ofirst.py}, \texttt{ocases.py}, \texttt{ogen.py}) are certified by \texttt{oexact.py}/\texttt{overify.py} with $10^8\cdot(\text{averaged score})-\sum cv\le3\cdot10^8$. In case 11 the rank recursion uses three levels of triple bounds: $-0.28$; $-0.22$; and $-0.115$ for unit triples, $-0.160$ for mixed. At ranks $0,1,2$ the node counts by level are $(1,0,0)$, $(5,9,3)$ and $(221,265,204)$. Planes are handled with \texttt{planes11.py}, reference maximum at least $60\max S_i$ and slack at least $0.05+3/h$.
+
+\emph{Cases 20, 30, 31.} A second list of labels replaces each odd unit by its missing label. On the odd sublist it has the same partition law, so differences of moments have mean zero. Triples with exactly two odd entries also get the centred product of the doubled frequencies. Exceptions to $|T-P(q)|\le n/1000$ for a forced relation $q$ are generated by \texttt{a20.cpp} using Lemma~\ref{lem:second} (inputs \texttt{a20in}: $563$ pairs, and \texttt{a30in}: $116$ pairs). In case 31 the full partition law at $t$ and at the doubled list adds $28$ zero-mean columns. The auxiliary input \texttt{a31in} has $6819$ rows, the replay uses $15686$ coefficient lists, and the terminal checks use $17{,}021{,}487$ systems. For many planes \texttt{fast31.cpp} applies a single linear certificate on the whole plane, with exceptions via $183$ short relations (\texttt{smoothin}/\texttt{smoothout}, $7200$ exceptions) and \texttt{opt80}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Check & 20 & 30 & 31\\
+\midrule
+Recursion nodes (ranks $0$--$2$) & 4234 & 3592 & --\\
+Terminal systems & 3572833 & 3975179 & 17021487\\
+Direct points & 179585 & 121871 & 1571230\\
+Four-unit bases & 1897 & 4103 & 4437\\
+\quad default comparisons & 170230 & 425283 & 676187\\
+\quad direct sweeps & 118936 & 267177 & 290135\\
+Mixed bases & 8142 & 4151 & 80754\\
+\quad default comparisons & 2143696 & 774724 & 37302233\\
+\quad direct sweeps & 644016 & 336952 & 6980387\\
+Other planes & 115938 & 57472 & 1088953\\
+Points passing moment filter & 16460311 & 3745351 & 55806329\\
+Plane sweeps incl.\ exceptional weights & 678936 & 113191 & 3269842\\
+\bottomrule
+\end{tabular}
+\caption{Replay counts for cases 20, 30 and 31. In case 31, $943{,}811$ planes passed the additional linear test, using $40{,}547{,}148$ selected directions and the $125$ vectors of \texttt{reg31}.}\label{tab:45twenty}
+\end{table}
+
+\emph{Case 40 (four odd units, even $z$).} No pair weight can exceed $1582$ and no positive triple occurs, so default scores majorise. The $63$ moment columns comprise the higher bit, $28$ partition-law differences, six sign-product differences, six energies, ten centred triples, six triples with $2z$, and six with doubled units. A row $q$ certifies $\E Y\le6000$ via
+\[
+4\sup_{\mathcal M}q\cdot\mathcal M\le\min_{\text{states}}\bigl\{4000(6000-Y)+X\cdot q\bigr\},
+\]
+where $X$ is the scaled moment row and $\mathcal M$ ranges over a box containing the expectations. The box uses unit energies in $[-1/5,1/80]$ and triple lower bounds $-\chi(p)/p-1/20$ or $-1/20$. Any violation forces an H event (unit ratio of product below $80$, or a short relation with $p\le20$, $p\equiv1\bmod3$) or an F event (a negative \texttt{opt50} triple, or one of $19686$ residual exceptions from $12{,}894{,}810$ trials). The steps are as follows.
+\begin{itemize}[leftmargin=2em]
+\item Ranks $0$ and $1$: \texttt{addapply.py}, the empty system and $82$ orbits.
+\item Rank $2$: $16444$ representatives (\texttt{gr40.cpp}). The $24$ rows of \texttt{rslope40} leave $28$ misses. Nine indices go to \texttt{ninecert}/\texttt{r9}: $249830$ systems, $3245$ planes, $34801$ points and $76$ bases passing \texttt{ext4}.
+\item Rank $3$: $2{,}196{,}064$ planes (\texttt{g350.cpp}). The box check leaves $33788$, and $85$ more rows leave $3428$. These and the $3245$ planes pass \texttt{planeck40.cpp} with $907203$ point tests, $51637$ forwarded.
+\item Rank $4$: \texttt{cross40} makes $263{,}099{,}996$ tests and forwards $1{,}983{,}663$. Two-F supports give $8022$ planes (\texttt{pp40.cpp}). The two- and three-F lists have $4{,}614{,}053$ hits, of which $6757$ are forwarded.
+\end{itemize}
+Finally \texttt{last40.cpp} tests $1{,}187{,}747$ distinct points using the banks \texttt{rslope40}, \texttt{newsl41} and \texttt{rslope41}. Only $91$ need an actual sweep ($5{,}415{,}660$ steps, largest coordinate $124999$), and the minimum slack among them is above $0.27279$. The audit's independent integration gives $0.2727929339$ at $\{1,6,7,25,31\}$.
+
+\emph{Case 21 (two odd units, two even units, odd $z$).} There are $308$ states and $52$ columns (\texttt{statem21}). Initial stages use \texttt{c215} and later stages \texttt{cfix}. The certificate inequality is $4\cdot10^6(Y-6000)-R\cdot X+4H\le0$ on every retained state (\texttt{plus21.py}, \texttt{makepinputs.py}). At ranks $0$ and $1$, \texttt{event21.py} handles the $263$ certificates of \texttt{rank0121}. This gives $303777$ direct rank-three branches, and $122175$ rank-two systems of which $83902$ survive the congruence tests. Forced-relation exceptions ($13546$ requests) come from \texttt{aux21.cpp} using both derivative bounds. Planes are tested by \texttt{rank21.cpp} and \texttt{fused21.cpp}, with energy radii $1/25$, $1/80$ and $1/200$ and triple tolerances $0.08$ (cutoff $16$) or $0.05$ (cutoff $20$). Points go to \texttt{tend21.cpp}. Remaining planes use the reference test (\texttt{fltblock21.h}) or, for planes splitting into two proportional groups, an exact product of the two group laws (\texttt{speedblock21.cpp}). There were $184$, $284$ and $334$ slope rows at the three stages. Over seven batches, $41165$ sweeps used $621{,}410{,}590$ endpoint steps with maximum entry $375700$. All passed, with minimum slack on these sweeps above $0.19816$. The audit's value is $0.1981655677$ at $\{1,9,10,26,35\}$.
+
+This completes degree five.
+
+\begin{remark}[A uniform criterion, not needed above]
+Let $W$ be the rational span of the integer relations $a\cdot v=0$ with $|a_i|\le1600$. If $5\le k\le11$ and $\dim W\le2$, then $L\ge0$. This follows by comparing the line $tv$ with Haar measure on the subtorus (cost $18000k/801$ in thousandths) and evaluating $\E z^X$ through the supports of relations in $W$ (\texttt{ranktwo.py}). For $k=5$ there are $9$ partitions, and the bounds before smoothing are $92$ (dimension $\le1$) and $878$ (dimension $2$) in thousandths. Both stay below $1000$ after adding $18000\cdot5/801$. The degree-five proof above does not use this criterion.
+\end{remark}
+
+\subsection{Audit}
+The independent audit (Section~\ref{sec:ai}) passed degrees four and five. It reproduced the minima $1231/12$, $10909/27500$, $9587/28875$ and $179/42000$ by independent code. It recovered the $308$ and $336$ distinct state rows of cases 21 and 40 with independent code. It regenerated the signed exception lists of the auxiliary searches. It reconstructed the rank-two systems of cases 21 and 40 and recovered the $2{,}196{,}064$ plane orbits of case 40. It re-integrated the terminal sweeps of both cases. It found no counterexample or proof-breaking gap in these degrees. It did not independently rewrite every shortcut in the rank recursion or every specialised dual verifier, so those rely on the archived checkers. It recorded two clarifications, both incorporated above: the block calculation must keep the relative scale of two disjoint prescribed pairs, and redundant relations may be dropped only when their consequences are kept. It also recorded one harmless discrepancy. The archival exception search includes equality at the derivative cutoff, while the independent one excludes it, which accounts for exactly $1072$ surplus calls with identical exception sets. The audit's own independent point checks for cases 11, 20, 30 and 31 cover $27{,}002$, $179{,}585$, $121{,}871$ and $1{,}571{,}230$ lists, with least slacks above $0.3809$, $0.2142$, $0.1851$ and $0.1537$.

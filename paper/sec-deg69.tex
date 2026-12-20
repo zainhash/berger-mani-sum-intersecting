@@ -1,0 +1,836 @@
+% AI draft, not yet checked by a mathematician.
+% Section on degrees 6--9. Body only; assumes amsmath, amsthm (theorem, lemma,
+% proposition, remark, definition), booktabs, enumitem, and the macros \E, \F.
+
+\section{Degrees six to nine: exact certificates}\label{sec:deg69}
+
+Throughout this section $T$ is a finite set of $k\in\{6,7,8,9\}$ distinct
+positive integers, $S(t)=\{x:\{xt\}\in[1/3,2/3)\}$ with $t$ uniform on
+$[0,1)$, and $h$ is the multiplier of Section~\ref{sec:multiplier}, measured in
+thousandths. Put
+\[
+  \sigma_k(U)=(-1)^{k+1}h(U)\qquad(U\subseteq T).
+\]
+Since $L(T)=1+(-1)^{k}\E_t h(T\cap S(t))$, the inequality $L(T)\ge 0$ is
+equivalent to
+\begin{equation}\label{eq:deg69-target}
+  \E_t\,\sigma_k\bigl(T\cap S(t)\bigr)\;\le\;1000 .
+\end{equation}
+So in even degree one bounds the mean of $-h$ and in odd degree the mean of
+$h$. In degrees six to nine we prove~\eqref{eq:deg69-target} by finite
+comparisons checked exactly by computer. This section states the comparison
+lemma behind every such check, the deductions allowed inside it, and the
+inventory showing that the checks cover all cases. The individual
+certificates (price vectors, state lists, verifier sources) are in the eleven
+archives listed in Table~\ref{tab:deg69-archives}. The arguments are
+computer-assisted, and their correctness rests on the lemmas below together
+with the correctness of the archived verifiers.
+
+\subsection{Profiles and exhaustiveness}\label{ssec:deg69-profiles}
+
+Dividing $T$ by $\gcd(T)$ preserves every reduced ratio. The substitution
+$t\mapsto gt$ preserves uniform measure on the circle, so it also preserves
+the integral in~\eqref{eq:deg69-target}. We may therefore assume
+$\gcd(T)=1$. Call an entry a \emph{unit} if it is prime to three and a
+\emph{nonunit} otherwise.
+
+\begin{definition}[Profile]\label{def:profile}
+For normalized $T$ let $a$ and $b$ be the numbers of odd and even units, and
+$c$ and $d$ the numbers of odd and even nonunits. The \emph{profile} of $T$ is
+$(k,m,c,a)$, where $k=|T|=a+b+c+d$ and $m=a+b$. In degree nine we often write
+the profile as the three-digit key $mca$; for example $612$ means
+$(9,6,1,2)$.
+\end{definition}
+
+The profile records all four counts, since $b=m-a$ and $d=k-m-c$.
+Because $\gcd(T)=1$, some entry is prime to three and some entry is odd
+(possibly different entries), so $m=a+b\ge1$ and $a+c\ge1$.
+
+\begin{lemma}[Number of profiles]\label{lem:profile-count}
+For each $k\ge1$ the number of quadruples $(a,b,c,d)\in\mathbb Z_{\ge0}^4$ with
+$a+b+c+d=k$, $a+b\ge1$ and $a+c\ge1$ is
+\[
+  \binom{k+3}{3}-2(k+1)+1
+  =\sum_{m=1}^{k}\bigl((m+1)(k-m+1)-1\bigr).
+\]
+For $k=6,7,8,9$ this equals $71$, $105$, $148$ and $201$, a total of $525$.
+\end{lemma}
+
+\begin{proof}
+There are $\binom{k+3}{3}$ nonnegative quadruples with sum $k$. Those with
+$a+b=0$ are the $k+1$ pairs $(c,d)$ with $c+d=k$. Those with $a+c=0$ are
+likewise $k+1$ in number. The only quadruple in both families is
+$(0,0,0,k)$. Inclusion--exclusion gives the first expression. For the
+second, fix $m$. Then $a\in[0,m]$ and $c\in[0,k-m]$ are free, except that
+$a=c=0$ is excluded.
+\end{proof}
+
+For the record, the numbers of profiles with $m=1,\dots,k$ are
+$11,14,15,14,11,6$ in degree six, $13,17,19,19,17,13,7$ in degree seven,
+$15,20,23,24,23,20,15,8$ in degree eight and
+$17,23,27,29,29,27,23,17,9$ in degree nine. These numbers follow from
+the second formula.
+
+\begin{remark}[Machine check of the partition]\label{rem:census}
+The file \texttt{r12/coverage.csv} has one row $(k,m,c,a)$ per profile,
+together with the first cumulative inventory in which the profile is
+certified. The script \texttt{r12/census.py --complete} enumerates the
+quadruples of Lemma~\ref{lem:profile-count} independently and checks equality
+of sets, not merely of counts, against the union recorded in
+\texttt{progress12.py}. A row in the inventory certifies nothing by itself;
+each row points to the mathematical argument and verifier that bound the
+corresponding integral.
+\end{remark}
+
+\subsection{Residue lists, cells and translates}\label{ssec:deg69-states}
+
+Fix a \emph{translate number} $M\in\{12,18\}$. (Some refinements use
+$M=36$; see Remark~\ref{rem:variants}.)
+
+\paragraph{Orientation and residue lists.}
+Replacing $x$ by $-x$ changes $\{xt\}$ to $1-\{xt\}$ off a null set, and the
+arc $[1/3,2/3)$ is symmetric up to endpoints. Hit indicators are therefore
+unchanged almost everywhere, and every score depends only on absolute values.
+We may thus work with \emph{signed} frequencies $b_i=\varepsilon_i n_i$.
+Choose signs so that each unit is $\equiv1\pmod 3$. On eighteenths odd units
+then have residues in $\{1,7,13\}$ and even units in $\{4,10,16\}$ modulo
+$18$, and nonunits lie in $\{3,9\}$ (odd) or $\{12,0\}$ (even), with $3$ and
+$12$ marking order exactly one at three. On twelfths, odd units lie in
+$\{1,7\}$, even units in $\{4,10\}$, odd nonunits are taken to $3$, and even
+nonunits lie in $\{0,6\}$. Multiplying the whole list by $7$ (or by $13$ on
+eighteenths) preserves uniform measure and all reduced ratios, and fixes the nonunit
+residues. On eighteenths it cycles $1,7,13$ and $4,10,16$; on twelfths it
+exchanges $1$ and $7$ and fixes $4$ and $10$. The sorted
+residues, taken up to this action, form a finite set of \emph{residue lists}
+for each profile. For example, on eighteenths the number of unit residue
+lists with $a$ odd and $m-a$ even units is
+$\bigl(\binom{a+2}{2}\binom{m-a+2}{2}+2\delta\bigr)/3$, where $\delta=1$ if
+$3\mid a$ and $3\mid m-a$ and $\delta=0$ otherwise, since both nontrivial
+rotations fix exactly the balanced multiplicities.
+
+\paragraph{Cells.}
+Put $d_i=M$ if $b_i$ is a unit and $d_i=M/3$ otherwise, and let
+\[
+  x_i(t)=\bigl\lfloor d_i\{b_it\}\bigr\rfloor\in\mathbb Z/d_i,
+  \qquad w_i=d_ib_i/M\bmod d_i .
+\]
+Here $w_i$ is an integer because $3\mid b_i$ when $d_i=M/3$.
+
+\begin{lemma}[Hits on translates]\label{lem:hits-translates}
+For $j\in\mathbb Z$ and almost every $t$,
+$x_i(t+j/M)=x_i(t)+jw_i \pmod{d_i}$, and $b_i$ hits at $t+j/M$ exactly when
+this cell lies in $[d_i/3,2d_i/3)$. In particular the $M$ hit sets
+$H_0,\dots,H_{M-1}$ of $T$ at the translates $t+j/M$ are determined by the
+cell vector $x=x(t)$ and the residues.
+\end{lemma}
+
+\begin{proof}
+$\{b_i(t+j/M)\}=\{b_it\}+jw_i/d_i \pmod 1$, and $3\mid d_i$, so the arc
+$[1/3,2/3)$ is a union of cells.
+\end{proof}
+
+Write $F_M(t)=\sum_{j<M}\sigma_k(H_j)$. By translation invariance
+$\E F_M=M\,\E\sigma_k(T\cap S(t))$, so~\eqref{eq:deg69-target} becomes
+\begin{equation}\label{eq:deg69-target-M}
+  \E F_M\le 1000M .
+\end{equation}
+For $M=18$ the target is $18000$. For $M=12$ the verifiers multiply $F_{12}$
+by $3/2$ and round up before comparing with $18000$. For any integer $S$,
+even a negative one, $\lfloor\tfrac23\lceil\tfrac32S\rceil\rfloor=S$, so the
+rounding loses no information.
+
+\paragraph{Symmetries and states.}
+The following operations preserve the law of $F_M$:
+\begin{enumerate}[label=(S\arabic*)]
+\item translation $t\mapsto t+1/M$, which sends $x\mapsto x+w$ and permutes
+  the summands of $F_M$ cyclically;
+\item simultaneous reflection $t\mapsto-t$, which sends
+  $x_i\mapsto d_i-1-x_i$ off a null set;
+\item permutation of entries with equal residue;
+\item independent reflection $x_i\mapsto d_i-1-x_i$ of a single coordinate
+  whose residue satisfies $2w_i\equiv0\pmod{d_i}$ (residues $0,9$ modulo
+  $18$, and $0,6$ modulo $12$). This is realized by negating that frequency,
+  which keeps its residue and its hits.
+\end{enumerate}
+
+\begin{definition}[State]\label{def:state}
+For a residue list $V$ a \emph{state} is an orbit of cell vectors
+$x\in\prod_i\mathbb Z/d_i$ under (S1)--(S4). A verifier stores one
+representative: a unit of residue $1$ (residue $4$ if all units are even) is
+translated to cell $0$, indices are sorted inside each residue class, the unit
+word is minimized over admissible anchors and common reflection, and every
+sorted nonunit completion is kept, with folding at self-opposite residues.
+The map $\pi:t\mapsto[x(t)]$ is defined off a null set.
+\end{definition}
+
+Keeping more than one representative of an orbit is harmless; keeping
+none is not. Each archive therefore checks coverage independently, using
+orbit counts by Burnside's lemma (cycle counts of translations and reflected
+translations on each residue class) or explicit enumeration.
+
+\subsection{Pointwise upper scores}\label{ssec:deg69-scores}
+
+On a translate with hit set $H$ the value $\sigma_k(H)$ depends on the actual
+magnitudes in $H$ through reduced ratios, and the state does not determine
+these. A \emph{pointwise upper score} is a function $G$ on states such that
+\begin{equation}\label{eq:deg69-pointwise}
+  F_M(t)\le G(\pi(t))\quad\text{for almost every }t,
+\end{equation}
+for every set $T$ with the given residue list (and, inside a branch, the
+given prescribed relations; see \S\ref{ssec:deg69-certificate}). The base
+values per translate are
+\[
+  \sigma_k(\varnothing)=(-1)^{k+1}3000,\qquad
+  \sigma_k(\{x\})=(-1)^{k}3000,
+\]
+and $0$ for $|H|\ge4$. For $|H|\in\{2,3\}$ the default value is that of an
+unlisted pair or triple ($1582$ or $0$, with sign $(-1)^{k+1}$). In even
+degree, nonpositive charges on three or more hits are dropped, which is
+valid because triple weights are nonnegative.
+
+\begin{definition}[Compatibility]\label{def:compat}
+Let $P\subseteq T$ with $|P|\in\{2,3\}$ and let $p$ be a signed primitive
+integer tuple on $P$. Then $p$ is \emph{compatible} with a state if
+\begin{enumerate}[label=(\roman*)]
+\item (residue test) there is a common scalar $s$ with $b_i\equiv sp_i\pmod M$
+  on $P$;
+\item (cell test) there is an interval of positive length in $u\in[0,1)$ on
+  which $\lfloor d_i\{p_iu\}\rfloor=x_i$ for all $i\in P$. The relevant
+  breakpoints are the multiples of $1/(|p_i|d_i)$.
+\end{enumerate}
+\end{definition}
+
+If the true restriction is $b|_P=g\,p$ with $g\in\mathbb Z\setminus\{0\}$,
+then $p$ passes both tests, with $s=g$ and $u=\{gt\}$. This is the only fact
+about compatibility that the proofs use: \emph{the true primitive pattern is
+never rejected}. The basic upper score adds to the default, on every isolated
+two- or three-element hit set, the largest positive excess over any
+compatible pattern from the table, counted with its translate multiplicity.
+For pairs, in even degree, one subtracts the least compatible pair cost
+instead.
+
+\begin{lemma}[Multiplicity caps for a fixed ratio]\label{lem:caps}
+Fix an absolute ratio $\rho>1$. Within one residue class of size $s$, the
+pairs with ratio $\rho$ form vertex-disjoint paths increasing in absolute
+value, so there are at most $s-1$ of them. Between two distinct classes,
+pairs with a fixed ordered signed ratio form a matching, so there are at most
+as many as the smaller class.
+\end{lemma}
+
+\begin{proof}
+The magnitudes are distinct. Given $x$, at most one $y$ satisfies
+$|y|=\rho|x|$ and at most one satisfies $|y|=|x|/\rho$. So every vertex has
+in- and out-degree at most one, and no directed cycle can exist.
+\end{proof}
+
+These caps bound, for instance, the number of unit pairs at ratio $1{:}10$
+(the only positive unit pair excess, $568$), and the restorations used when a
+ratio is excluded edge by edge.
+
+\subsection{Statistics with controlled means}\label{ssec:deg69-stats}
+
+A \emph{statistic} is a vector-valued function $X$ on states. Its proven mean
+set $C$ is a set with $\E X(\pi(t))\in C$. Three kinds are used.
+
+\begin{lemma}[Coarsening identity]\label{lem:coarsening}
+Let $r\in\{2,3\}$ (also $r=6$ in some degree-six arguments) with $r\mid d_i$
+for all $i$, and put $D_i=d_i/r$. Let $e$ be any function of coarse vectors in
+$\prod\mathbb Z/D_i$ that is invariant under coarse translation by $w$ and
+under the coarse forms of (S2)--(S4). Then
+\[
+  Z_e(x)=\sum_{k=0}^{r-1}e\Bigl(\bigl\lfloor((x+kw)\bmod d)/r\bigr\rfloor\Bigr)
+         -r\,e(x\bmod D)
+\]
+is a well-defined function of the state, and $\E Z_e(\pi(t))=0$.
+\end{lemma}
+
+\begin{proof}
+Since $\lfloor x_i/r\rfloor=\lfloor D_i\{b_it\}\rfloor$, the $k$-th term is $e$
+of the coarse cell vector at $t+k/M$. Also
+$\lfloor rD_i\{b_it\}\rfloor\equiv\lfloor D_i\{rb_it\}\rfloor\pmod{D_i}$, so
+$x\bmod D$ is the coarse cell vector at phase $rt$. Translation and dilation
+by $r$ both preserve the uniform measure, so each of the $r$ first terms and
+the last term have the same mean. For well-definedness: translating $x$ by $w$
+replaces $\{0,\dots,r-1\}$ by $\{1,\dots,r\}$, and the term $k=r$ is the
+$k=0$ term translated by $w$ on the coarse grid. Reflection reverses the
+order of the terms, and permutations and individual folds commute with the
+construction.
+\end{proof}
+
+In the verifiers $e$ ranges over indicator functions of coarse orbits, so the
+statistic is the vector of all $Z_e$ and its mean set is $\{0\}$. In the
+integer check the identity contributes columns with coefficients
+$1,1,-2$ ($r=2$) or $1,1,1,-3$ ($r=3$). The lemma holds for \emph{any} fixed
+function of the orbit. This point matters in \S\ref{ssec:deg69-inventory}.
+
+\begin{lemma}[Pair laws]\label{lem:pairlaw}
+For $a\in\mathbb Z$ and $0\le z,i<M$ let
+$C_a(z,i)=M\,\#\{0\le j<a:\lfloor(Mj+z)/a\rfloor=i\}-a$, with $C_0=0$. Let
+$p,q>0$ be coprime and $s=\pm1$. The joint law of the cells of $(pt,sqt)$ on
+$M\times M$ cells is
+\[
+  \frac1{M^2}+\frac{s\,C_{sq}^{\,\mathsf T}C_p}{M^3pq},
+\]
+where subscripts are read modulo $M$. If one coordinate is a nonunit, its
+cells are merged in triples.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+For $s=+1$, split the circle into $Mpq$ equal intervals indexed by $Mb+z$.
+The residues of $b$ modulo $q$ and modulo $p$ are independent and uniform,
+which gives the product of the two count factors for fixed $z$; the linear
+terms cancel by uniform marginals. One checks $C_{a+M}=C_a$ and
+$C_{-a}(z,i)=-C_a(M-1-z,i)$, and the case $s=-1$ follows by reflecting the
+second cell. The audit rederived the joint cumulative distribution
+independently as $xy+\operatorname{sgn}(q)(\min(r,s)-rs)/(p|q|)$, with
+$r=\{qx\}$ and $s=\{py\}$.
+\end{proof}
+
+\begin{corollary}[Pair enclosures]\label{cor:pairhull}
+Fix two residue classes and project the pair law to pair orbits. For each
+signed residue direction compatible with the residues under a common scalar,
+let $n$ be the least product $pq\le400$ realizing that direction, or $n=401$
+if there is none. Then the projected law of every pair of this type lies in
+the convex hull of the uniform law and the endpoints $U+R/(M^3n)$. The sum of
+the laws of $N$ pairs of one type lies in $N$ times this hull.
+\end{corollary}
+
+\begin{proof}
+The correction for a true pair is $R/(M^3pq)$ with $R$ depending only on the
+direction, and $pq\ge n$. So the true law is $(1-n/pq)U+(n/pq)(U+R/(M^3n))$.
+An average of points of a convex set lies in it. No independence between
+different pairs is used.
+\end{proof}
+
+\paragraph{Moment statistics.}
+With $G_i=3I_i-1$, where $I_i$ is the hit indicator:
+\begin{itemize}
+\item \emph{Pair energy.} For a pair with reduced magnitudes $p,q$,
+  $\E G_iG_j=2\chi(pq)/(pq)$, where $\chi$ is the character modulo three.
+  On twelve translates the statistic is $9\cdot\#\{\text{simultaneous
+  hits}\}-12$, with mean $24\chi(pq)/(pq)$. In the twelve-translate arguments, upper and lower bounds for sums
+  over groups follow by listing compatible ratios in increasing reduced
+  product up to $150$ under the caps of Lemma~\ref{lem:caps}, and filling the
+  remaining slots with $1/151$.
+\item \emph{Centered triples.} The column for a triple is one third of
+  $\sum_jG_iG_jG_k$ over the $M$ translates. It is an integer, because each
+  product lies in $\{8,-4,2,-1\}\subset 2+3\mathbb Z$ and $M\equiv0\pmod3$. Its
+  mean is $M/3$ times the centered triple moment, which lies in the intervals
+  of Table~\ref{tab:deg69-triples}. A triple with exactly one unit has mean
+  zero by averaging over shifts by thirds. Among $d$ oriented units at most
+  $\lfloor(d-1)^2/4\rfloor$ triples can be progressions, which gives the
+  aggregate caps such as $6\cdot.715+14\cdot.310$ for six units.
+\end{itemize}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Range & Lower & Upper \\
+\midrule
+General & $-1500$ & $1200$\\
+Nonadditive & $-600$ & $1200$\\
+All odd & $-500$ & $1200$\\
+All units & $-1500$ & $715$ if resonant, $310$ otherwise\\
+All odd units & $-280$ & $616$ if resonant, $180$ otherwise\\
+$M$ at least $96$ & $-1500$ if additive, $-450$ otherwise & $535$ if resonant, $270$ otherwise\\
+\bottomrule
+\end{tabular}
+\caption{Bounds (in thousandths) on centered triple moments
+$\E G_iG_jG_k$ used in degrees six to nine. In the last row $M$ denotes the
+primitive maximum of the triple, not the translate number.
+The audit's program \texttt{tripleTail.cpp} checked these on all primitive
+triples with maximum at most $800$ and all odd nonresonant unit triples up
+to $1600$ ($92{,}455{,}550$ triples), and derived them analytically
+beyond.}\label{tab:deg69-triples}
+\end{table}
+
+\subsection{The certificate lemma}\label{ssec:deg69-certificate}
+
+\begin{theorem}[Price certificate]\label{thm:certificate}
+Let $\Omega$ be a finite set of states that contains $\pi(t)$ for almost
+every $t$. Let $G:\Omega\to\mathbb Q$ satisfy~\eqref{eq:deg69-pointwise}. Let
+$X_1,\dots,X_r$ be statistics on $\Omega$ with $\E X_i(\pi(t))\in C_i$, and let
+$p_1,\dots,p_r$ be constant vectors of matching dimensions. Then
+\begin{equation}\label{eq:certificate}
+  \E F_M\;\le\;\max_{\omega\in\Omega}\Bigl(G(\omega)-\sum_ip_i\cdot X_i(\omega)\Bigr)
+  +\sum_i\sup_{u\in C_i}p_i\cdot u .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By~\eqref{eq:deg69-pointwise},
+$\E F_M\le\E G(\pi)=\E\bigl(G(\pi)-\sum_ip_i\cdot X_i(\pi)\bigr)+\sum_ip_i\cdot\E X_i(\pi)$.
+The first expectation is at most the maximum over $\Omega$, since $\pi$ takes
+values in $\Omega$ almost surely. Each term of the second sum is at most
+$\sup_{C_i}p_i\cdot u$.
+\end{proof}
+
+\begin{remark}[What the lemma does and does not need]\label{rem:cert-scope}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item \emph{No independence.} The statistics are combined linearly, and each
+  mean set is proved for its own statistic. Translation, dilation and the
+  averaging of equally spaced translates give mean-zero differences
+  (Lemma~\ref{lem:coarsening}), and sums of pair laws stay in scaled hulls
+  (Corollary~\ref{cor:pairhull}). No joint law of different statistics is
+  assumed.
+\item \emph{Sign constraints.} Prices on equality statistics
+  ($C_i=\{0\}$) are unrestricted. For a two-sided interval either sign is
+  allowed and the charge is the priced endpoint. A statistic with only a
+  one-sided mean bound forces a sign on its price; this is how the moment
+  rows of some verifiers are set up. For a pair-hull block the charge is the
+  largest priced vertex.
+\item \emph{Symmetry reduction.} If $G$ and all $X_i$ are invariant under
+  (S1)--(S4), the maximum over orbit representatives equals the maximum over
+  all cell vectors. All columns are built from orbit codes, so this holds by
+  construction.
+\item \emph{Branches.} When the frequency sets with a given residue list are
+  split into cases (a ratio prescribed or excluded, a triple present or
+  absent), Theorem~\ref{thm:certificate} is applied to each case with its own
+  $\Omega$, $G$, statistics and prices. Prescribing a ratio restricts the
+  fixed list of frequencies; the integral still runs over the whole circle.
+  The cases need only cover all possibilities. Boolean assignments that
+  cannot occur, and overlaps, are harmless, and the checkers test logical
+  coverage over all assignments of the case letters.
+\end{enumerate}
+\end{remark}
+
+\paragraph{Permitted deletions.}
+A state may be removed from $\Omega$, or given an arbitrary finite score, only
+if $\pi^{-1}(\omega)$ is null for every frequency set in the current branch.
+The arguments use exactly the following necessity arguments.
+\begin{enumerate}[label=(D\arabic*)]
+\item \emph{Zero mass in an exact law.} In a branch where a pair or triple is
+  prescribed, its exact joint cell law is computed on the uniform
+  subdivision with denominator $M\operatorname{lcm}(\ldots)$. States whose
+  projected cells have zero mass in it are deleted.
+\item \emph{No consistent realization.} If a required relation has no signed
+  realization consistent with the residues and cells, the state cannot occur.
+\item \emph{Contradictory forced ratios.} Two patterns that overlap force a
+  ratio on a common pair. They must agree after each is scaled by the
+  other's entry on a shared coordinate. After division by the common gcd the
+  merged tuple must have distinct absolute entries and must pass the residue
+  and cell tests again. A selection failing this is not realized by any
+  frequency set, so it may be dropped from the maximization in
+  \S\ref{ssec:deg69-firstloss}.
+\end{enumerate}
+Sorting identical residues may assign labels differently at different
+phases. A fixed physical relation must therefore keep an admissible placement
+after every sorting, and the verifiers test one placement per distinct source
+residue, allowing all others.
+
+\paragraph{Exact arithmetic.}
+Every certificate is checked as follows. Prices are integers in units of
+$10^{-7}$. Every statistic column is integer-valued. Every score is an
+integer (in thousandths), rounded upward where an average or a rescaling
+occurs. For each state the verifier forms the integer
+\[
+  N(\omega)=10^7\,G(\omega)-18000\,\sum_i p_i\cdot X_i(\omega)
+\]
+in signed 64-bit arithmetic, after a static range check. It then returns
+\[
+  B=\frac{\max_\omega N(\omega)}{18000\cdot10^7}
+   +\frac1{10^7}\sum_i\max_{u\in\operatorname{vert}C_i}p_i\cdot u ,
+\]
+with the second term in rational arithmetic. When two neighbouring states are
+summed, the denominator is doubled. Then $B<1$ implies~\eqref{eq:deg69-target}
+by Theorem~\ref{thm:certificate}. As a typical range check, in profile
+$(9,6,1,2)$ there are $46$ stationarity and pair incidences and $41$ triple
+columns of magnitude at most $48$, with prices below $10^8$, so
+$|N|\le 54000\cdot10^7+18000\cdot10^8(46+41\cdot48)<2^{63}$. Prices are
+\emph{found} by floating-point optimization (iterated worst rows, or a scaled
+log-sum-exp followed by rounding). The optimizer plays no part in the proof,
+which uses only the integer scan and the rational charges.
+
+\begin{remark}[Two refinements of the comparison]\label{rem:variants}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Neighbouring times.} Let $R$ be the priced residual. By translation
+  invariance, $\E R(\pi(t))=\tfrac12\E[R(\pi(t))+R(\pi(t+1/24))]$. So it suffices
+  to bound $\tfrac12(R(\omega)+R(\omega'))$ over a set of pairs that contains
+  every $(\pi(t),\pi(t+1/24))$. Each cell changes modulo six by half its
+  residue, rounded up or down. The verifier allows both choices at every
+  coordinate where they differ, then sorts and folds. This is used on lists
+  $5$, $7$ and $14$ of $(9,7,1,3)$.
+\item \emph{Two preimages under doubling.} Let $C$ be the normalized cell
+  array (with first index zero) at a uniform phase. Its law is the equal
+  mixture of the laws of two arrays $A,B$ obtained from the two preimages
+  under doubling, and the coupling is explicit:
+  $A_i=\lfloor C_i/2\rfloor+(d_i/2)u_i$ and
+  $B_i=\lfloor(C_i+w_i^{(0)})/2\rfloor+(d_i/2)(u_i+e_i)$ modulo $d_i$, with
+  unknown bits $u_i$ and all $64$ lift patterns $e$. Put
+  $W_0=\max(F,R)$ and
+  $W_{j+1}(C)=\max\bigl(F,R(C)+\lceil(q_j/8)\max_u(W_j(A)+W_j(B))\rceil\bigr)$
+  with $q_j>0$ and a negative floor $F$. Then
+  $\E W_{j+1}\ge\E R+(q_j/4)\E W_j$. If $\E R\ge0$, induction gives
+  $\E W_j\ge0$ for all $j$. Hence a strictly negative $\max W_J$ forces
+  $\E R<0$, with no convergence assumption. The programs \texttt{bell.cpp}
+  ($F=-4\max R$, $q=2,4,4,5$, then $6$) and \texttt{slow.cpp} ($F=-8\max R$) use this on lists
+  $26$ and $59$ of $(7,4,1,3)$.
+\item \emph{Lifts modulo $36$.} Some lists are refined to $36$ cells on
+  units. Each residue modulo $18$ is lifted in both ways, normalized by
+  multiplying by $19$. The scores at two starts $1/36$ apart are averaged and
+  rounded up.
+\end{enumerate}
+\end{remark}
+
+\subsection{Ratio assignments and the first-loss rule}\label{ssec:deg69-firstloss}
+
+The basic upper score treats isolated hit sets separately. The \emph{graph
+bound} refines it by choosing patterns jointly and paying for the ratios
+those choices force.
+
+\begin{definition}[Selections and forced losses]\label{def:selection}
+For a state, a \emph{selection} chooses, for each distinct isolated two- or
+three-element hit set $S$ (occurring on $n_S$ translates), either nothing or a
+compatible signed primitive pattern with positive excess on $S$. Any two
+chosen patterns that overlap must pass the merge test (D3). The value of a
+selection is the baseline plus the selected excesses with multiplicities,
+minus the forced losses. For each isolated pair $P$ whose ratio is determined
+by a selected pattern or a merge, the loss is
+$n_P\max(0,1582-h(\text{forced ratio}))$, charged \emph{once} per pair. The
+graph bound is the maximum value over selections, with the empty selection
+allowed. The verifier takes the minimum of the graph bound and the basic
+bound.
+\end{definition}
+
+A hypothetical selection can pass every pairwise test and still force two
+different ratios on the same pair. The verifier must then debit one of the
+two losses. The native search (\texttt{graph.cpp}) processes supports in
+order of first translate. For a new pattern it checks joins with the earlier
+patterns in that order and then the pattern itself. For each internal pair it
+charges the \emph{first} positive loss found and records the pair in a
+bitmask passed by value. Sibling branches therefore never inherit a debit.
+
+\begin{lemma}[First loss suffices]\label{lem:firstloss}
+The graph bound with the first-loss rule is a pointwise upper score.
+\end{lemma}
+
+\begin{proof}
+Fix the true signed frequencies $b$ and a phase off the finite set of
+boundaries. Define the \emph{distinguished selection}: on every isolated $S$
+whose true primitive score exceeds the baseline (1582 for pairs, 0 for
+triples), select its true primitive tuple $p_S$, so that $b|_S=d_Sp_S$ with
+$d_S\in\mathbb Z\setminus\{0\}$; select nothing elsewhere. Each $p_S$ passes the
+residue and cell tests (Definition~\ref{def:compat}). For overlapping $p,q$
+sharing $j$, the scalings $q_jp$ and $p_jq$ are the same scalar multiple of
+$b$ on the union. By B\'ezout, the restriction of $b$ to the union is an
+integer multiple of the primitive union, so the union passes the tests too. Along any path of overlapping
+true tuples the signed ratios telescope to $b_u/b_v$. Hence every loss
+inferred on a pair $P=\{u,v\}$ equals
+$n_P\max\bigl(0,1582-h(\operatorname{prim}(|b_u|,|b_v|))\bigr)$, whichever
+inference is found first. That is exactly the shortfall of the true score
+below baseline on the $n_P$ translates where $P$ is the whole hit set. A
+selected positive pair has no positive loss. Unforced losses are simply
+omitted, which only raises the value. So the value of the distinguished
+selection dominates the true score. The maximum over all selections, spurious
+ones included, is at least this value. Pruning is safe, because the sum of
+the best remaining excesses with multiplicities bounds every further
+increase, and debits are never refunded.
+\end{proof}
+
+The lemma says nothing about which loss is ``physically right'' on an
+inconsistent selection. Any rule that charges one of the inferred losses is
+sound. The rule only affects how sharp the bound is on spurious selections.
+
+\paragraph{Profile $612$, list $119$.}
+This is the case where the convention matters. List $119$ of $(9,6,1,2)$ has
+signed residues $(1,7,4,4,10,16,3,12,12)$ modulo $18$. Its native first-loss
+bound is
+\[
+  \frac{180653552000/18000-296729345573/7607600}{10^7}
+  =\frac{684499416987443}{684684000000000}<1 .
+\]
+Here $180653552000$ is the maximal residual numerator, attained at the cell
+word $(0,10,6,11,6,0,4,1,4)$, and $-296729345573/7607600$ is the exact sum of
+the fixed charges in price units. During the computation it was observed that charging the
+\emph{smallest} of conflicting losses gives a bound above one. At the cell
+word $(0,1,7,17,0,15,3,3,5)$ the base is $12{,}656$ and five selected gains
+total $2{,}980$. With zero-based coordinates, the triple on $(3,5,7)$ with
+weights $(2,8,-3)$ forces $|b_3|:|b_5|=1:4$. The pairs on $(3,8)$ and $(5,8)$
+with weights $(8,-3)$ and $(5,-3)$ force $8:5$ instead. The losses $509$
+(first) and $420$ (smallest) differ by $89$. The bound at that cell moves by
+$89/18000$, from $684217768420243/684684000000000$ to
+$229201050140081/228228000000000>1$. Both choices above one require
+contradictory ratios, so neither is realized by any frequency vector, and the
+loose estimate is no counterexample. A second illustration occurs
+at index $128$ of the same profile (residues $(1,7,4,10,10,10,9,12,12)$, cells
+$(0,0,0,16,17,11,1,1,2)$, baseline $7910$); see
+Table~\ref{tab:deg69-idx128}. The join through coordinate $7$ forces ratio
+$4:10$ on $(2,5)$, a loss of $1582-918=664$. The join through coordinate $8$
+forces $5:8$, a loss of $1582-1162=420$. First loss gives
+$7910+1980-664=9226$, and replacing the earlier loss gives $9470$. An
+original sample audit used the replacing order. The corrected audit rebuilds
+every applicable loss, confirms equality with the native order, and brackets
+the native maximum between the largest-loss and smallest-loss maxima. The
+native verifier and stored prices were not changed.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llr}
+\toprule
+Support & Primitive tuple & Gain\\
+\midrule
+$(5,8)$ & $(8,-3)$ & $316$\\
+$(2,7)$ & $(4,3)$ & $568$\\
+$(5,7)$ & $(10,3)$ & $568$\\
+$(2,8)$ & $(5,-3)$ & $528$\\
+\bottomrule
+\end{tabular}
+\caption{The four selected supports at index $128$ of profile $612$,
+in processing order (zero-based coordinates); total gain
+$1980$.}\label{tab:deg69-idx128}
+\end{table}
+
+\paragraph{Independent confirmation.}
+The audit's programs \texttt{alt119.py} and \texttt{alt119.cpp} import no
+checker routine. They keep primitive signed vectors on connected components,
+\emph{reject} incompatible ratios, and charge every connected pair. They
+reproduce $684499416987443/684684000000000$ exactly on all $62{,}828{,}136$
+states of list $119$, with the same maximizing word and residual numerator.
+A second alternative discards every disputed debit and instead requires
+agreement of the exponent of two modulo three on each isolated pair. It
+passes all $180$ lists of $612$ ($2{,}240{,}625{,}240$ states) at the
+original prices, with unchanged maximum $531246999979/531300000000$ on list
+$81$. The latest review reports two explicit integer vectors attaining the
+list-$119$ bound pointwise, and exact pointwise maxima on all $180$ lists at
+the stored prices.
+
+\subsection{A worked example: three odd units and three odd nonunits in degree six}\label{ssec:deg69-example}
+
+We now carry out the method for the profile $(6,3,3,3)$, in which all six
+entries are odd, three are units and three are odd multiples of three. The
+degree is even, so we must show $\E F_{18}\le18000$ for the sum over $18$
+translates of $-h$.
+
+\paragraph{Residue lists.}
+Orient units to $1\bmod3$ and each nonunit $n$ of order one so that $n/3$ is
+$1\bmod 3$. Multiplication by $7$ cycles $1,7,13$. The unit residue lists are
+therefore
+\[
+  (1,1,1),\quad(1,1,7),\quad(1,1,13),\quad(1,7,13),
+\]
+and the nonunits consist of $r$ copies of $3$ and $3-r$ copies of $9$, with
+$r=0,1,2,3$. This gives $16$ rows.
+
+\paragraph{States.}
+Take $M=18$, $d=18$ on units and $d=6$ on nonunits, and $w=dn/18\bmod d$. One
+unit has invertible $w$ and is translated to cell $0$. The other indices are
+sorted within classes. Smaller coordinate sets use full orbit codes (minimum
+mixed-radix code under translation, simultaneous reflection and permutations
+within classes).
+
+\paragraph{Upper score.}
+On each translate the charge is $-3000$ for no hit and $3000$ for one hit.
+Charges on three or more hits are nonpositive and are dropped. For two hits
+the charge is $-1500$, with the following adjustments. Two units of the same
+residue class get $-1582$, since no reduced odd unit pair of smaller weight
+has ratio $\pm1$ modulo $18$. The only odd pair weight below $1500$ is at
+ratio $1{:}3$. Such a pair is charged $-687$, but only where the cells allow
+it: a unit and an order-one nonunit need equal indices modulo six, and for an
+order-one and a higher nonunit with indices $i,j$, the residue $j-3i$ or
+$(5-j)-3i$ modulo six must lie in $\{0,1,2\}$.
+
+\paragraph{Statistics.}
+\begin{enumerate}[label=(\alph*)]
+\item Coarsening identities (Lemma~\ref{lem:coarsening}) for $r=2,3,6$ on
+  the whole vector, imposed for every coarse orbit (program \texttt{boxes6}).
+\item For each pair of residue classes, the summed pair law in the hull of
+  Corollary~\ref{cor:pairhull}, with cutoff $400$ and endpoint $401$, scaled
+  by the number of pairs.
+\item Pair moment bounds $-2/5$ and $2/7$ from the odd pair formula. For the
+  three units together the sum lies between $-4/5$ and $14/18$: at most two
+  edges are negative by reduction modulo three, at most two have positive
+  energy $1/7$, and any other positive energy is at most $1/13$.
+  (The caps give at most $2\cdot\tfrac27+2\cdot\tfrac1{13}=\tfrac4{7}+\tfrac2{13}<\tfrac{14}{18}$, so $14/18$ is a valid, slightly loose, upper value.)
+\item Triple moment bounds $-1/2$ and $6/5$ (no odd triple is additive, and
+  all odd exceptions of \texttt{neg450log} lie above $-1/2$). For three units,
+  or three order-one nonunits, the upper bound is $.616$, improved to $.180$ for
+  an oriented unit triple with exactly two equal residues, where the
+  progression congruence is impossible.
+\end{enumerate}
+
+\paragraph{Certificate.}
+Prices are integer multiples of $10^{-7}$, and only the moment prices are
+sign-restricted. For each row the verifier subtracts the priced equality and
+moment columns from the score, takes the largest residual divided by
+$18000$, adds the priced moment endpoints, and adds the largest priced
+endpoint of each pair-law block. Over the $16$ rows of \texttt{obrun6} the
+largest value is
+\[
+  \frac{38472717729}{40250000000}\approx0.9558 .
+\]
+The per-row values, price vectors and state counts are reproduced by \texttt{obrun6.py replay} from the archives.
+
+\paragraph{The branch the certificate does not cover.}
+The row with $r=0$ and all unit residues equal uses the bound $.180$, which
+fails if the three units form a progression. The progression is treated as a
+separate branch. Up to common scaling the units are $c$, $c+18h$, $c-18h$
+with $c,h$ coprime and $c$ odd and prime to three. Put $\delta=\{18ht\}$,
+$d=\lfloor18\delta\rfloor$, $y=\{18\delta\}$ and $x=\{18ct\}$. Relative to the
+middle unit, the other two indices are
+\[
+  d+[x+y\ge1],\qquad -d-[x<y]\pmod{18}.
+\]
+Conditionally on $(d,y)$ the variable $x$ is uniform over the $h$ roots of
+$hx\equiv c(d+y)/18\pmod1$. The certificate is first evaluated under the
+ideal law, in which each indicator pair has mass $1/4$. Each sorted outcome
+has an upper and a lower row of opposite sign, so a deviation from the ideal
+law changes the bound linearly. The exact deviation on an interval $[l,u)$ of
+$x$ is $(\{hl-R\}-\{hu-R\})/h$ with $R=c(d+y)/18$. It is integrated in $y$
+using the primitive $\{z\}(\{z\}-1)/2$ (program \texttt{apexact6}), and the
+coefficient arrays depend only on $c\bmod36$ and $h\bmod2$. Then:
+\begin{itemize}
+\item for $h\ge30$, and for $h<30$ with $c>18h+270/h$, every conditional
+  mass is within $1/30$ of $1/4$. This gives the bound
+  $13845666839/13860000000$;
+\item the remaining $2739$ coprime pairs $(c,h)$ pass the exact correction
+  test, except $(c,h)=(19,1)$ (each case is certified below one by \texttt{apfinish6.py}; the maximum over these cases is not tabulated);
+\item for $(19,1)$ the units are $G(1,19,37)$. Average over their nine lifts
+  by ninths, use the exact joint law on $18\operatorname{lcm}(1,19,37,10)$
+  cells, and impose stationarity jointly with the higher-hit count. This gives
+  $16520236237/16650000000$.
+\end{itemize}
+Every value is below one, so~\eqref{eq:deg69-target} holds for every $T$ of
+profile $(6,3,3,3)$. The example shows all the ingredients used throughout:
+residue lists, anchored cell states, an upper score with cell-dependent
+ratio tests, mean-zero and hull statistics, an integer certificate, and a
+branch (the progression) where a sharper estimate requires a necessity
+argument. The replay guide registers exactly this route for $(6,3,3,3)$: \texttt{obrun6.py} followed by \texttt{apfinish6.py}.
+
+\subsection{Families of arguments}\label{ssec:deg69-families}
+
+Table~\ref{tab:deg69-families} summarizes the principal techniques, the
+profiles they cover and the recorded bounds. Every row is an
+instance of Theorem~\ref{thm:certificate}, sometimes combined with
+Remark~\ref{rem:variants} and Lemma~\ref{lem:firstloss}.
+
+\begin{table}[p]
+\centering\footnotesize
+\begin{tabular}{@{}l p{4.2cm} p{3.4cm} p{4.4cm}@{}}
+\toprule
+Deg. & Technique & Profiles covered & Recorded result\\
+\midrule
+6--9 & Occupancy certificates: phases $t$, $t+1/2$, $-2t$, each with three translates; sorted column counts & initial registrations: $7$ (deg.~6), $51$ (deg.~8), $14$ (deg.~9) & largest bounds $797/800$, $5983/6000$, $112434107129/112500000000$ (divided by $3000$)\\
+6 & One unit: three phases, marked $(2,5)$ pair, label-companion count & $m=1$ & $8$ rows of \texttt{maint6.py} $<.955588$\\
+6 & Two units: nine-bit column law, CRT laws (\texttt{colverify6.py}) & $m=2$ (with earlier cases) & $324$ rows, max $99351113/100000000$\\
+6 & Joint partition on $18$ translates; $5{:}6$ and $7{:}10$ edge splits; progression branch & $m=3$ & e.g.\ \S\ref{ssec:deg69-example}\\
+6 & $18$ translates, projected stationarity modes $p,q,r,c,f$; $36$-translate refinement; isolated $5{:}6$ ratio (\texttt{r8six4}) & twelve four-unit profiles & $360$ basic, $21$ at $36$ translates, $34$ split rows; max $248597573659/248625000000$\\
+6 & $18$ translates, all $15$ pair laws, tightened losses $\Delta(e,r)$ (\texttt{r8six5}) & all eleven $m=5$ & $275$ basic, $47$ strengthened rows\\
+6 & $18$ translates, all pair laws, $20$ unit triples (\texttt{r8six6}) & all six $m=6$ & max over odd counts e.g.\ $658181330453/658350000000$ ($a=6$)\\
+7 & One unit: mixed-gain caps $P$, marked supports (\texttt{verifymax6.py}) & $m=1$ & $311$ rows, max $149570743/150000000$\\
+7 & $18$ translates, three or four units, marked unit patterns, preimages under doubling & all $19$ three-unit and $19$ four-unit; e.g.\ $(7,4,1,3)$ & $(7,4,1,3)$: $60$ lists, $97$ bounds, max $46188399967/46200000000$\\
+7 & Lifts modulo $36$ with doubling coupling & seven units, e.g.\ $(7,7,0,4)$ list $44$ & ---\\
+8 & Eighteen translates with $3$--$5$ units: full, within-group and stationarity-only versions & $15$ profiles & e.g.\ $(8,3,3,3)$: $78192592351/78203125000$\\
+8 & Twelve translates with $5$--$8$ units & $31$ profiles & max $196871028147881/196875000000000$ at $(8,6,1,5)$\\
+8--9 & Quarter shifts: twelfth indices at $t$, $t+1/4$, $2t$ & odd units with even nonunits & ---\\
+9 & Twelve-cell and eighteen-cell grids & $46$ profiles ($983$ lists) on twelfths; $27$ ($2465$ lists) on eighteenths & ---\\
+9 & Joint bound for one nonunit: gains on $N$'s isolated sets & $(9,8,c,a)$ profiles & ---\\
+9 & Graph bound with first loss; residue lists modulo $18$ & $(9,6,1,2)$, $180$ lists & max $531246999979/531300000000$ (list $81$)\\
+9 & Neighbouring times $t$, $t+1/24$ & $(9,7,1,3)$, $20$ lists, $28$ bounds & max $7038240972606647/7038281250000000$\\
+\bottomrule
+\end{tabular}
+\caption{Representative families of certificates in degrees six to nine, with recorded maxima. This is not a complete map from profiles to techniques; the per-profile evidence and the order in which it is replayed are given in the replay guide (Appendix~\ref{app:replay}).}\label{tab:deg69-families}
+\end{table}
+
+The degree-six six-unit results by number $a$ of odd units are as follows
+(rows without and with triple constraints, and the maximum over both):
+$a=1$: $20,1$, $27297210769/27300000000$;
+$a=2$: $27,3$, $1201062450617/1201200000000$;
+$a=3$: $23,11$, $131215010940589/131231100000000$;
+$a=4$: $27,3$, $9007972626673/9009000000000$;
+$a=5$: $21,0$, $34227318925573/34234200000000$;
+$a=6$: $10,0$, $658181330453/658350000000$.
+
+\subsection{Inventory, replay order and the degree-six label defect}\label{ssec:deg69-inventory}
+
+\begin{proposition}[Final inventory]\label{prop:inventory}
+All $71$, $105$, $148$ and $201$ profiles of degrees six, seven, eight and nine
+are certified, $525$ in total. Every certified bound is strictly below one.
+\end{proposition}
+
+The supporting evidence consists of the eleven archives, replayed in the
+order of Table~\ref{tab:deg69-archives} on a single working copy (later
+stages depend on earlier ones). Run $12$ alone adds $25$ degree-nine
+profiles with $1{,}854$ lists, $2{,}051$ bounds and $15{,}692{,}396{,}052$
+evaluations. The withdrawn early run-five archives are not used.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rlrl rrrr@{}}
+\toprule
+& Archive & Files & Stage & \multicolumn{4}{c}{Cumulative profiles}\\
+\cmidrule(l){5-8}
+& & & & $k{=}6$ & $7$ & $8$ & $9$\\
+\midrule
+1 & \texttt{run4d} & 718 & base calculation & & & &\\
+2 & \texttt{run4e-addendum} & 760 & degrees ten and eleven & & & &\\
+3 & \texttt{run5f} & 934 & corrected fifth stage & & & &\\
+4 & \texttt{run5-712-addendum} & 949 & degree eleven, profile 712 & & & &\\
+5 & \texttt{run6c} & 1{,}067 & end of degree eleven; first census & 27 & 15 & 77 & 55\\
+6 & \texttt{run7n} & 1{,}438 & corrected parity cases & 37 & 31 & 93 & 76\\
+7 & \texttt{run8n} & 2{,}164 & end of degree six & 71 & 74 & 97 & 85\\
+8 & \texttt{run9p} & 3{,}139 & end of degree eight & 71 & 93 & 148 & 105\\
+9 & \texttt{run10u} & 4{,}050 & end of degree seven & 71 & 105 & 148 & 143\\
+10 & \texttt{run11t} & 4{,}989 & next 33 degree-nine profiles & 71 & 105 & 148 & 176\\
+11 & \texttt{run12m} & 5{,}908 & final 25 degree-nine profiles & 71 & 105 & 148 & 201\\
+\bottomrule
+\end{tabular}
+\caption{Archive order, cumulative number of distinct file paths, and
+cumulative certified profiles in degrees six to nine. Each archive's SHA-256
+digest is in the replay guide and in \texttt{r12/SHA256SUMS}.}
+\label{tab:deg69-archives}
+\end{table}
+
+The replay has three levels, each establishing something different.
+(i) \emph{File integrity} is checked against the SHA-256 manifest.
+(ii) \emph{Inventory}: \texttt{r12/census.py --complete --write} regenerates
+\texttt{r12/coverage.csv}, which must agree byte for byte with the stored
+copy. Each profile key must be registered at its recorded stage, and the
+last $25$ summaries are reconstructed from saved records. This checks
+bookkeeping only. (iii) \emph{Numerical replay} runs stages $1$--$11$ in
+order with assertions enabled, and every branch must complete, including the
+refinements of coarse tests that exceed one. Several checks need special
+attention. For $612$, the native first loss must be kept, and the
+two halves contain $97{,}200$ direct samples. For $622$, a corrected wrapper
+must give $177$ ordinary and $13$ branch rows. For $623$, all indices $0$--$15$
+must appear, with $58$ branch lines. For $712$ and $724$, the final outputs
+must give $40$ bounds with $252{,}461{,}664$ evaluations and $52$ bounds with
+$727{,}456{,}314$ evaluations respectively.
+
+\paragraph{The degree-six signed-label defect.}
+An independent audit found a genuine implementation defect in degree six.
+The archived NumPy code took a signed $16$-bit remainder before minimizing
+certain orbit codes in the stationarity tables. Distinct coarse orbits could
+then receive the same label. For example, at divisor two on the list
+$(1,1,19,34,0,0)$ (the $36$-translate refinement of the four-unit case), the
+orbits with ordinary minima $85$ and $420057$ both received $-32523$. In
+total the $16$-bit calculation merges $62{,}729$ ranks in $47$ of $764$
+stationarity tables.
+
+The defect does not invalidate the bounds, for a mathematical reason. A
+collision replaces the indicators of two orbits by the indicator of their
+union, which is still a fixed function of the orbit. So
+Lemma~\ref{lem:coarsening} still applies, and the effect is only that two
+prices are tied. To make this airtight, the audit reassigned each stored
+price to every true orbit sharing that signed minimum and re-evaluated with
+ordinary full-width labels. All $415$ affected or potentially affected rows
+were reproduced byte for byte, including residual numerators and rational
+charges. These are the $360$ basic, $21$ thirty-six-translate and $34$ split
+rows of the twelve four-unit profiles. The audit warns that simply widening
+the integer type while keeping the old price order can fail: prices must be
+reassigned by the modular minimum of each orbit before ordinary ranks are
+used. The original archive was left unchanged, and portable full-width price
+files allow direct replay without any signed remainder. The defect is in
+label uniqueness, and all $71$ degree-six bounds stand.
+
+\paragraph{Scope of the independent review.}
+The audit reports fresh external checks of all $525$ profiles across its
+reviews, together with independent reimplementations of selected
+computations (all of $612$ list $119$, the pair laws, triple tables, orbit
+counts and several component calculations). It explicitly records as
+\emph{unchecked} an independent rewrite of every specialized verifier. The
+conditional Lean reduction still assumes the grid score inequalities of
+degrees $3$--$13$ and does not certify any of the computations in this
+section.

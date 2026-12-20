@@ -1,0 +1,14 @@
+\section{Degrees at least fourteen}\label{sec:tail}
+
+Let $X=|T\cap S(t)|$, so $\E X=k/3$. Let $D(T)=\sum 1/(ab)$ over unordered pairs of $T$ whose reduced entries $a,b$ satisfy $\chi(ab)=1$. By Lemma~\ref{lem:pair}, only these pairs contribute positive covariance, so
+\[
+\operatorname{Var}X\le\frac{2k+4D(T)}{9}.
+\]
+Lemma~\ref{lem:energy-table} in Section~\ref{sec:deg1013} gives an explicit table of upper bounds $A[s]\ge D$ for sets of size $s\le15$. Write $V(s)=(2s+4A[s])/9$.
+
+\begin{lemma}\label{lem:tail}
+$L(T)\ge0$ whenever $|T|\ge14$.
+\end{lemma}
+\begin{proof}
+For $k\ge s$, the variance of $sX/k$ is at most $V(s)$. Indeed, $X/k$ is the average over $s$-subsets of the hit fraction, and squaring a centred average is convex. If $k\ge14$ is even, put $Y=14X/k$. Since $-h$ is positive only at $X=1$, we have $-h\le 3(Y-19/3)^2/(16/3)^2$. If $k\ge15$ is odd, put $Y=15X/k$. The table bounds at $X=0,2,3$ and the sign of $h$ elsewhere give $h\le2.15(Y-7)^2/25$. Taking expectations with $\E Y=s/3$ and $\operatorname{Var}Y\le V(s)$ for $s=14$ or $15$ respectively shows that $(-1)^{k+1}\E h<1$, that is, $L(T)>0$.
+\end{proof}

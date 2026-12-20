@@ -7,7 +7,7 @@
 - **Audited:** an independent AI audit (sixteen rounds) passed on every item.
 - **Not refereed and not fully formalised in Lean.** Human scrutiny is welcome: please open an issue.
 
-**Start here:** [`paper/berger-mani.pdf`](paper/berger-mani.pdf) is a 4-page LaTeX paper (source: `paper/berger-mani.tex`). [`paper.md`](paper.md) is the same overview in Markdown.
+**Start here:** [`paper/berger-mani.pdf`](paper/berger-mani.pdf) is the full paper (41 pages; LaTeX source in `paper/`). For a quick overview, read the 4-page summary [`paper/summary/berger-mani-summary.pdf`](paper/summary/berger-mani-summary.pdf) or [`paper.md`](paper.md).
 
 ## How the proof works, in one paragraph
 

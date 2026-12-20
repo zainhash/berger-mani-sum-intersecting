@@ -1,185 +1,41 @@
 \documentclass[11pt]{amsart}
 \usepackage[margin=1.1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{booktabs}
+\usepackage{booktabs,longtable}
 \usepackage{enumitem}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\emergencystretch=3em
 
-\newtheorem{theorem}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\emergencystretch=3em
 \newcommand{\F}{\mathcal{F}}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\N}{\mathbb{N}}
 
 \title[The Berger--Mani conjecture]{A computer-assisted proof of the Berger--Mani conjecture on sum-intersecting families}
 \author{Zain Hashmi}
-\thanks{Draft of 20 December 2026. Not refereed and not formalised in Lean. The argument, certificates and audit were produced by AI agents directed by the author; see Section~\ref{sec:credit}. Code and data: \url{https://github.com/zainhash/berger-mani-sum-intersecting}.}
+% \email{...}  % add contact email here
+\date{Draft, December 2026}
 
 \begin{document}
-
 \begin{abstract}
-A family $\F$ of subsets of $[n]=\{1,\dots,n\}$ is \emph{sum-intersecting} if for all $A,B\in\F$ (allowing $A=B$) there are $x,y,z\in A\cap B$ with $x+y=z$ (allowing $x=y$). Berger and Mani conjectured that every such family satisfies $|\F|\le 2^{n-2}$, which is attained by all supersets of $\{1,2\}$. We give a computer-assisted proof of this conjecture for every $n$. The proof follows Berger and Mani's signed Fourier method with the random sum-free set $S(t)=\{x:\{xt\}\in[1/3,2/3)\}$. We construct an explicit signed weight function on sets of at most three frequencies, with $37$ tabulated values, and show that the resulting one-sided integral inequality holds for every nonempty finite set of positive integers. Degrees $1$--$5$ and $\ge 10$ are handled by written arguments supported by small exact computations. Degrees $6$--$9$ reduce to $525$ normalised profiles, each closed by an exact integer or rational certificate. An independent exhaustive check through $n=50$ is included.
+A family $\F$ of subsets of $[n]$ is \emph{sum-intersecting} if any two members, not necessarily distinct, share three elements $x,y,z$ with $x+y=z$. Berger and Mani conjectured that every sum-intersecting family satisfies $|\F|\le2^{n-2}$, which is attained by all supersets of $\{1,2\}$. We prove this conjecture for every $n$. Following Berger and Mani's signed Fourier method with the random sum-free set $\{x:\{xt\}\in[1/3,2/3)\}$, we construct an explicit multiplier on sets of at most three integers, with $37$ tabulated values, and show that the resulting averaged multiplier is nonnegative on every nonempty finite set of positive integers. Small and large degrees are handled by written arguments with short exact computations. The intermediate degrees $6$--$9$ reduce to $525$ profiles, each closed by an exact certificate in integer or rational arithmetic. All code and data are public.
 \end{abstract}
-
 \maketitle
 
-\section{Introduction}
-
-Berger and Mani~\cite{BM} studied families of subsets of $[n]$ in which every two members share a solution of $x+y=z$.
-
-\begin{theorem}[Berger--Mani Conjecture 1.2]\label{thm:main}
-For every $n\ge 0$, every sum-intersecting family $\F\subseteq 2^{[n]}$ satisfies $4|\F|\le 2^n$.
-\end{theorem}
-
-For $n\ge 2$ the family of all supersets of $\{1,2\}$ is sum-intersecting, since $1+1=2$, and has $2^{n-2}$ members, so the bound is sharp. Berger and Mani introduced the signed Fourier approach used here and proved weaker constants~\cite{BM}. We close the gap to the conjectured constant $1/4$.
-
-The proof has two parts. Section~\ref{sec:fourier} reduces Theorem~\ref{thm:main} to a single inequality $L(T)\ge 0$ for every nonempty finite set $T$ of positive integers, given an explicit multiplier $h$ (Section~\ref{sec:multiplier}). Sections~\ref{sec:written}--\ref{sec:certificates} prove that inequality degree by degree, where the \emph{degree} is $k=|T|$.
-
-\section{The Fourier reduction}\label{sec:fourier}
-
-For $t$ uniform in $[0,1)$ let
-\[
-S(t)=\{x\in[n]:\{xt\}\in[1/3,2/3)\}.
-\]
-Then $S(t)$ is sum-free, since two fractional parts in $[1/3,2/3)$ add up, modulo one, to a number outside that interval. Let $h$ be a real function on finite sets of positive integers that is invariant under dilation. For a finite set $T$ of positive integers with $|T|=k$ define
-\[
-L(T)=1+(-1)^{k}\,\E_t\, h\bigl(T\cap S(t)\bigr).
-\]
-For the multiplier below, $h(\varnothing)=3$, so $L(\varnothing)=4$.
-
-\begin{lemma}\label{lem:fourier}
-Suppose $L(\varnothing)=4$ and $L(T)\ge 0$ for every nonempty $T\subseteq[n]$. Then every sum-intersecting family $\F\subseteq 2^{[n]}$ satisfies $4|\F|\le 2^n$.
-\end{lemma}
-
-\begin{proof}
-Put $N=2^n$ and $w_T=\sum_{A\in\F}(-1)^{|A\cap T|}$ for $T\subseteq[n]$. Expanding the square and pairing terms by toggling a point lying in exactly one of two distinct members gives $\sum_T w_T^2=N|\F|$.
-
-Fix $t$ and $A,B\in\F$, allowing $A=B$. Since $A\cap B$ contains a solution of $x+y=z$ and $S(t)$ is sum-free, there is $u\in(A\cap B)\setminus S(t)$. Toggling $u$ in $T$ leaves $T\cap S(t)$ unchanged and preserves the product of the two Walsh signs, but reverses $(-1)^{|T|}$. Hence
-\[
-\sum_{T}(-1)^{|T|}\,h\bigl(T\cap S(t)\bigr)\,w_T^2=0 .
-\]
-Averaging over $t$ gives $\sum_T L(T)w_T^2=N|\F|$. Since $w_\varnothing=|\F|$ and all other terms are nonnegative, $4|\F|^2\le N|\F|$.
-\end{proof}
-
-\begin{remark}
-The proof uses no positivity of $h$. The average over $t$ may be replaced by an exact finite average over the grid of mesh $1/(3\operatorname{lcm}(1,\dots,n))$, on whose cells membership in $S(t)$ is constant.
-\end{remark}
-
-\section{The multiplier}\label{sec:multiplier}
-
-We define $h$ in thousandths. Set $h(\varnothing)=3000$ and $h(\{x\})=-3000$. For a pair or a triple, divide by the gcd and sort. If every reduced entry is at most $10$, read $h$ from Table~\ref{tab:h}, keyed in base $100$ (so $(1,3,5)$ has key $10305$). Otherwise a pair gets $1582$ and a triple gets $0$. Sets of size at least four get $0$. Finally divide by $1000$.
-
-\begin{table}[ht]
-\centering\small
-\begin{tabular}{rr@{\qquad}rr@{\qquad}rr@{\qquad}rr}
-\toprule
-key & $h$ & key & $h$ & key & $h$ & key & $h$\\
-\midrule
-103 & 687  & 207 & 1582 & 405 & 1500 & 709 & 1500\\
-104 & 1073 & 209 & 1500 & 407 & 1500 & 710 & 376\\
-105 & 1500 & 304 & 2150 & 409 & 1500 & 809 & 1500\\
-106 & 1359 & 305 & 2110 & 506 & 285  & 910 & 1383\\
-107 & 1566 & 307 & 1500 & 507 & 1500 & 10305 & 1000\\
-108 & 1500 & 308 & 1898 & 508 & 1162 & 10310 & 1000\\
-109 & 2013 & 310 & 2150 & 509 & 1500 & 10407 & 1000\\
-110 & 2150 & 203 & 1500 & 607 & 1500 & 20308 & 1000\\
-205 & 918  &     &      & 708 & 1500 & 20508 & 384\\
-    &      &     &      &     &      & 30410 & 785\\
-    &      &     &      &     &      & 40506 & 1000\\
-\bottomrule
-\end{tabular}
-\caption{Values of $h$ (in thousandths) on primitive pairs and triples with entries at most $10$. All other pairs get $1582$; all other triples get $0$.}\label{tab:h}
-\end{table}
-
-The values were proposed by linear programming on finite test sets, with pair weights capped at $2.15$. The optimiser only proposes values. Every claim below is checked by integer or rational arithmetic that doesn't depend on it. The idea of weighting a pair by its reduced ratio is due to \texttt{@brennanmceachran} (public notes on Left to Solve, 12 December 2026). The nonzero weights on seven primitive triples are new.
-
-By Lemma~\ref{lem:fourier}, Theorem~\ref{thm:main} follows from:
-
-\begin{proposition}\label{prop:main}
-With $h$ as above, $L(T)\ge 0$ for every nonempty finite set $T$ of positive integers.
-\end{proposition}
-
-None of the estimates below uses an upper bound on $n$.
-
-\section{Written arguments: degrees $1$--$5$ and $k\ge 10$}\label{sec:written}
-
-\subsection*{Degrees one and two}
-A singleton lies in $S(t)$ with probability $1/3$, so $L=0$. For a reduced pair $(a,b)$, let $\chi$ be the nonprincipal character modulo $3$. A Fourier computation with the coefficients $-\sqrt3\,\chi(j)/(2\pi j)$ of the indicator of the middle third shows that both entries lie in $S(t)$ with probability
-\[
-P=\frac{1+2\chi(ab)/(ab)}{9},
-\]
-and then $L=(9+h)P\ge 0$.
-
-\subsection*{Degree three}
-Write $W=(9+h_{\mathrm{pair}})P$ on each pair, and let $R$ be the probability of three hits. Expanding over the eight hit patterns gives
-\[
-L=4-\sum W+\Bigl(12+\sum h_{\mathrm{pair}}-h_{\mathrm{triple}}\Bigr)R,
-\]
-and the last coefficient is at least $11$. Only five pair types have $W>4/3$. For them a lifting argument handles $g\ge 20$ or $c\ge 1000$, in the normalisation $\{ag,bg,c\}$. The remaining $60{,}335$ cases are checked exactly, with minimum slack at least $0.00594$.
-
-\subsection*{Degrees four and five}
-Case analysis by the number of units modulo $3$, parity, doubling pairs and additive triples. Each branch is closed by an explicit inequality together with finite enumerations over planes of residues. Every branch is written out in the full proof in the repository.
-
-\subsection*{Degrees ten and eleven}
-Split by parity and divisibility by $3$, giving $265$ and $341$ profiles. Each is closed by a signed-energy profile test.
-
-\subsection*{Degrees twelve and thirteen}
-Average over the translates $t,t+1/3,t+2/3$. Each unit hits exactly once among them, and second-moment bounds control the nonunits. An explicit dual certificate is verified in rational arithmetic. The single exceptional row $k=m=12$ is closed by an energy argument and an exhaustive sweep of $72$ sets, with minimum $L=1075931/1120000$.
-
-\subsection*{Degrees at least fourteen}
-Let $X=|T\cap S(t)|$ and let $D$ be the sum of $1/(ab)$ over unordered reduced pairs with $\chi(ab)=1$. Then
-\[
-\E X=k/3,\qquad \operatorname{Var}X\le (2k+4D)/9 .
-\]
-Bound $D$ by an exactly computed energy table, using a prime-by-prime layering argument with a positive-semidefinite kernel. Quadratic majorants of $\pm h$ then have expectation below one.
-
-\section{Certificates: degrees six to nine}\label{sec:certificates}
-
-Divide $T$ by its gcd. Let $a$ and $b$ count the odd and even entries prime to $3$, and $c$ and $d$ the odd and even multiples of $3$. The case analysis depends on the \emph{profile} $(k,m,c,a)$ with $m=a+b$. Requiring $a+b>0$ and $a+c>0$ leaves
-\[
-\binom{k+3}{3}-2(k+1)+1 \;=\; 71,\ 105,\ 148,\ 201
-\]
-profiles in degrees $6,7,8,9$, so $525$ in total. Coverage is checked as a set, not just a count.
-
-Each profile is closed by a \emph{price certificate}. Let $G$ be a pointwise upper bound for the signed score $(-1)^{k+1}h$ in normalised units, and let each auxiliary statistic $X_i$ have a proved set $C_i$ of possible means. Then for any constant vectors $p_i$,
-\[
-\E G\;\le\;\max_{\text{admissible states}}\Bigl(G-\sum_i p_i\cdot X_i\Bigr)+\sum_i\sup_{u\in C_i}p_i\cdot u .
-\]
-The statistics are dilation- and translation-invariant mean identities, so no independence is required. An optimiser proposes the prices. The maximum over admissible states is then computed exhaustively in integer arithmetic, and the right-hand side is checked to be below one. A state is deleted only by a necessity argument, such as two forced ratios that give one frequency two different values. All $525$ profiles pass.
-
-\section{An independent finite check}\label{sec:finite}
-
-Separately, the full table is verified on $[42]$ by branch and bound: $97{,}772{,}356$ nodes and $614$ atoms, with exact $64$/$128$-bit arithmetic and an explicit rounding allowance. It is then extended one element at a time to $n=50$. This check isn't needed for the general proof, but it confirms the multiplier directly on every ground set up to $50$.
-
-\section{Verification}\label{sec:verify}
-
-\begin{itemize}[leftmargin=*]
-\item \textbf{Replay.} Eleven certificate archives, with their SHA-256 digests, build steps and expected outputs, are published with the repository. The tools are Python~3.10, NumPy, SciPy and a C++17 compiler with \texttt{\_\_int128}.
-\item \textbf{Adversarial audit.} An independent audit of sixteen rounds, using separate code where possible, passed on:
-  \begin{itemize}
-  \item the reduction, the bound through $50$, and degrees $1$--$5$, $10$--$11$ and $\ge 12$;
-  \item case coverage, and fresh checks of all $525$ profiles.
-  \end{itemize}
-  One delicate deduction rule (degree $9$, profile $612$, list $119$) is justified: the only selections that would break it force contradictory ratios. The audit found one implementation defect. A signed $16$-bit remainder in the degree-six orbit labels made two distinct orbits share a label, which only ties two prices. A full-width recomputation recovered all $415$ affected inequalities.
-\item \textbf{Formalisation.} The reduction is checked in Lean~4, but only conditionally: it assumes the numerical score bounds in degrees $3$--$13$ and the degree-$14$ energy bound. There is no complete formal proof yet.
-\end{itemize}
-
-The conclusion depends on the correctness of the case analysis and of the external verifiers. Neither has yet been refereed. We'd welcome scrutiny, especially of the admissible-state deletions in degrees $6$--$9$.
-
-\section{Credit and AI disclosure}\label{sec:credit}
-
-The method is Berger and Mani's~\cite{BM}. The pair-ratio weighting idea is due to \texttt{@brennanmceachran} on Left to Solve~\cite{LTS}. The multiplier, the case analysis, the certificates, the audit and this write-up were produced between 12 and 15 December 2026 by AI agents (OpenAI Codex models) directed by the author, who takes responsibility for the claims. The final case was closed on 13 December 2026 at 23:54~UTC, and the archives were committed to the repository at 23:59~UTC.
-
-\begin{thebibliography}{9}
-\bibitem{BM} A.~Berger and N.~Mani, \emph{On sum-intersecting families of positive integers}, arXiv:2304.14167.
-\bibitem{LTS} Left to Solve, problem \texttt{arxiv-2304.14167}, \url{https://lefttosolve.com/p/arxiv-2304.14167}.
-\end{thebibliography}
+\input{sec-front}
+\input{sec-deg45}
+\input{sec-deg69}
+\input{sec-deg1013}
+\input{sec-tail}
+\input{sec-back}
 
 \end{document}
