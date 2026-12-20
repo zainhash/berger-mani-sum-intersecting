@@ -26,9 +26,10 @@ The columns are as follows.
 \item \emph{Method and programs.} A short description of the family of
   Section~\ref{ssec:deg69-families} to which the certificate belongs,
   followed in brackets by the archived programs or packages that verify it.
-  For the two-unit profiles of degree seven, and for $(9,3,1,0)$ and
+  For thirteen two-unit profiles of degree seven, and for $(9,3,1,0)$ and
   $(9,3,2,0)$, the records do not state which program belongs to which
-  profile, and the assignment printed follows the order of the replay guide.
+  profile; the assignment printed is inferred from the order of the replay
+  guide, and these rows are marked\,\textsuperscript{j}.
 \item \emph{Lists} and \emph{Bounds.} The number of residue lists and the
   number of certified bounds (one for each residue list and branch). For the
   certificates of stages $5$ and $6$ that are not organised by residue lists
@@ -43,7 +44,10 @@ The superscripts have the following meaning.
 \begin{itemize}
 \item[\textsuperscript{a}] Only the maximum over all profiles of the same
   degree certified by the same program is recorded
-  ($72$ profiles); it is printed with the sign $\le$.
+  ($72$ profiles); it is printed with the sign $\le$. In degree nine the
+  log records this maximum as the decimal $2998.242856773333$ on the scale
+  of $3000$, and the fraction printed is the rational form of it given in
+  the audit record.
 \item[\textsuperscript{b}] The archive stores the prices, which the verifier
   named re-evaluates, but no maximum is recorded ($39$ profiles).
 \item[\textsuperscript{c}] Only the common bound $0.999733$ for all one-unit
@@ -66,8 +70,11 @@ The superscripts have the following meaning.
   the other recorded bounds of the profile.
 \item[\textsuperscript{i}] The largest of the bounds of
   Section~\ref{ssec:deg69-example}.
+\item[\textsuperscript{j}] The assignment of the programs named to this
+  profile is inferred from the order of the commands in the replay guide and
+  is not stated in the records ($15$ profiles).
 \end{itemize}
-As such, the table is complete as a map from profiles to stages, methods and
+Thus the table is complete as a map from profiles to stages, methods and
 programs, and incomplete in its numerical columns: a profile-specific
 largest bound is recorded for $340$ profiles ($333$ as exact fractions and
 $7$ as decimal upper bounds), a group bound only for $121$, and no bound for
@@ -185,21 +192,21 @@ $(1,6,0)$ & 5 & 3 & \raggedright one-unit (second normalisation; three translate
 $(1,6,1)$ & 5 & 3 & \raggedright one-unit (second normalisation; three translates of the smaller list) [\texttt{oddtight6}, \texttt{singlecheck6.py replay scert6}] & --- & --- & \raggedright $<0.999733$\,\textsuperscript{c} & $\ge$\,$2.6\cdot10^{-4}$\\
 $(2,0,1)$ & 5 & --- & \raggedright refined occupancy certificates on fixed residue lists [\texttt{smaller5.py verify fixedsmct5}, \texttt{miniver5.py}] & --- & --- & \raggedright ---\,\textsuperscript{b} & ---\\
 $(2,0,2)$ & 6 & 3 & \raggedright projecting away a common factor of two on the nonunits [\texttt{checkhist7.py}, \texttt{main20.py}, \texttt{e20.py}, \texttt{col20.py}] & --- & 303 & \raggedright $<0.996886$ & $3.1\cdot10^{-3}$\\
-$(2,1,0)$ & 6 & 3 & \raggedright two-unit Chinese-remainder/path tests on $V$ [\texttt{full7.py}] & --- & 120 & \raggedright $942882587/\allowbreak 950000000$ & $7.4\cdot10^{-3}$\\
-$(2,1,1)$ & 6 & 3 & \raggedright two-unit Chinese-remainder/path tests on $V$ with refinements [\texttt{third7.py}] & --- & 87 & \raggedright $4494900031/\allowbreak 4500000000$ & $1.1\cdot10^{-3}$\\
-$(2,1,2)$ & 6 & 3 & \raggedright two-unit Chinese-remainder/path tests on $V$ [\texttt{full7.py}] & --- & 30 & \raggedright $3184148011/\allowbreak 3250000000$ & $2.0\cdot10^{-2}$\\
-$(2,2,0)$ & 6 & 3 & \raggedright two-unit Chinese-remainder/path tests on $V$ with refinements [\texttt{fourth7.py}] & --- & 178 & \raggedright $93349027894241/\allowbreak 93750000000000$ & $4.2\cdot10^{-3}$\\
+$(2,1,0)$ & 6 & 3 & \raggedright two-unit Chinese-remainder/path tests on $V$ [\texttt{full7.py}]\,\textsuperscript{j} & --- & 120 & \raggedright $942882587/\allowbreak 950000000$ & $7.4\cdot10^{-3}$\\
+$(2,1,1)$ & 6 & 3 & \raggedright two-unit Chinese-remainder/path tests on $V$ with refinements [\texttt{third7.py}]\,\textsuperscript{j} & --- & 87 & \raggedright $4494900031/\allowbreak 4500000000$ & $1.1\cdot10^{-3}$\\
+$(2,1,2)$ & 6 & 3 & \raggedright two-unit Chinese-remainder/path tests on $V$ [\texttt{full7.py}]\,\textsuperscript{j} & --- & 30 & \raggedright $3184148011/\allowbreak 3250000000$ & $2.0\cdot10^{-2}$\\
+$(2,2,0)$ & 6 & 3 & \raggedright two-unit Chinese-remainder/path tests on $V$ with refinements [\texttt{fourth7.py}]\,\textsuperscript{j} & --- & 178 & \raggedright $93349027894241/\allowbreak 93750000000000$ & $4.2\cdot10^{-3}$\\
 $(2,2,1)$ & 6 & 3 & \raggedright successive two-unit tests, marked ratio-ten components [\texttt{chain7.py}] & --- & 365 & \raggedright $3245147179743351/\allowbreak 3250000000000000$ & $1.4\cdot10^{-3}$\\
-$(2,2,2)$ & 6 & 3 & \raggedright phase grids for the original pair [\texttt{vgrid7.py}, \texttt{compv7.py}] & --- & 89 & \raggedright $<0.998225$\,\textsuperscript{e} & $\ge$\,$1.7\cdot10^{-3}$\\
-$(2,3,0)$ & 6 & 3 & \raggedright odd higher entry among five nonunits (marked partners) [\texttt{when7.py}, \texttt{retro7.py}] & --- & 406 & \raggedright ---\,\textsuperscript{f} & ---\\
+$(2,2,2)$ & 6 & 3 & \raggedright phase grids for the original pair [\texttt{vgrid7.py}, \texttt{compv7.py}]\,\textsuperscript{j} & --- & 89 & \raggedright $<0.998225$\,\textsuperscript{e} & $\ge$\,$1.7\cdot10^{-3}$\\
+$(2,3,0)$ & 6 & 3 & \raggedright odd higher entry among five nonunits (marked partners) [\texttt{when7.py}, \texttt{retro7.py}]\,\textsuperscript{j} & --- & 406 & \raggedright ---\,\textsuperscript{f} & ---\\
 $(2,3,1)$ & 6 & 3 & \raggedright successive two-unit tests, marked ratio-ten components [\texttt{chain37.py}] & --- & 405 & \raggedright $1623138921774831/\allowbreak 1625000000000000$ & $1.1\cdot10^{-3}$\\
-$(2,3,2)$ & 6 & 3 & \raggedright odd higher entry among five nonunits (marked partners) [\texttt{when07.py}, \texttt{retro7.py}] & --- & 163 & \raggedright ---\,\textsuperscript{f} & ---\\
-$(2,4,0)$ & 6 & 3 & \raggedright phase grids for the original pair [\texttt{vgrid7.py}, \texttt{compv7.py}] & --- & 98 & \raggedright $<0.998225$\,\textsuperscript{e} & $\ge$\,$1.7\cdot10^{-3}$\\
-$(2,4,1)$ & 6 & 3 & \raggedright odd higher entry among five nonunits (marked partners) [\texttt{when14.py}] & --- & 131 & \raggedright ---\,\textsuperscript{f} & ---\\
-$(2,4,2)$ & 6 & 3 & \raggedright phase grids for the original pair [\texttt{vgrid7.py}, \texttt{compv7.py}] & --- & 32 & \raggedright $<0.998225$\,\textsuperscript{e} & $\ge$\,$1.7\cdot10^{-3}$\\
-$(2,5,0)$ & 6 & 3 & \raggedright two-unit collision argument (three lifts by thirds) [\texttt{base7.py}] & --- & --- & \raggedright ---\,\textsuperscript{f} & ---\\
-$(2,5,1)$ & 6 & 3 & \raggedright two-unit collision argument (three lifts by thirds) [\texttt{oddmain7.py}] & --- & 31 & \raggedright $12583080239/\allowbreak 12600000000$ & $1.3\cdot10^{-3}$\\
-$(2,5,2)$ & 6 & 3 & \raggedright two-unit collision argument (three lifts by thirds) [\texttt{base7.py}] & --- & --- & \raggedright ---\,\textsuperscript{f} & ---\\
+$(2,3,2)$ & 6 & 3 & \raggedright odd higher entry among five nonunits (marked partners) [\texttt{when07.py}, \texttt{retro7.py}]\,\textsuperscript{j} & --- & 163 & \raggedright ---\,\textsuperscript{f} & ---\\
+$(2,4,0)$ & 6 & 3 & \raggedright phase grids for the original pair [\texttt{vgrid7.py}, \texttt{compv7.py}]\,\textsuperscript{j} & --- & 98 & \raggedright $<0.998225$\,\textsuperscript{e} & $\ge$\,$1.7\cdot10^{-3}$\\
+$(2,4,1)$ & 6 & 3 & \raggedright odd higher entry among five nonunits (marked partners) [\texttt{when14.py}]\,\textsuperscript{j} & --- & 131 & \raggedright ---\,\textsuperscript{f} & ---\\
+$(2,4,2)$ & 6 & 3 & \raggedright phase grids for the original pair [\texttt{vgrid7.py}, \texttt{compv7.py}]\,\textsuperscript{j} & --- & 32 & \raggedright $<0.998225$\,\textsuperscript{e} & $\ge$\,$1.7\cdot10^{-3}$\\
+$(2,5,0)$ & 6 & 3 & \raggedright two-unit collision argument (three lifts by thirds) [\texttt{base7.py}]\,\textsuperscript{j} & --- & --- & \raggedright ---\,\textsuperscript{f} & ---\\
+$(2,5,1)$ & 6 & 3 & \raggedright two-unit collision argument (three lifts by thirds) [\texttt{oddmain7.py}]\,\textsuperscript{j} & --- & 31 & \raggedright $12583080239/\allowbreak 12600000000$ & $1.3\cdot10^{-3}$\\
+$(2,5,2)$ & 6 & 3 & \raggedright two-unit collision argument (three lifts by thirds) [\texttt{base7.py}]\,\textsuperscript{j} & --- & --- & \raggedright ---\,\textsuperscript{f} & ---\\
 $(3,0,1)$ & 5 & --- & \raggedright refined occupancy certificates on fixed residue lists [\texttt{smaller5.py verify fixedsmct5}, \texttt{miniver5.py}] & --- & --- & \raggedright ---\,\textsuperscript{b} & ---\\
 $(3,0,2)$ & 7 & 18 & \raggedright grid $M=18$, three units [\texttt{r8seven3/replay.py 02}] & 30 & 30 & \raggedright $821437151/\allowbreak 840000000$ & $2.2\cdot10^{-2}$\\
 $(3,0,3)$ & 7 & 18 & \raggedright grid $M=18$, three units [\texttt{r8seven3/replay.py 03}] & 20 & 25 & \raggedright $4054119961/\allowbreak 4062500000$ & $2.0\cdot10^{-3}$\\
@@ -225,7 +232,7 @@ $(4,0,3)$ & 7 & 18, 36 & \raggedright grid $M=18$ with lifts modulo $36$ [\textt
 $(4,0,4)$ & 8 & 18 & \raggedright grid $M=18$, four units, marked nonunits [\texttt{r9four.replay04}] & 20 & 256 & \raggedright $6269368064383/\allowbreak 6270000000000$ & $1.0\cdot10^{-4}$\\
 $(4,1,0)$ & 7 & 18 & \raggedright grid $M=18$; division of the even entries by two [\texttt{r8z.full10}, \texttt{r8z/double.sh}] & 30 & --- & \raggedright $1770802354463/\allowbreak 1771000000000$ & $1.1\cdot10^{-4}$\\
 $(4,1,1)$ & 9 & 18 & \raggedright grid $M=18$; doublings [\texttt{r10.rtwin}, \texttt{r10six.checkfour}] & --- & --- & \raggedright ---\,\textsuperscript{f} & ---\\
-$(4,1,2)$ & 9 & 18 & \raggedright grid $M=18$ with graph bound; designated marks [\texttt{r9a.replay}, \texttt{r10marks.*}, \texttt{r10/verify12.sh}] & 72 & --- & \raggedright ---\,\textsuperscript{f} & ---\\
+$(4,1,2)$ & 9 & 18 & \raggedright grid $M=18$ with graph bound; designated marks [\texttt{r9a.replay}, \texttt{r10marks} (several modules), \texttt{r10/verify12.sh}] & 72 & --- & \raggedright ---\,\textsuperscript{f} & ---\\
 $(4,1,3)$ & 9 & 18 & \raggedright grid $M=18$; refinement by the two preimages under doubling [\texttt{r10/r413.sh}, \texttt{bell.cpp}, \texttt{slow.cpp}] & 60 & 97 & \raggedright $46188399967/\allowbreak 46200000000$\,\textsuperscript{g} & $2.5\cdot10^{-4}$\\
 $(4,1,4)$ & 7 & 18 & \raggedright grid $M=18$, four units [\texttt{r8z.replay 14}] & --- & 30 & \raggedright $1154859298003/\allowbreak 1155000000000$ & $1.2\cdot10^{-4}$\\
 $(4,2,0)$ & 8 & 18 & \raggedright grid $M=18$, four units [\texttt{r9four.replay20}] & 30 & 103 & \raggedright $181103411731/\allowbreak 181125000000$ & $1.1\cdot10^{-4}$\\
@@ -472,11 +479,11 @@ $(2,7,2)$ & 5 & 3 & \raggedright occupancy (3 phases: $t$, $t+1/2$, $-2t$; three
 $(3,0,1)$ & 5 & 3 & \raggedright occupancy (3 phases: $t$, $t+1/2$, $-2t$; three translates by thirds) [\texttt{other.py}] & --- & --- & \raggedright $\le 112434107129/\allowbreak 112500000000$\,\textsuperscript{a} & $\ge$\,$5.8\cdot10^{-4}$\\
 $(3,0,2)$ & 5 & 3 & \raggedright occupancy (3 phases: $t$, $t+1/2$, $-2t$; three translates by thirds) [\texttt{other.py}] & --- & --- & \raggedright $\le 112434107129/\allowbreak 112500000000$\,\textsuperscript{a} & $\ge$\,$5.8\cdot10^{-4}$\\
 $(3,0,3)$ & 5 & --- & \raggedright degree-nine mixed lists (even transition law) [\texttt{s9mix.everify}] & --- & 71 & \raggedright $73636805021317/\allowbreak 75000000000000$ & $1.8\cdot10^{-2}$\\
-$(3,1,0)$ & 7 & 3 & \raggedright three even units: column words at phase and double [\texttt{w3k/replayk.py}] & --- & 92 & \raggedright $49924191/\allowbreak 50000000$ & $1.5\cdot10^{-3}$\\
+$(3,1,0)$ & 7 & 3 & \raggedright three even units: column words at phase and double [\texttt{w3k/replayk.py}]\,\textsuperscript{j} & --- & 92 & \raggedright $49924191/\allowbreak 50000000$ & $1.5\cdot10^{-3}$\\
 $(3,1,1)$ & 6 & --- & \raggedright degree-nine mixed lists [\texttt{s9mix.extras.verify31}] & --- & 111 & \raggedright $18741600009251/\allowbreak 18750000000000$ & $4.4\cdot10^{-4}$\\
 $(3,1,2)$ & 8 & 18 & \raggedright grid $M=18$ [\texttt{w3s.zip}] & 72 & 72 & \raggedright $44993909/\allowbreak 45000000$ & $1.3\cdot10^{-4}$\\
 $(3,1,3)$ & 5 & 3 & \raggedright occupancy (3 phases: $t$, $t+1/2$, $-2t$; three translates by thirds) [\texttt{other.py}] & --- & --- & \raggedright $\le 112434107129/\allowbreak 112500000000$\,\textsuperscript{a} & $\ge$\,$5.8\cdot10^{-4}$\\
-$(3,2,0)$ & 7 & 3 & \raggedright three even units: column words at phase and double [\texttt{w3j/replayj.py}] & --- & 118 & \raggedright $38853910517/\allowbreak 39000000000$ & $3.7\cdot10^{-3}$\\
+$(3,2,0)$ & 7 & 3 & \raggedright three even units: column words at phase and double [\texttt{w3j/replayj.py}]\,\textsuperscript{j} & --- & 118 & \raggedright $38853910517/\allowbreak 39000000000$ & $3.7\cdot10^{-3}$\\
 $(3,2,1)$ & 6 & --- & \raggedright degree-nine mixed lists [\texttt{s9mix.extras.verify21}] & --- & 548 & \raggedright $249818443/\allowbreak 250000000$ & $7.2\cdot10^{-4}$\\
 $(3,2,2)$ & 8 & 18 & \raggedright grid $M=18$ [\texttt{w3t.zip}] & 90 & 92 & \raggedright $3599723/\allowbreak 3600000$ & $7.6\cdot10^{-5}$\\
 $(3,2,3)$ & 6 & --- & \raggedright degree-nine mixed lists [\texttt{s9mix.extras.verify2}] & --- & 106 & \raggedright $749869477/\allowbreak 750000000$ & $1.7\cdot10^{-4}$\\

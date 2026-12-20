@@ -1,4 +1,3 @@
-% AI draft, not yet checked by a mathematician.
 % Section on degrees 6--9. Body only; assumes amsmath, amsthm (theorem, lemma,
 % proposition, remark, definition, example), booktabs, longtable, enumitem and
 % the macros \E, \F.
@@ -31,8 +30,9 @@ rational arithmetic. The section is organised as follows.
 \item Subsections~\ref{ssec:deg69-profiles}--\ref{ssec:deg69-firstloss} are
   self-contained mathematics. They define the profiles and prove that they
   are exhaustive; define the finite state spaces, the upper scores and the
-  statistics; and prove every lemma on which the comparisons rest, in
-  particular the certificate inequality (Theorem~\ref{thm:certificate}).
+  statistics of the two grid formats; and prove every lemma on which the
+  grid certificates rest, in particular the certificate inequality
+  (Theorem~\ref{thm:certificate}).
 \item Subsection~\ref{ssec:deg69-example} carries out one profile completely.
 \item Subsections~\ref{ssec:deg69-families} and~\ref{ssec:deg69-inventory}
   and Appendix~\ref{app:deg69} record, for each of the $525$ profiles, which
@@ -43,7 +43,11 @@ We state plainly what is and is not proved on these pages. The lemmas are
 proved in full. The two principal certificate formats, on the eighteen-cell
 and on the twelve-cell grid, are specified precisely enough to be
 re-implemented. However, many profiles need additional case distinctions or
-specialised statistics, and we describe these only by family. For the
+specialised statistics, and we describe these only by family. Moreover
+$255$ of the $525$ profiles are closed by certificates that are not grid
+certificates (Table~\ref{tab:deg69-families}); for these the text gives a
+description only, and no proof that a passing certificate implies the
+inequality. For the
 individual profiles the proof of~\eqref{eq:deg69-target} therefore resides in
 the archived certificates (price vectors, state enumerations and verifier
 sources, Table~\ref{tab:deg69-archives}) together with the lemmas below; the
@@ -94,7 +98,9 @@ $17,23,27,29,29,27,23,17,9$ in degree nine.
 \begin{remark}[Machine check of the partition]\label{rem:census}
 The file \texttt{r12/coverage.csv} has one row $(k,m,c,a)$ per profile,
 together with the first archive stage at which the profile is registered as
-certified. The script \texttt{r12/census.py --complete} enumerates the
+certified. (The file numbers the stages from $6$ to $12$, after the runs
+that produced the archives; these are the stages $5$ to $11$ of
+Table~\ref{tab:deg69-archives}.) The script \texttt{r12/census.py --complete} enumerates the
 quadruples of Lemma~\ref{lem:profile-count} independently and checks equality
 of sets, not merely of counts, with the union of the registered profiles.
 A registration certifies nothing by itself: each one refers to a verifier
@@ -105,14 +111,16 @@ $T$ of that profile. Appendix~\ref{app:deg69} lists all $525$ registrations.
 \subsection{Signed frequencies, grids and states}\label{ssec:deg69-states}
 
 \paragraph{Signed frequencies.}
-Write $T=\{x_1,\dots,x_k\}$ and choose signs $\varepsilon_i=\pm1$. We call
-$y_i=\varepsilon_ix_i$ a \emph{signed frequency}. For real $s\notin\mathbb Z$
+Number the entries of $T$ from $1$ to $k$ and attach a sign to each. This
+gives nonzero integers $y_1,\dots,y_k$ with $T=\{|y_1|,\dots,|y_k|\}$; we
+call $y_i$ a \emph{signed frequency} and $y=(y_1,\dots,y_k)$ a signed
+frequency vector. For real $s\notin\mathbb Z$
 we have $\{-s\}=1-\{s\}$, and the arc $[1/3,2/3)$ is symmetric about $1/2$ up
 to its endpoints. Hence, for all but finitely many $t\in[0,1)$,
 \begin{equation}\label{eq:deg69-signs}
-  x_i\in S(t)\iff\{y_it\}\in[1/3,2/3)\qquad(1\le i\le k),
+  |y_i|\in S(t)\iff\{y_it\}\in[1/3,2/3)\qquad(1\le i\le k),
 \end{equation}
-whatever the signs. All scores depend only on the absolute values $x_i$. The
+whatever the signs. All scores depend only on the absolute values $|y_i|$. The
 signs are chosen to normalise residues, as follows.
 
 \paragraph{The two grids.}
@@ -152,7 +160,7 @@ sign is immaterial).
 \paragraph{Dilations.}
 Let $u$ be an integer prime to six. Replacing every $y_i$ by $uy_i$ preserves
 all reduced ratios, and the mean in~\eqref{eq:deg69-target} because
-$t\mapsto ut$ preserves the uniform measure. We use $u\in\{7,13\}$, for which
+$t\mapsto ut$ preserves the uniform measure. We use $u\in\{7,13\}$ (and $u=19$ in Remark~\ref{rem:variants}), for which
 $u\equiv1\pmod 6$, so that parities and the classes modulo three used in
 the sign conventions are preserved. On the eighteen-cell grid, multiplication
 by $7$ permutes the residues cyclically, $1\to7\to13\to1$ and
@@ -189,7 +197,7 @@ Let $M\in\{12,18\}$ and let $\ell_i$, $w_i$ be as in the table above.
 \begin{enumerate}[label=(\roman*)]
 \item For all $t$ and all $j\in\mathbb Z$,
   $x_i(t+j/M)\equiv x_i(t)+jw_i \pmod{\ell_i}$.
-\item For all but finitely many $t\in[0,1)$, and every $j$, the entry $x_i$
+\item For all but finitely many $t\in[0,1)$, and every $j$, the entry $|y_i|$
   lies in $S(t+j/M)$ if and only if $(x_i(t)+jw_i)\bmod \ell_i$ lies in
   $[\ell_i/3,\,2\ell_i/3)$.
 \end{enumerate}
@@ -352,10 +360,10 @@ is defined as follows.
   be the largest positive excess of a tabulated pattern on $U$ compatible
   with $(V,x)$, or $0$ if there is none. Then
   $A(x)=\sum_{|U|\in\{2,3\}}n_U(x)\,e_U(x)$.
-\item \emph{Even degree.} For $|U|=2$ let the \emph{cost} $c_U(x)$ be the
+\item \emph{Even degree.} For $|U|=2$ let the \emph{cost} $\gamma_U(x)$ be the
   minimum of $1582$ and of the values $1000h(f)$ over the tabulated pair
   patterns $f$ on $U$ compatible with $(V,x)$. Then
-  $A(x)=\sum_{|U|=2}n_U(x)\,(1582-c_U(x))$.
+  $A(x)=\sum_{|U|=2}n_U(x)\,(1582-\gamma_U(x))$.
 \end{itemize}
 \end{definition}
 
@@ -379,7 +387,7 @@ by $g/M$ replaces each $x_i$ by $x_i+w_i$; reflecting it in $1/2$ replaces
 each $x_i$ by $\ell_i-1-x_i$; and a fold at coordinate $i$ corresponds to
 replacing $f_i$ by $-f_i$, which is allowed in the residue test because
 $v_i\equiv-v_i\pmod M$ at a folded coordinate. Since being tabulated
-depends only on the $|f_i|$, the quantities $e_U$, $c_U$ and $\Gamma_0$ are
+depends only on the $|f_i|$, the quantities $e_U$, $\gamma_U$ and $\Gamma_0$ are
 invariant. Fix $y$ and a time $t$ outside the finite
 exceptional sets of Lemmas~\ref{lem:hits-translates}
 and~\ref{lem:deg69-true}, and consider a translate with hit set $U$. If
@@ -388,12 +396,55 @@ $|U|\in\{2,3\}$ and let $f=y|_U/\gcd(y|_U)$ be the pattern present. If $f$ is
 not tabulated, then $\sigma(y_U)=\beta_k(|U|)$. If $f$ is tabulated, it is
 compatible with $(V,x(t))$ by Lemma~\ref{lem:deg69-true}. In odd degree this
 gives $\sigma(y_U)=1000h(f)\le\beta_k(|U|)+e_U(x(t))$. In even degree it
-gives $\sigma(y_U)=-1000h(f)\le -c_U(x(t))$ for a pair, and
+gives $\sigma(y_U)=-1000h(f)\le -\gamma_U(x(t))$ for a pair, and
 $\sigma(y_U)\le0$ for a triple, since all values of $h$ on triples are
 nonnegative. Summing over the translates gives
 $Y_M(t)\le\Gamma_0(x(t))$. Finally, a permutation inside a residue class
 turns $x(t)$ into the cell vector of a relabelled frequency vector with the
 same residue list, to which the same argument applies.
+\end{proof}
+
+The verifiers evaluate a score at one stored cell vector of each state. The
+next lemma shows that this is legitimate even for a bound that is not
+invariant under the symmetries, such as the graph bound of
+Subsection~\ref{ssec:deg69-firstloss}.
+
+\begin{lemma}[One representative suffices]\label{lem:deg69-rep}
+Let $\mathcal B$ be a branch and let $G$ be a rational-valued function of
+cell vectors such that, for every $y\in\mathcal B$, we have
+$Y_M(t)\le G(x(t))$ for all but finitely many $t\in[0,1)$. Choose for each
+state $\omega$ one cell vector $x_\omega$ of the orbit $\omega$. Then
+$\Gamma(\omega)=G(x_\omega)$ is an upper score for $\mathcal B$.
+\end{lemma}
+
+\begin{proof}
+Write $x^{y}(t)$ and $Y^{y}_M(t)$ for the cell vector and the sum of scores
+belonging to $y$. We claim that for each operation $s$ among
+\textup{(S1)--(S4)} and each $y\in\mathcal B$ there are $y'\in\mathcal B$
+and a bijection $\tau$ of $[0,1)$ such that, for all but finitely many $t$,
+\[
+  x^{y'}(\tau t)=s\,x^{y}(t)\qquad\text{and}\qquad
+  Y^{y'}_M(\tau t)=Y^{y}_M(t).
+\]
+For (S1) take $y'=y$ and $\tau t=\{t+1/M\}$: the first equality is
+Lemma~\ref{lem:hits-translates}(i), and $Y_M$ is a sum over all $M$
+translates. For (S2) take $y'=y$ and $\tau t=\{-t\}$: off a finite set
+$\lfloor\ell_i\{-y_it\}\rfloor=\ell_i-1-x_i(t)$ and $S(-t')=S(t')$ at the
+$M$ translates, so the hit sets are those at $t$ in reversed order. For (S3)
+take $\tau$ the identity and let $y'$ be $y$ with its coordinates permuted
+accordingly, and for (S4) let $y'$ be $y$ with the sign of $y_i$ reversed;
+in both cases $y'\in\mathcal B$ because a branch is closed under these
+changes, and $Y_M$ depends only on the set of absolute values. The
+operations generate a finite group, each element of which is a product of
+operations (the inverse of (S1) is one of its powers, and the others are
+involutions). Composing, we obtain the claim for every element of the
+group.
+
+Now fix $y\in\mathcal B$. For every $t$ there is an element $s$ of the group
+with $s\,x^{y}(t)=x_{\omega(t)}$. Since the group is finite, only finitely
+many pairs $(y',\tau)$ occur, and outside a finite set of $t$ we obtain
+$Y^{y}_M(t)=Y^{y'}_M(\tau t)\le G\bigl(x^{y'}(\tau t)\bigr)
+=G(x_{\omega(t)})=\Gamma(\omega(t))$.
 \end{proof}
 
 \begin{remark}[The multiplier table]\label{rem:deg69-table}
@@ -403,7 +454,7 @@ and seven triples have a positive value. Among pairs of units only $(1,10)$
 is above the default, with excess $2150-1582=568$. The earlier table
 \texttt{c215} mentioned in Section~\ref{sec:multiplier} differs from
 Table~\ref{tab:h} only in assigning $1600$ instead of $1582$ to $(2,7)$. This
-difference is immaterial for the scores above. In even degree $c_U$ is capped
+difference is immaterial for the scores above. In even degree $\gamma_U$ is capped
 at $1582$, so the two tables give the same $\Gamma_0$. In odd degree the
 earlier table would add the excess $18$ for a compatible pattern $(2,7)$,
 which can only increase $\Gamma_0$, so an upper score computed from it is
@@ -413,16 +464,16 @@ also an upper score for Table~\ref{tab:h}. In fact the replay guide supplies
 
 \begin{lemma}[Multiplicity caps for a fixed ratio]\label{lem:caps}
 Fix a real number $\theta>1$ and a set of distinct positive magnitudes.
-Within a class of $\nu$ magnitudes, the pairs $\{x,x'\}$ with $x'=\theta x$
+Within a class of $\nu$ magnitudes, the pairs $\{z,z'\}$ with $z'=\theta z$
 form vertex-disjoint paths, so there are at most $\nu-1$ of them. Between
-two disjoint classes, the pairs $(x,x')$ with $x$ in the first class, $x'$
-in the second and $x'=\theta x$ (or, alternatively, with $x=\theta x'$) form
+two disjoint classes, the pairs $(z,z')$ with $z$ in the first class, $z'$
+in the second and $z'=\theta z$ (or, alternatively, with $z=\theta z'$) form
 a matching, so their number is at most the size of the smaller class.
 \end{lemma}
 
 \begin{proof}
-Direct each pair from the smaller to the larger magnitude. Given $x$, at most
-one magnitude equals $\theta x$ and at most one equals $x/\theta$, so every
+Direct each pair from the smaller to the larger magnitude. Given $z$, at most
+one magnitude equals $\theta z$ and at most one equals $z/\theta$, so every
 vertex has in-degree and out-degree at most one. Magnitudes increase strictly
 along directed edges, so there is no cycle and the components are paths.
 Between two classes with a fixed direction each vertex meets at most one
@@ -435,15 +486,15 @@ Remarks~\ref{rem:deg69-tightening} and~\ref{rem:deg69-multiplicity}.
 
 \begin{remark}[Tightened costs in even degree]\label{rem:deg69-tightening}
 In even degree the basic score charges each isolated pair $U$ its least
-compatible cost $c_U$. The degree-six verifiers for five and six units
-sharpen this as follows. For a reduced ratio $\varrho$ let $c_U^{\varrho}$ be
+compatible cost $\gamma_U$. The degree-six verifiers for five and six units
+sharpen this as follows. For a reduced ratio $\varrho$ let $\gamma_U^{\varrho}$ be
 the cost computed as in Definition~\ref{def:deg69-basic} but with $\varrho$
 removed from the table, and put
-$\Delta_U^{\varrho}=n_U\,(c_U^{\varrho}-c_U)\ge0$. If the pair of magnitudes
-at $U$ does not have ratio $\varrho$, its cost is at least $c_U^{\varrho}$,
+$\Delta_U^{\varrho}=n_U\,(\gamma_U^{\varrho}-\gamma_U)\ge0$. If the pair of magnitudes
+at $U$ does not have ratio $\varrho$, its cost is at least $\gamma_U^{\varrho}$,
 so the score may be lowered by $\Delta_U^{\varrho}$. For each $U$ at most one
 ratio has $\Delta_U^{\varrho}>0$, namely the one attaining the unique minimum
-$c_U$, so these reductions may be summed over the ratios considered. For a
+$\gamma_U$, so these reductions may be summed over the ratios considered. For a
 fixed $\varrho$ the pairs that do have ratio $\varrho$ are restricted by
 Lemma~\ref{lem:caps}: each magnitude has at most one partner above and one
 below. The verifier therefore subtracts $\sum_U\Delta_U^{\varrho}$ and adds
@@ -667,23 +718,27 @@ Lemma~\ref{lem:caps} for a fixed signed ratio. For each admissible direction
 they retain the points belonging to the two smallest products up to $400$,
 each labelled by its ratio, together with the unlabelled points $\Lambda$ and
 $\Lambda+R/(401M^3)$. For a price vector $\lambda$ they charge the maximum of
-$\kappa'\,\lambda\cdot P+(\nu-\kappa')\,\lambda\cdot Q$, where
-$\kappa'=\max(\kappa,\nu/2)$ and $P,Q$ are retained points such that $Q$ is
-unlabelled or has a label different from that of $P$. This is valid: let $P$
-maximise $\lambda$ over the retained points. If $P$ is unlabelled, the
-bound is $\nu\,\lambda\cdot P$. Otherwise at most $\kappa$ pairs have the
-ratio labelling $P$, and the law of any other pair is bounded in the
-direction $\lambda$ by $\lambda\cdot Q$ for a retained point $Q$ of another
+$\kappa'\,\lambda\cdot\Pi+(\nu-\kappa')\,\lambda\cdot\Pi'$, where
+$\kappa'=\max(\kappa,\nu/2)$ and $\Pi,\Pi'$ are retained points such that $\Pi'$ is
+unlabelled or has a label different from that of $\Pi$. This is valid: let $\Pi$
+maximise $\lambda$ over the retained points. If $\Pi$ is unlabelled, the
+bound is $\nu\,\lambda\cdot\Pi$. Otherwise at most $\kappa$ pairs have the
+ratio labelling $\Pi$, and the law of any other pair is bounded in the
+direction $\lambda$ by $\lambda\cdot\Pi'$ for a retained point $\Pi'$ of another
 label or none: by its own labelled point if its product is the smallest in
 its direction; by the second point of its direction, or by the point at
-$401$, if the smallest product of its direction is the one labelling $P$; and
-by $\Lambda$ if $\lambda\cdot R\le0$. Since $\lambda\cdot P\ge\lambda\cdot Q$,
+$401$, if the smallest product of its direction is the one labelling $\Pi$;
+by the smallest point of its direction (whose label then differs from that
+of $\Pi$) if its product is not the smallest and the smallest does not label
+$\Pi$; and
+by $\Lambda$ if $\lambda\cdot R\le0$. Since $\lambda\cdot\Pi\ge\lambda\cdot\Pi'$,
 replacing $\kappa$ by the larger weight $\kappa'$ only weakens the bound.
 \end{remark}
 
 \paragraph{Moments.}
 Let $I_i$ be the indicator that coordinate $i$ hits, and
-$G_i=3I_i-1$ the centred indicator of Section~\ref{sec:deg45}.
+$G_i=3I_i-1$ the centred indicator (the function $\psi$ of
+Section~\ref{sec:deg45}, evaluated at the phase of coordinate $i$).
 \begin{itemize}
 \item \emph{Pair energy.} For a pair with reduced magnitudes $p,q$,
   Lemma~\ref{lem:pair} gives $\E\,G_iG_{i'}=9P(p,q)-1=2\chi(pq)/(pq)$. On
@@ -694,12 +749,12 @@ $G_i=3I_i-1$ the centred indicator of Section~\ref{sec:deg45}.
   bounded above (and, with the opposite sign of $\chi$, below) by listing the
   ratios compatible with the residues in increasing order of the reduced
   product $pq$ up to $150$, using each ratio at most as often as
-  Lemma~\ref{lem:caps} permits, and assigning $1/151$ to the remaining
-  pairs. Some verifiers intersect this with the energy bounds of
+  Lemma~\ref{lem:caps} permits, and assigning to each remaining pair the
+  value $24/151$, that is, the mean with $pq$ replaced by $151$. Some verifiers intersect this with the energy bounds of
   Section~\ref{sec:energy}, and all may use the pointwise lower bound $-12$
   per pair.
 \item \emph{Centred triples.} For a triple $U=\{i,i',i''\}$ of coordinates
-  let $\tau(U)=\E\,G_iG_{i'}G_{i''}$; this is the quantity $T(v)$ of
+  let $\tau(U)=\E\,G_iG_{i'}G_{i''}$; this is the quantity $\theta(v)$ of
   Section~\ref{sec:deg45} for the primitive triple $v$ proportional to
   $y_U$. The statistic is $\sum_{j<M}G_iG_{i'}G_{i''}$, evaluated on the $M$
   translates and summed over the triples of a residue type; its mean is
@@ -740,12 +795,13 @@ The bounds of Table~\ref{tab:deg69-triples} hold.
 \begin{proof}
 Let $u_1<u_2<u_3$ be the entries of the primitive triple.
 
-\emph{Analytic range.} Suppose $u_3>800$. As in the proof of
-Proposition~\ref{prop:triple}, Minkowski's theorem gives a primitive integer
-vector $r$ orthogonal to $(u_1,u_2,u_3)$ with
-$l=|r_1|+|r_2|\le\sqrt{2u_3}$, and Lemma~\ref{lem:plane} gives
-$|\tau-P(r)|\le 9l/(2u_3)\le4.5\sqrt{2/801}<0.225$, where the plane value
-$P(r)$ is $-\chi(p)/p$ for $p=|r_1r_2r_3|$ prime to three and $0$ otherwise.
+\emph{Analytic range.} Suppose $u_3>800$. By
+Lemma~\ref{lem:app45-short} there is a primitive integer
+vector $r$ orthogonal to $(u_1,u_2,u_3)$ with $(r_1,r_2)\ne(0,0)$ and
+$l=|r_1|+|r_2|\le\sqrt{2u_3}$, and
+$|\tau-\kappa(r)|\le 9l/(2u_3)\le4.5\sqrt{2/801}<0.225$, where the plane value
+$\kappa(r)$ of Section~\ref{sec:deg45} is $-\chi(p)/p$ for $p=|r_1r_2r_3|$
+prime to three and $0$ otherwise.
 A positive plane value requires $p\equiv2\pmod 3$. If $p=2$ the triple is
 resonant, $l\le3$ and $\tau\le\tfrac12+4.5\cdot3/801$. If $p=5$ then $l\le6$
 and $\tau\le\tfrac15+4.5\cdot6/801$. If $p\ge8$ then either $l\le23$ and
@@ -773,21 +829,25 @@ $\tau\le4.5\sqrt{2/1601}<0.160$.
 
 \emph{Finite range.} For $u_3\le800$, and for nonresonant triples of odd
 units with $801\le u_3\le1600$, the bounds are established by computation.
-The program \texttt{tripleTail.cpp} runs through all these triples,
-$92{,}455{,}550$ in number. For each it searches for a primitive orthogonal
+The program \texttt{checks/tripleTail.cpp} of the repository~\cite{repo}
+runs through all these triples, $92{,}455{,}550$ in number. (It is not part
+of the archives of Table~\ref{tab:deg69-archives}. It is compiled with
+\texttt{clang++ -O2 -std=c++17}, assertions enabled, and run with the
+arguments \texttt{3 1600}; its output is recorded in
+\texttt{checks/tripleTail-output.txt}.) For each it searches for a primitive orthogonal
 vector $r$ for which the error bound of Lemma~\ref{lem:plane} or of
 Lemma~\ref{lem:second} proves the strongest applicable endpoints of the
 table, and otherwise it integrates $G_iG_{i'}G_{i''}$ exactly. The first
 error bound sufficed for $86{,}308{,}076$ triples, the second for
 $5{,}901{,}986$, and $245{,}488$ triples were integrated exactly; all
-comparisons are in integer arithmetic. The same range is covered, bound by
-bound, by the computations of the original proof: \texttt{small100.cpp}
-(triples with largest entry at most $100$), \texttt{planebound.cpp} (the
+comparisons are in integer arithmetic. Parts of this range were also covered
+by computations of the original proof: \texttt{planebound.cpp} (the
 upper bounds of (T6), see Proposition~\ref{prop:triple}), \texttt{neg450.cpp}
 (the lower bound $-450$ for nonadditive triples up to $800$, with nine
 exceptions, all of largest entry below $96$ and all at least $-600$) and
 \texttt{oddtight6.cpp} (the bound $180$ for the $24{,}719{,}894$ nonresonant
-triples of odd units up to $1600$).
+triples of odd units up to $1600$). The proof given here does not rely on
+them.
 \end{proof}
 
 \begin{remark}[Tightness of the triple bounds]\label{rem:deg69-triple-tight}
@@ -869,7 +929,11 @@ the same inequality is applied to other finite descriptions of the phase
   state, the maximum may be taken over any set of cell vectors that contains
   a representative of every state. All statistics of
   Subsection~\ref{ssec:deg69-stats} are functions of the state by
-  construction.
+  construction. An upper score that is given by a function $G$ of cell
+  vectors, such as $\Gamma_0$ or the graph bound $\Gamma_1$ of
+  Subsection~\ref{ssec:deg69-firstloss}, may be evaluated at the stored
+  representative of each state by Lemma~\ref{lem:deg69-rep}, whether or not
+  $G$ is invariant under the symmetries.
 \item \emph{The choice of prices.} The prices are found by floating-point
   optimisation (iterated addition of the worst states, or a smoothed maximum
   followed by rounding). By Theorem~\ref{thm:certificate} any prices give a
@@ -904,21 +968,30 @@ deleted.
 A state $\omega_0$ may be removed from $\Omega$, or equivalently given an
 arbitrary finite score, if for every frequency vector of the branch the set
 $\{t:\omega(t)=\omega_0\}$ is null; the hypotheses of
-Theorem~\ref{thm:certificate} are then unaffected. Exactly two arguments are
-used to delete states, and a third restricts the selections of
+Theorem~\ref{thm:certificate} are then unaffected. The deletions used are of
+two kinds, and a third rule restricts the selections of
 Subsection~\ref{ssec:deg69-firstloss}.
 \begin{enumerate}[label=(D\arabic*)]
 \item \emph{Zero mass in an exact law.} Suppose the branch prescribes
   $y|_U=g\,f$ for a pattern $f$ on a set $U$ of coordinates with given
-  residues, where $g\ne0$ is unknown. Then the cells $(x_i(t))_{i\in U}$ are
+  residues, where $g\ne0$ is unknown and the signs of $f$ at folded
+  coordinates are free (a branch is closed under sign changes there). Then
+  the cells $(x_i(t))_{i\in U}$ are
   the cells $\lfloor\ell_i\{f_iu\}\rfloor$ at $u=\{gt\}$. Their exact law
   for uniform $u$ is computed on the subdivision of $[0,1)$ at the multiples
-  of $1/(\ell_i|f_i|)$, $i\in U$. A tuple of cells of mass zero is not
-  attained on any interval of this subdivision, hence at no $t$. Because a
-  state does not record which coordinates of a residue class carry the
-  relation, a state is deleted only if this holds for every placement of $U$
-  consistent with the residues. \emph{Null preimage:} the set of $t$ in
-  question is empty.
+  of $1/(\ell_i|f_i|)$, $i\in U$. A tuple of cells of mass zero is attained
+  on no interval of this subdivision, hence only at phases $t$ for which
+  $\{gt\}$ is a subdivision point. (It may be attained there: for
+  $f=(1,-2)$ on two units the tuple $(0,0)$ has mass zero and occurs at
+  $t=0$.) Because a state records neither which coordinates of a residue
+  class carry the relation nor the signs at folded coordinates, a state is
+  deleted only if this holds for every placement of $U$ consistent with the
+  residues and every choice of the signs of $f$ at folded coordinates; by
+  the invariance of the cell test under \textup{(S1)} and \textup{(S2)}
+  (proof of Lemma~\ref{lem:deg69-basic}) it then holds for every cell vector
+  of the orbit. \emph{Null preimage:} the set of $t$ in question is finite.
+  This rule is the cell test of \textup{(D2)} for a prescribed pattern,
+  expressed through the exact law.
 \item \emph{No consistent realisation.} Suppose the branch requires a
   relation $y|_U=g\,f$ on some set $U$ of coordinates of prescribed residue
   types. If, at a given state, $f$ fails the residue test or the cell test of
@@ -998,8 +1071,9 @@ remaining rows are as before.
   and on several branches of $(9,7,2,1)$.
 \item \emph{Two preimages under doubling.} This refinement is used on the
   eighteen-cell grid for four units and three nonunits, with coordinates
-  numbered $0,\dots,6$ and an odd unit in position $0$. After a dilation we
-  may assume $y_0\equiv1\pmod{36}$, so that $w_0=1$. The step of coordinate
+  numbered $0,\dots,6$ and an odd unit of residue $1$ modulo $18$ in
+  position $0$. After a dilation by $19$ if necessary, which fixes every
+  residue modulo $18$, we may assume $y_0\equiv1\pmod{36}$, so that $w_0=1$. The step of coordinate
   $i$ modulo $2\ell_i$ is then $w_i+\ell_ie_i$ with an unknown bit
   $e_i\in\{0,1\}$ and $e_0=0$; all $2^6=64$ patterns $e$ are treated. Let
   $s$ be uniform on the set of phases with $\{y_0s\}\in[0,1/36)$, put
@@ -1022,18 +1096,18 @@ remaining rows are as before.
   $R(x)=\lceil18000\cdot10^7(\mathrm b(x)-1)\rceil$. This is a function of
   the state, so its mean is the same for a uniform phase and for a uniform
   phase conditioned on first cell $0$, and $\E\,R<0$
-  implies~\eqref{eq:deg69-target}. Fix a negative integer $F$ and positive
+  implies~\eqref{eq:deg69-target}. Fix a negative integer $\varphi$ and positive
   integers $q_0,q_1,\dots$, and define
   \[
-    W_0=\max(F,R),\qquad
-    W_{n+1}(x)=\max\Bigl(F,\ R(x)+\Bigl\lceil\frac{q_n}{8}
+    W_0=\max(\varphi,R),\qquad
+    W_{n+1}(x)=\max\Bigl(\varphi,\ R(x)+\Bigl\lceil\frac{q_n}{8}
        \max_{u}\bigl(W_n(x')+W_n(x'')\bigr)\Bigr\rceil\Bigr).
   \]
   The mixture property gives $\E\,W_{n+1}\ge\E\,R+(q_n/4)\,\E\,W_n$. If
   $\E\,R\ge0$ then $\E\,W_0\ge0$ and, by induction, $\E\,W_n\ge0$ for all
   $n$. Hence a strictly negative maximum of some $W_n$ proves $\E\,R<0$; no
-  convergence is assumed. The programs \texttt{bell.cpp} ($F=-4\max R$;
-  $q=2,4,4,5$, then $6$) and \texttt{slow.cpp} ($F=-8\max R$; $q=2$, six
+  convergence is assumed. The programs \texttt{bell.cpp} ($\varphi=-4\max R$;
+  $q=2,4,4,5$, then $6$) and \texttt{slow.cpp} ($\varphi=-8\max R$; $q=2$, six
   times $4$, four times $5$, then $6$) apply this to one branch of the
   residue lists $26$ and $59$ of $(7,4,1,3)$, respectively, for all $64$
   patterns $e$. On these two branches the certificate is the negativity of
@@ -1042,7 +1116,11 @@ remaining rows are as before.
   are refined to $36$ cells on the units, with residues modulo $36$. Each
   residue modulo $18$ has two lifts, and multiplication by $19$ exchanges the
   two lifts of every odd residue. A refined cell vector determines the
-  eighteen-cell vectors at the phases $t$ and $t+1/36$; the upper score is
+  eighteen-cell vectors of the units at the phases $t$ and $t+1/36$. The
+  same holds for an even nonunit without refinement, since its cell moves by
+  the integer $y_i/6$, which is determined modulo six by the residue modulo
+  $36$; an odd nonunit would have to be refined to twelve cells. The upper
+  score is
   the average of the two eighteen-cell scores, rounded up, which is valid by
   translation invariance. Stationarity and pair laws are imposed on the
   refined grid; where the pair laws of Lemma~\ref{lem:pairlaw} are used with
@@ -1070,9 +1148,9 @@ $k\in\{7,9\}$, and $x$ is a cell vector with residue list $V$.
   $|f_i|:|f_{i'}|$.
 \item Let $f$ and $f'$ be patterns on $U$ and $U'$ with
   $U\cap U'\neq\varnothing$, and let $i_0$ be the least element of
-  $U\cap U'$. Put $F=f'_{i_0}f$ on $U$ and $F'=f_{i_0}f'$ on $U'$. The pair
-  $(f,f')$ \emph{passes the merge test} at $(V,x)$ if $F$ and $F'$ agree on
-  $U\cap U'$, and the tuple on $U\cup U'$ obtained from $F$ and $F'$ by
+  $U\cap U'$. Put $\tilde f=f'_{i_0}f$ on $U$ and $\tilde f'=f_{i_0}f'$ on $U'$. The pair
+  $(f,f')$ \emph{passes the merge test} at $(V,x)$ if $\tilde f$ and $\tilde f'$ agree on
+  $U\cap U'$, and the tuple on $U\cup U'$ obtained from $\tilde f$ and $\tilde f'$ by
   division by the greatest common divisor of its entries is a pattern (its
   entries have distinct absolute values) which is compatible with $(V,x)$ in
   the sense of Definition~\ref{def:compat}. This pattern is the \emph{merge}
@@ -1081,16 +1159,16 @@ $k\in\{7,9\}$, and $x$ is a cell vector with residue list $V$.
   $|U|\in\{2,3\}$ and $n_U(x)>0$ either nothing or a positive pattern on $U$
   compatible with $(V,x)$, in such a way that any two assigned patterns with
   overlapping supports pass the merge test.
-\item The \emph{loss} of a pair $P$ at a reduced ratio $\varrho$ is
-  $n_P(x)\,\max\bigl(0,\,1582-1000h(\varrho)\bigr)$, where $h(\varrho)$ is
+\item The \emph{loss} of a pair $D$ at a reduced ratio $\varrho$ is
+  $n_D(x)\,\max\bigl(0,\,1582-1000h(\varrho)\bigr)$, where $h(\varrho)$ is
   the value of $h$ on a pair of that ratio. The \emph{value} of a selection
   is the sum of $n_U(x)$ times the excess of the pattern assigned to $U$,
-  minus a debit for each pair $P$ on which the assigned patterns or their
-  merges force a ratio with positive loss. The debit of $P$ is one of the
-  losses so forced on $P$, and it is charged once. Under the
+  minus a debit for each pair $D$ on which the assigned patterns or their
+  merges force a ratio with positive loss. The debit of $D$ is one of the
+  losses so forced on $D$, and it is charged once. Under the
   \emph{first-loss rule} the supports are processed in the order of their
   first translate, a new pattern is merged with the earlier ones in that
-  order before its own pairs are considered, and the debit of $P$ is the
+  order before its own pairs are considered, and the debit of $D$ is the
   first positive loss met.
 \item The \emph{graph bound} is
   $\Gamma_1(x)=\sum_{j<M}\beta_k(|H_j(x)|)+\max_{s}\operatorname{val}(s)$,
@@ -1108,9 +1186,9 @@ $f\vee f'=\pm y|_{U\cup U'}/\gcd(y|_{U\cup U'})$.
 
 \begin{proof}
 At $i_0$ we have $gf_{i_0}=g'f'_{i_0}$, so
-$\kappa=f'_{i_0}/g=f_{i_0}/g'$ is a nonzero rational number with
-$F=\kappa\,y|_U$ and $F'=\kappa\,y|_{U'}$. Hence $F$ and $F'$ agree on
-$U\cap U'$, and together they form $\kappa\,y|_{U\cup U'}$. Dividing by the
+$\zeta=f'_{i_0}/g=f_{i_0}/g'$ is a nonzero rational number with
+$\tilde f=\zeta\,y|_U$ and $\tilde f'=\zeta\,y|_{U'}$. Hence $\tilde f$ and $\tilde f'$ agree on
+$U\cap U'$, and together they form $\zeta\,y|_{U\cup U'}$. Dividing by the
 greatest common divisor gives $\pm y|_{U\cup U'}/\gcd(y|_{U\cup U'})$, whose
 entries have distinct absolute values because the entries of $T$ are
 distinct. Since $y|_{U\cup U'}$ is an integer multiple of this pattern, it is
@@ -1146,13 +1224,13 @@ pattern is compatible by Lemma~\ref{lem:deg69-true}, and any two with
 overlapping supports pass the merge test by Lemma~\ref{lem:deg69-merge}, so
 $s^*$ is a selection. Every assigned pattern and every merge is, up to sign,
 the primitive vector proportional to the restriction of $y$ to its support.
-Therefore every ratio forced on a pair $P=\{i,i'\}$ in $s^*$ is the true
+Therefore every ratio forced on a pair $D=\{i,i'\}$ in $s^*$ is the true
 reduced ratio $|y_i|:|y_{i'}|$, whichever pattern or merge produces it, and
-every loss forced on $P$ equals
+every loss forced on $D$ equals
 \[
-  n_P(x)\,\max\bigl(0,\,1582-1000h(f_P)\bigr),
+  n_D(x)\,\max\bigl(0,\,1582-1000h(f_D)\bigr),
 \]
-which is exactly minus the term of $P$ in~\eqref{eq:deg69-true-score} when
+which is exactly minus the term of $D$ in~\eqref{eq:deg69-true-score} when
 that term is negative, and zero otherwise. Consequently, under any rule that
 debits each pair once with one of its forced losses, the value of $s^*$ is
 the sum of the positive terms of~\eqref{eq:deg69-true-score} plus the
@@ -1164,6 +1242,16 @@ $Y_M(t)\le\Gamma_1(x)$. The passage to a state, including permutations
 inside residue classes and folds, is as in Lemma~\ref{lem:deg69-basic}. The
 minimum of two upper scores is an upper score.
 \end{proof}
+
+Under the first-loss rule $\Gamma_1(x)$ depends on the order of the
+translates and on the numbering of the coordinates, so it is not invariant
+under \textup{(S1)} and \textup{(S3)}, and a verifier does not compute its
+maximum over an orbit. This is not needed. The proof above shows
+$Y_M(t)\le\Gamma_1(x(t))$, and likewise
+$Y_M(t)\le\min(\Gamma_0,\Gamma_1)(x(t))$, for every signed frequency vector
+with residue list $V$ and all but finitely many $t$. By
+Lemma~\ref{lem:deg69-rep} the value at any one cell vector of each state is
+therefore an upper score, and this is what the verifiers use.
 
 Three comments are in order. First, the lemma makes no statement about
 selections other than $s^*$. A selection may pass all pairwise merge tests
@@ -1374,10 +1462,15 @@ separate argument for the complementary case.
 \subsection{Families of certificates}\label{ssec:deg69-families}
 
 The $525$ profiles are not treated by one program. The certificates fall
-into families, which differ in the state space and in the statistics but are
-all instances of Theorem~\ref{thm:certificate}, where necessary combined
+into families, which differ in the state space and in the statistics. The
+grid families (F4), (F5) and (F7) are instances of
+Theorem~\ref{thm:certificate} as set out above, where necessary combined
 with the refinements of Remark~\ref{rem:variants} and with the graph bound
-of Lemma~\ref{lem:firstloss}. We describe the families briefly;
+of Lemma~\ref{lem:firstloss}. The other families are, according to their
+archived accounts, price certificates of the same kind on other finite
+state spaces; we describe their states and statistics but do not prove
+here that their scores are upper scores or that their mean sets are valid.
+We describe the families briefly;
 Table~\ref{tab:deg69-families} gives their sizes, and
 Appendix~\ref{app:deg69} assigns every profile to its family, programs and
 recorded bound.
@@ -1385,11 +1478,13 @@ recorded bound.
 \begin{enumerate}[label=\textup{(F\arabic*)}]
 \item \emph{Occupancy certificates.} For profiles with few units the states
   are not cell vectors on a grid: they record, for the three phases $t$,
-  $t+\tfrac12$ and $-2t$ and for three translates of each by thirds, how
-  many entries of each kind hit. These are the certificates of
-  Section~\ref{sec:phases}, which that section sets up for all degrees, and
-  the statistics are the stationarity, pair-energy and triple-moment
-  statistics described there. The first $72$ profiles ($7$, $51$ and $14$ in
+  $t+\tfrac12$ and $2t$ and for three translates of each by thirds, how
+  many entries of each kind hit. (The archived accounts write the third
+  phase as $-2t$; since $S(-t)=S(t)$ off a finite set, the hit sets are the
+  same.) These are certificates of the kind set up in
+  Section~\ref{sec:phases} below, which is written for degrees ten and
+  eleven, and the statistics are stationarity, pair-energy and
+  triple-moment statistics of the kind described there. The first $72$ profiles ($7$, $51$ and $14$ in
   degrees six, eight and nine) are certified in this way, and $39$ further
   profiles by the same certificates refined on fixed residue lists.
 \item \emph{One unit and two units.} If $m=1$, the list of nonunits divided
@@ -1472,17 +1567,23 @@ $7038240972606647/7038281250000000$.
 \begin{proposition}[Final inventory]\label{prop:inventory}
 For each of the $71$, $105$, $148$ and $201$ profiles of degrees six, seven,
 eight and nine, and for every list $T$ of that profile, the inequality
-\eqref{eq:deg69-target} holds. More precisely, for every residue list and
-every branch of every profile, either the archives contain a price
-certificate whose certified bound \eqref{eq:deg69-bound} is strictly below
-one, or the residue list is certified by the doubling iteration of
-Remark~\ref{rem:variants}\textup{(b)}.
+\eqref{eq:deg69-target} holds. More precisely, every profile is closed by
+archived certificates of the families \textup{(F1)--(F7)} of
+Subsection~\ref{ssec:deg69-families}, or of the individual kinds collected
+in the last row of Table~\ref{tab:deg69-families}, each of which passes its
+verifier: with a certified bound strictly below one or, where a basic
+certificate does not suffice, by a completed refinement such as the
+doubling iteration of Remark~\ref{rem:variants}\textup{(b)}.
 \end{proposition}
 
 \begin{proof}
-This is a computer-assisted statement. By Theorem~\ref{thm:certificate} and
-Remark~\ref{rem:variants} it suffices that every certificate passes its
-verifier, and that the residue lists and branches treated exhaust each
+This is a computer-assisted statement. For the grid certificates,
+Theorem~\ref{thm:certificate}, Remark~\ref{rem:variants} and the lemmas of
+this section show that a passing certificate implies
+\eqref{eq:deg69-target} on its residue list and branch; for the other
+families this implication is part of the archived account of each
+certificate and is not proved here. It remains that every certificate
+passes its verifier, and that the cases treated exhaust each
 profile. Both are established by the replay of the eleven archives of
 Table~\ref{tab:deg69-archives}, described below and in
 Appendix~\ref{app:replay}; the map from profiles to certificates is
@@ -1491,9 +1592,14 @@ Table~\ref{tab:app69-profiles}.
 
 We stress what this proof does and does not contain. The mathematical
 content, namely that a passing certificate implies \eqref{eq:deg69-target},
-is proved in Sections~\ref{ssec:deg69-states}--\ref{ssec:deg69-firstloss}.
-The fact that the $525$ profiles pass resides in the archived certificates
-and verifiers, not in the text.
+is proved in Sections~\ref{ssec:deg69-states}--\ref{ssec:deg69-firstloss}
+for the two grid formats and the statistics described there. For the
+occupancy certificates the framework is that of Section~\ref{sec:phases}.
+For the remaining families, and for the specialised statistics used on
+particular branches, the implication is documented in the proof notes of
+the repository (\texttt{proof/proof-draft.md}) and in the audit record, and
+is not proved in this paper. The fact that the $525$ profiles pass resides
+in the archived certificates and verifiers, not in the text.
 
 \begin{table}[ht]
 \centering\small
@@ -1560,11 +1666,12 @@ below $10^{-6}$ for three, the smallest being $4679/25900000000\approx
 1.8\cdot10^{-7}$ for $(8,3,1,2)$; one of these three values, for
 $(7,7,0,3)$, is a threshold of a refined test and not a computed maximum.
 By degree, the numbers of margins below $10^{-3}$, $10^{-4}$ and $10^{-5}$
-are $27$, $0$, $0$ of $34$ recorded in degree six, $52$, $13$, $2$ of $76$
+are $27$, $0$, $0$ of $35$ recorded in degree six, $52$, $13$, $2$ of $76$
 in degree seven, $64$, $26$, $1$ of $79$ in degree eight and $116$, $39$,
-$10$ of $150$ in degree nine. The smallest margin that we found in the
-records is that of the bound $149990036359621/150000000000000$ common to
-$(8,3,1,0)$ and $(8,3,3,0)$, about $6.6\cdot10^{-8}$. These counts refer to
+$10$ of $150$ in degree nine. The group bounds of Appendix~\ref{app:deg69} all have
+margins above $5\cdot10^{-5}$; for example, the bound
+$149990036359621/150000000000000$ common to
+$(8,3,1,0)$ and $(8,3,3,0)$ has margin about $6.6\cdot10^{-5}$. These counts refer to
 the largest bound of each profile; for the $185$ profiles without a
 profile-specific record they are not available.
 
@@ -1602,8 +1709,8 @@ in this subsection is used as a step of a proof.
   triples with largest entry at most $95$, which the twelve-cell verifiers
   use in addition to Table~\ref{tab:deg69-triples}, was recomputed by a
   second method for all $116{,}920$ triples and agreed with the archived file
-  byte for byte. The program \texttt{tripleTail.cpp} used in the proof of
-  Proposition~\ref{prop:deg69-triples} was written for this review.
+  byte for byte. The program \texttt{checks/tripleTail.cpp} used in the
+  proof of Proposition~\ref{prop:deg69-triples} was written for this review.
 \item \emph{State spaces.} For $73$ degree-nine profiles treated on the
   two grids ($46$ profiles with $983$ residue lists on the twelve-cell grid,
   $27$ profiles with $2{,}465$ residue lists on the eighteen-cell grid) the
@@ -1653,7 +1760,8 @@ certificates concerned ($360$ basic, $21$ refined modulo $36$ and $34$ with
 a marked pair) were re-evaluated with full-width labels. Every residual
 maximum and every mean charge was reproduced exactly, the largest bound being
 $248597573659/248625000000$. The archives were left unchanged; price files
-with full-width labels are provided for replay. We note that merely widening
+with full-width labels exist only in the audit notes (inside the release
+asset \texttt{berger-mani-research-notes.tar.xz}), not in the archives. We note that merely widening
 the integer type while keeping the old order of the prices would \emph{not}
 be correct: the prices must be reassigned through the labels as described.
 

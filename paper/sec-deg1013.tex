@@ -41,7 +41,9 @@ The arguments of this section are of three kinds, and we distinguish them
 throughout. Lemma~\ref{lem:energy-weak}, the first case of
 Proposition~\ref{prop:k12m12} and the reductions stated as lemmas
 (Lemmas~\ref{lem:energy-classes}, \ref{lem:translates}, \ref{lem:exhaust}
-and~\ref{lem:dual}) are proved completely in the text.
+and~\ref{lem:dual}) are proved completely in the text; the proof of
+Lemma~\ref{lem:translates} uses the variance bounds $V(s)$, which rest on
+Lemma~\ref{lem:energy-table}.
 Lemma~\ref{lem:energy-table} and Proposition~\ref{prop:deg1213} are proved
 in the text up to a finite computation which is stated exactly and is
 small. The remaining results (the second case of
@@ -51,8 +53,11 @@ archived certificates; for these the text states what each computation
 verifies and how large it is, and the list of count profiles treated by each
 computation is given in Appendix~\ref{app:deg1013}. Every certificate is
 checked in exact integer or rational arithmetic. Passages which describe a
-computation, as opposed to proving a statement, are introduced by the word
-\emph{Computation}.
+computation, as opposed to proving a statement, are marked as such: by the
+word \emph{Computation}, by the word ``computation'' in the heading of a
+step, or, in the proof of Proposition~\ref{prop:k12m12} and in
+Section~\ref{sec:deg11}, by an explicit statement of which steps or stages
+are computations.
 
 % ---------------------------------------------------------------------
 \subsection{The energy of a set}\label{sec:energy}
@@ -155,17 +160,17 @@ hypothesis and \eqref{deg1013-eq:weak-add} give $D(U)\le B(i)+B(j)+
 every pair of elements of $U$ the reduced product is divisible by no prime
 other than $2$, $3$ and $5$. A pair with $\chi(\pi)=1$ therefore has
 $\pi=2^{e}5^{f}$ with $(e,f)\ne(0,0)$, and since $2\equiv5\equiv-1\pmod3$
-the condition $\pi\equiv1\pmod 3$ means that $e+f$ is even. Let $\Gamma$ be
+the condition $\pi\equiv1\pmod 3$ means that $e+f$ is even. Let $\mathcal G$ be
 the set of rational numbers $\gamma\in(0,1)$ whose numerator and
 denominator in lowest terms have product of this form, and call that
 product the weight denominator of $\gamma$. For given $(e,f)$ the fractions
 in lowest terms with product $2^e5^f$ are $1/(2^e5^f)$ and $2^e/5^f$ and
 their inverses; exactly one of each inverse pair is less than $1$, and the
-two coincide up to inversion if and only if $e=0$ or $f=0$. Hence $\Gamma$
+two coincide up to inversion if and only if $e=0$ or $f=0$. Hence $\mathcal G$
 contains two elements of weight denominator $2^e5^f$ if $e,f\ge1$ and one
 element otherwise. Listing the admissible values of $2^e5^f$ in increasing
 order, namely $4,10,16,25,40,64,100,\dots$, we find that the weights
-$1/\pi$ of the elements of $\Gamma$, in decreasing order and with
+$1/\pi$ of the elements of $\mathcal G$, in decreasing order and with
 multiplicity, begin
 \begin{equation}\label{deg1013-eq:weights}
   \tfrac14,\ \tfrac1{10},\ \tfrac1{10},\ \tfrac1{16},\ \tfrac1{25},\
@@ -189,7 +194,7 @@ and $\varrho(n)<\frac{49}{72}$ for all $n$.
 
 Now list the elements of $U$ in increasing order, $y_1<\dots<y_s$. For a
 fixed $r$, the elements $y_q$ with $q<r$ and $\chi(\pi(y_q,y_r))=1$ give
-rise to distinct elements $y_q/y_r$ of $\Gamma$, and the pair contributes
+rise to distinct elements $y_q/y_r$ of $\mathcal G$, and the pair contributes
 the weight of that element. As there are at most $r-1$ of them, their total
 contribution is at most $\varrho(r-1)$. Summing over $r$,
 \[
@@ -288,12 +293,12 @@ and these two constants differ by $\epsilon\ge1$. Then
 \end{lemma}
 
 \begin{proof}
-For $0<\varrho<1$ the vectors
-$\phi_n=\sqrt{1-\varrho^2}\sum_{r\ge0}\varrho^{r}\mathbf e_{n+r}$
+For $0<\lambda<1$ the vectors
+$\phi_n=\sqrt{1-\lambda^2}\sum_{r\ge0}\lambda^{r}\mathbf e_{n+r}$
 $(n\in\mathbb Z)$ of $\ell^2(\mathbb Z)$, where $(\mathbf e_n)$ is the
-standard basis, satisfy $\langle\phi_n,\phi_{n'}\rangle=\varrho^{|n-n'|}$.
+standard basis, satisfy $\langle\phi_n,\phi_{n'}\rangle=\lambda^{|n-n'|}$.
 Taking tensor products over the finitely many primes $q<p$, $q\ne3$, with
-$\varrho=1/q$, we obtain for each $x\in U_1\cup U_2$ a unit vector $\Phi_x$
+$\lambda=1/q$, we obtain for each $x\in U_1\cup U_2$ a unit vector $\Phi_x$
 such that $\langle\Phi_x,\Phi_y\rangle=\prod_{q<p,\,q\ne3}
 q^{-|v_q(x)-v_q(y)|}$. By Lemma~\ref{lem:energy-classes} this inner product
 equals $1/\pi(x,y)$ if $x\ne y$ lie both in $U_1$ or both in $U_2$, and
@@ -546,9 +551,11 @@ program \texttt{verify215.py} checks $\gamma,\varphi\ge0$ and
 three nonnegative parts (both sides are symmetric in the $n_j$) and every
 $n'$, and checks \eqref{eq:dual-mean}, all in rational arithmetic. The
 file also contains rows for $k=15$, which are not needed. In all there are
-$39$ rows and $1828$ instances of \eqref{eq:dual-pointwise}, and the
-largest value of the left side of \eqref{eq:dual-mean} is
-$1481723899/1500000000<0.98782$.
+$39$ rows and $1828$ instances of \eqref{eq:dual-pointwise}, of which $24$
+rows and $959$ instances ($409$ for $k=12$ and $550$ for $k=13$) are needed
+here. The largest value of the left side of \eqref{eq:dual-mean} is
+$17717551/18750000<0.94494$ for $k=12$ and
+$1481723899/1500000000<0.98782$ for $k=13$.
 \end{proof}
 
 \subsubsection*{The exceptional case $k=m=12$}
@@ -599,9 +606,10 @@ compositions $(1,11)$ and $(11,1)$ are listed, and for $17\le p\le31$
 none. Consider the case of one element $x$ in one layer and eleven in the
 other, with $p$-adic valuations differing by $\epsilon$. If $\epsilon\ge2$
 the energy between the layers is at most $11/p^2$. If $\epsilon=1$, the
-eleven values of $p\,/\pi(x,y)$ are reciprocals of reduced products, prime
-to $p$, of distinct rationals; these products are congruent to $p$ modulo
-$3$, and listing the rationals with the smallest products shows that they
+eleven values of $p\,/\pi(x,y)$ are reciprocals of reduced products of
+distinct rationals; these products are congruent to $p$ modulo
+$3$, and listing the rationals with the smallest products of this kind
+(without using that the products are also prime to $p$) shows that they
 are at least $2,2,5,5,8,8,11,11,14,14,14$ for $p=11$ and at least
 $1,4,4,7,7,10,10,10,10,13,13$ for $p=13$. The energy between the layers is
 therefore at most $3151/16940$, respectively $2129/11830$, and both are
@@ -630,8 +638,10 @@ a layer with such a gap with the largest bound for the other layer by
 means of Lemma~\ref{deg1013-lem:gram}, the program finds that all the
 resulting bounds are below $4.5$. So both layers occupy consecutive
 $5$-levels. The program then enumerates the compositions of the two layers
-into columns and the relative offset of their $5$-levels, bounding the
-energy between the layers by the chain bound and, in a preliminary test,
+into columns and the relative offset of their $5$-levels (only offsets for
+which the two ranges of $5$-levels overlap or are adjacent, since the chain
+bound decreases when a difference of $5$-adic valuations increases),
+bounding the energy between the layers by the chain bound and, in a preliminary test,
 by $\frac{2.6}{7}$ per element of the smaller layer (a relaxation of the
 row bound of $\beta_7$). Sixteen configurations have a bound above $4.5$,
 all with offset zero.
@@ -663,6 +673,11 @@ constant, and finds
 \[
   \min L=\frac{1075931}{1120000}>0.96 .
 \]
+The program reads the table \texttt{c215} of Remark~\ref{rem:tables}. This
+is immaterial here: all pairs of elements of $T$ lie in one class and so
+have reduced product congruent to $1$ modulo $3$, whereas the ratio
+$2\!:\!7$ has reduced product $14$, so that the value at $(2,7)$ is never
+used.
 \end{enumerate}
 This completes the proof.
 \end{proof}
@@ -690,7 +705,7 @@ $S(2t+j/3)$ is the column of index $-j$ modulo $3$ in this convention; the
 distinction matters whenever labels at different phases are compared.)
 
 \begin{lemma}[Label exhaustion]\label{lem:exhaust}
-Fix $j\in\{0,1,2\}$ and let $t$ lie outside a finite set. An odd integer
+Fix $j\in\{0,1,2\}$ and $t\in[0,1)$. An odd integer
 $x$ lies in exactly one of the sets $S(t+j/3)$, $S(t+j/3+\tfrac12)$ and
 $S(2(t+j/3))$. An even integer $x$ lies in $S(t+j/3)$ if and only if it
 lies in $S(t+j/3+\tfrac12)$, and in that case it does not lie in
@@ -753,7 +768,7 @@ triple integral} is
   \tau(x_1,x_2,x_3)=\E_t\prod_{i=1}^{3}\bigl(3\cdot\mathbf
   1[x_i\in S(t)]-1\bigr);
 \]
-this is the quantity $T(v)$ of Section~\ref{sec:deg45}. Let $U$ consist of
+this is the quantity $\theta(v)$ of Section~\ref{sec:deg45}. Let $U$ consist of
 $s$ units and let $R=\sum_j\binom{w_j}3$. By \eqref{eq:45R} three units
 have a common label with probability $\frac19\bigl(1+2\sum\chi(\pi)/\pi
 +\tau\bigr)$, the sum being over their three pairs. Summing over the
@@ -765,7 +780,7 @@ statistic
 has mean equal to the sum of $\tau$ over the triples of $U$. For triples of
 units we use the bounds $\tau\le0.715$, and $\tau\le0.310$ if the triple is
 not resonant; for triples of odd units we use $-0.280\le\tau\le0.616$.
-These are the rows ``All units'' and ``All odd units'' of
+These are the rows (T4) and (T5) of
 Table~\ref{tab:deg69-triples}. They are not proved in the present section:
 for triples whose largest reduced element is at least $96$ the upper
 bounds follow from Proposition~\ref{prop:triple}, and the remaining
@@ -856,7 +871,12 @@ If $|T|=10$ then $L(T)\ge0$.
 The proof treats the $265$ count profiles in five steps. Step~2 is a
 written argument which relies on one small computation. Steps~1, 3, 4
 and~5 are computations of the kind just described. The step which treats
-each profile is recorded in Table~\ref{app1013-tab:deg10}.
+each profile is recorded in Table~\ref{app1013-tab:deg10}. Since the degree
+is even, the version of Table~\ref{tab:h} matters
+(Remark~\ref{rem:tables}): the program \texttt{other.py} of Step~1 reads
+the final table \texttt{cfix}, and Steps~2 to~5 bound $\sigma h$ on a column only through its number of
+elements (by $-3000$ and $3000$ for columns with $0$ and $1$ elements, and by
+$-285$ or $0$ for larger columns), so that they do not involve the value at $(2,7)$.
 
 \paragraph{Step 1: the profile test ($245$ profiles; computation)} At the
 doubled phase we bound $\sigma h$ on the three columns by the sum of
@@ -934,8 +954,8 @@ A_{\mathrm{odd}}[9]=1.539779$.
 It remains to bound $-\Theta$ in these two cases. We use the lower bound
 $\tau\ge-0.115$ for triples of odd units, which holds with the following
 exceptions (see the lower bounds of Section~\ref{sec:deg45}, list
-\texttt{lo115b}): triples satisfying a linear relation whose coefficients
-have absolute product $4$ or $10$, and a finite list of primitive triples.
+\texttt{lo115b}): triples satisfying a primitive relation of
+product $4$ or $10$, and a finite list of primitive triples.
 A triple of odd integers satisfies no relation with coefficients $\pm1$,
 and none with coefficients of product $7$, since the sum of three odd
 integers is not zero.
@@ -1076,7 +1096,7 @@ most $100$, and $j$ in the appropriate range, the truncation being checked
 by the program. For $(a,d,\eta)=(5,2,1)$ the cases $D(G_0)\le0.55$ and
 $D(G_0)>0.55$ are treated separately. In the second case the five odd
 elements lie in one class and are connected by pairs of reduced product
-at most $61$ (otherwise $D(G_0)\le A_{\mathrm{odd}}[4]+4/61$ or
+at most $61$ and congruent to $1$ modulo $3$ (otherwise $D(G_0)\le A_{\mathrm{odd}}[4]+4/61$ or
 $D(G_0)\le A_{\mathrm{odd}}[2]+A_{\mathrm{odd}}[3]+6/61$, both below
 $0.55$); the program \texttt{oddlist4.py} generates the $175{,}609$
 primitive sets of five odd integers so connected, of which $25$ have
@@ -1138,7 +1158,7 @@ $(1,4,1)$ an analogous argument at the four phases $t/2+j/4$ saves $568$
 for each column with a prescribed pattern in the second system. The two
 savings concern disjoint sets of columns and phases. The program
 \texttt{full11.py} verifies $98$ rows, one for each $(a,d,\eta)$ with
-$1\le a\le7$ and $1\le d\le 11-a$; the largest bound is less than
+$1\le a\le7$, $1\le d\le 11-a$ and $\eta\in\{1,2\}$; the largest bound is less than
 $0.999796$.
 
 \paragraph{Two layers at three (stage \texttt{F})} Let $c+c'\ge1$, let
@@ -1169,11 +1189,13 @@ $2$-adic valuations being reduced to finitely many cases. A column
 containing exactly two nonunits, both from the minimal layer, has value at
 most $1582$ if both are odd and at most $2150$ otherwise.
 
-\paragraph{The ratio $1\!:\!10$ among even nonunits.} Two even nonunits of
-the minimal layer can have reduced ratio $1\!:\!10$, for example $6$ and
-$60$, so that the value $2150$ must be allowed for such a pair. Some
+\paragraph{The ratio $1\!:\!10$ among even nonunits.} Two nonunits of
+the minimal layer, not both odd, can have reduced ratio $1\!:\!10$, for
+example $6$ and $60$, or $3$ and $30$, so that the value $2150$ must be
+allowed for such a pair. Some
 stages recover the bound $1582$ conditionally. Draw an arrow from $y$ to
-$10y$ whenever both are even nonunits of the minimal layer. The resulting
+$10y$ whenever both are nonunits of the minimal layer (so that $10y$ is
+even). The resulting
 directed graph is a disjoint union of paths. If it has no arrow the bound
 $1582$ holds. Otherwise a path with $r$ vertices is marked, and the exact
 joint law of its labels, which is computed on $6\cdot10^{r-1}$ intervals,
@@ -1254,10 +1276,11 @@ $(c,a)=(1,0)$, $(0,2)$, $(0,3)$, $(0,4)$, $(0,5)$, $(0,6)$, $(1,6)$,
 $(1,7)$ and $(1,1)$. The three systems of Step~5 are augmented by the
 position of the nonunit. For $(10,1,1)$ in the branch $(d,\eta)=(3,1)$ the
 six elements of $G_2$ are treated separately according to whether
-$D(G_2)\le1.57$. If $D(G_2)>1.57$, the set $G_2$ is connected by pairs of
-reduced product at most $20$ (otherwise $D(G_2)\le A[i]+A[6-i]+i(6-i)/21
-<1.57$ for some $i\le3$); among the $389{,}083$ primitive sets of six
-integers so connected, exactly $11$ have energy above $1.57$
+$D(G_2)\le1.57$. If $D(G_2)>1.57$, the set $G_2$ is connected by pairs whose
+reduced product is at most $20$ and congruent to $1$ modulo $3$ (otherwise
+$D(G_2)\le A[i]+A[6-i]+i(6-i)/21<1.57$ for some $i\le3$); in particular
+$G_2$ lies in one class, so that $D(G_2)=D^{\pm}(G_2)$. Among the
+$389{,}083$ primitive sets of six integers so connected, exactly $11$ have energy above $1.57$
 (\texttt{energyP6.py}), and their exact laws enter as constraints
 (\texttt{testP6.py}; bound below $0.918$). A similar but smaller
 enumeration (\texttt{energyA3.py}) is used for $(10,0,3)$ in the branch
@@ -1267,7 +1290,8 @@ $0.27$ is $(1,7,49)$.
 nonunit $\zeta$. For $\eta=2$, and for $\eta=1$ with $d\notin\{2,3\}$,
 the method of stage \texttt{D} applies ($16$ rows). For $\eta=1$ and
 $d\in\{2,3\}$ the cases are distinguished by the $2$-adic valuation of
-$\zeta$, and for $d=2$ further as follows. The set $G_2$ has seven
+$\zeta$, and for $d=2$ and $\zeta$ of $2$-adic valuation $1$ further as
+follows. The set $G_2$ has seven
 elements, and the reduced products of $x_0$ with the elements of $G_2$
 that contribute to the energy are, in increasing order, at least
 $4,16,28,28,40,40,52$, the next possible value being $52$ again. If
@@ -1294,20 +1318,20 @@ expectation can be bounded directly. For $n'\ge0$ let $\Psi(n')$ be an upper
 bound, depending on $t$, for the sum of the values over the three columns
 when $n'$ nonunits lie in the columns. Since the number of nonunits in the
 columns has mean $(11-m)/3$ and the nonunits have energy at most
-$A[7]=2.165625$ (as $11-m\le7$), for all real $\theta$ and all $\tau\ge0$
+$A[7]=2.165625$ (as $11-m\le7$), for all real $\kappa$ and all $\lambda\ge0$
 the required mean of the sum over three columns is at most
 \[
-\E\max_{0\le n'\le 11-m}\Bigl(\Psi(n')-\theta n'-\tau\tbinom{n'}2\Bigr)
-+\theta\,\frac{11-m}3+\tau\,\frac{\binom{11-m}2+2\cdot2.165625}9 ,
+\E\max_{0\le n'\le 11-m}\Bigl(\Psi(n')-\kappa n'-\lambda\tbinom{n'}2\Bigr)
++\kappa\,\frac{11-m}3+\lambda\,\frac{\binom{11-m}2+2\cdot2.165625}9 ,
 \]
 which must be at most $3000$. If every unit of a set of four units forms a
 pair or triple of larger value with one nonunit, the set of units is one
-of $17$ explicit sets; for these, $(\theta,\tau)=(-2450,560)$ gives a
+of $17$ explicit sets; for these, $(\kappa,\lambda)=(-2450,560)$ gives a
 bound of $9651/10000$ for the mean value of $\sigma h$. The analogous
-families of sets of five and of six units, with $(\theta,\tau)=
+families of sets of five and of six units, with $(\kappa,\lambda)=
 (-2100,525)$ and $(-1500,400)$, give $450073/480000$ and $415889/540000$,
 and the $15$ sets of four units of energy above $0.59$ which arise for
-the profiles $(4,4,0)$ and $(4,4,2)$, with $(\theta,\tau)=(-2100,460)$,
+the profiles $(4,4,0)$ and $(4,4,2)$, with $(\kappa,\lambda)=(-2100,460)$,
 give $2466211/2520000$ (\texttt{verifyU5.py}).
 \item \emph{Stage \texttt{J}}, $(9,2,2)$: two odd nonunits. In a column
 containing an even unit, at most one of two phases, each with a single
@@ -1318,8 +1342,11 @@ tried.
 verified directly. In the last ($j=2$, $d=2$, $\eta=1$) the set $G_2$ has
 six elements. If $D(G_2)\le1.54$ two rows suffice, according to whether
 the two nonunits have reduced ratio $1\!:\!10$. If $D(G_2)>1.54$, the set
-$G_2$ is connected by pairs of reduced product at most $20$; among the
-$389{,}083$ primitive sets exactly $16$ have energy above $1.54$
+$G_2$ is connected by pairs whose reduced product is at most $20$ and
+congruent to $1$ modulo $3$ (otherwise $D(G_2)\le
+A[i]+A[6-i]+i(6-i)/22<1.54$ for some $i\le3$, since a contributing pair
+with reduced product above $20$ has reduced product at least $22$); among
+the $389{,}083$ primitive sets so connected exactly $16$ have energy above $1.54$
 (\texttt{ultra6.py}), and their exact laws enter as constraints (bound
 below $0.999781$).
 \end{itemize}
@@ -1345,7 +1372,8 @@ bound $1582$ is used only under the conditions stated above.
 $x$ at the doubled phase is the index $j$ with $x\in S(2(t+j/3))$, and
 not the index with $x\in S(2t+j/3)$; the two differ by $j\mapsto-j$. The
 exact joint laws used for forced partners ($44$ distinct laws, for $246$
-rows) were recomputed with the correct convention.
+rows) were recomputed with this convention and agree with the laws used
+by the certificates.
 \item \emph{Rows which are not used.} Some archived logs of stage
 \texttt{E} contain rows of exploratory branches whose bound exceeds $1$.
 These rows are not part of the proof; the rows which are used are those

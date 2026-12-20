@@ -1,0 +1,6 @@
+# Output of checks/tripleTail.cpp (Proposition on centred triple bounds, degrees six to nine).
+# Commands (assertions enabled, i.e. without -DNDEBUG):
+#   clang++ -O2 -std=c++17 -o tails tripleTail.cpp
+#   ./tails 3 1600
+# Standard output:
+PASS primitive 92455550 plane1 86308076 plane2 5901986 direct 245488 nonresonant odd units 24719894

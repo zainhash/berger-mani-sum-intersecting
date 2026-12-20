@@ -22,7 +22,7 @@ Berger and Mani's linear programming method reduces the conjecture to one inequa
 | Path | What it is |
 |---|---|
 | `paper/` | The paper (PDF and LaTeX source) |
-| `checks/` | Independent exact check of the multiplier on every subset of {1,…,30}, with its output |
+| `checks/` | `exhaustive30.cpp`: exact check of the multiplier on every subset of {1,…,30}; `tripleTail.cpp`: check of the triple-moment bounds used in degrees 6–9; with their outputs |
 | `proof/proof-draft.md` | Full proof (long: every case and table) |
 | `proof/audit.md` | Record of the automated (AI) audit, newest review first |
 | `replay/REPLAY.md` | How to replay every certificate. Start here, then `HOW*.md` |
