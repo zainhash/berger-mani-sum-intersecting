@@ -1,14 +1,40 @@
 \section{Degrees at least fourteen}\label{sec:tail}
 
-Let $X=|T\cap S(t)|$, so $\E X=k/3$. Let $D(T)=\sum 1/(ab)$ over unordered pairs of $T$ whose reduced entries $a,b$ satisfy $\chi(ab)=1$. By Lemma~\ref{lem:pair}, only these pairs contribute positive covariance, so
-\[
-\operatorname{Var}X\le\frac{2k+4D(T)}{9}.
-\]
-Lemma~\ref{lem:energy-table} in Section~\ref{sec:deg1013} gives an explicit table of upper bounds $A[s]\ge D$ for sets of size $s\le15$. Write $V(s)=(2s+4A[s])/9$.
+Let $T$ be a set of $k$ positive integers and let $X=|T\cap S(t)|$, so that $\E X=k/3$. For a finite set $U$ of positive integers, the \emph{energy} $D(U)$ is the sum of $1/(ab)$ over the unordered pairs of $U$ whose reduced entries $a,b$ satisfy $\chi(ab)=1$. By Lemma~\ref{lem:pair}, the covariance of the hit indicators of two elements with reduced entries $a,b$ is $P(a,b)-\frac19=\frac{2\chi(ab)}{9ab}$, and each indicator has variance $\frac29$. Discarding the negative covariances, we obtain for every set $U$ of size $s$
+\begin{equation}\label{eq:variance}
+\operatorname{Var}\,|U\cap S(t)|\ \le\ \frac{2s+4D(U)}{9}.
+\end{equation}
+Let $A[s]$ denote an upper bound for $D(U)$ valid for all sets $U$ of size $s$, and write $V(s)=(2s+4A[s])/9$. The argument below requires only
+\begin{equation}\label{eq:energy-needed}
+A[14]<8.08\qquad\text{and}\qquad A[15]<9.66 .
+\end{equation}
+Lemma~\ref{lem:energy-weak} in Section~\ref{sec:energy}, which is proved entirely by hand, gives $A[14]=\frac{442}{55}<8.04$ and $A[15]=\frac{987}{110}<8.98$, so that the present section does not depend on any computation. The computer-assisted Lemma~\ref{lem:energy-table} provides the much sharper values $A[14]=5.9500001$ and $A[15]=6.5428403$.
 
 \begin{lemma}\label{lem:tail}
-$L(T)\ge0$ whenever $|T|\ge14$.
+We have $L(T)>0$ whenever $|T|\ge14$.
 \end{lemma}
 \begin{proof}
-For $k\ge s$, the variance of $sX/k$ is at most $V(s)$. Indeed, $X/k$ is the average over $s$-subsets of the hit fraction, and squaring a centred average is convex. If $k\ge14$ is even, put $Y=14X/k$. Since $-h$ is positive only at $X=1$, we have $-h\le 3(Y-19/3)^2/(16/3)^2$. If $k\ge15$ is odd, put $Y=15X/k$. The table bounds at $X=0,2,3$ and the sign of $h$ elsewhere give $h\le2.15(Y-7)^2/25$. Taking expectations with $\E Y=s/3$ and $\operatorname{Var}Y\le V(s)$ for $s=14$ or $15$ respectively shows that $(-1)^{k+1}\E h<1$, that is, $L(T)>0$.
+Let $s\le k$ and put $Y=sX/k$, so that $\E Y=s/3$ and $Y\le X$. We first claim that $\operatorname{Var}Y\le V(s)$. Indeed, $X/k$ is the average, over all $s$-element subsets $U$ of $T$, of the hit fraction $|U\cap S(t)|/s$. The square of a centred average is at most the average of the centred squares, so $\operatorname{Var}(X/k)\le\max_U\operatorname{Var}(|U\cap S(t)|)/s^2\le V(s)/s^2$ by~\eqref{eq:variance}.
+
+Recall that $h(T\cap S(t))$ equals $3$ when $X=0$, equals $-3$ when $X=1$, lies in $[0.285,2.15]$ when $X=2$, lies in $[0,1]$ when $X=3$, and vanishes when $X\ge4$.
+
+\emph{Even degree.} Let $k\ge14$ be even and take $s=14$. We must show that $\E(-h)<1$. Now $-h\le0$ unless $X=1$, where $-h=3$. When $X=1$ we have $Y\le1$, so $\frac{19}3-Y\ge\frac{16}3$. Hence pointwise
+\[
+-h\ \le\ 3\,\frac{(Y-19/3)^2}{(16/3)^2},
+\]
+and taking expectations, with $\E Y=\frac{14}3$,
+\[
+\E(-h)\ \le\ \frac{27}{256}\Bigl(V(14)+\frac{25}{9}\Bigr).
+\]
+The right-hand side is less than $1$ as soon as $V(14)<\frac{256}{27}-\frac{25}{9}$, that is, $A[14]<\frac{97}{12}=8.083\ldots$\,. With the value of Lemma~\ref{lem:energy-weak} it is less than $0.998$, and with that of Lemma~\ref{lem:energy-table} it equals $0.90000\ldots$\,.
+
+\emph{Odd degree.} Let $k\ge15$ be odd and take $s=15$. We must show that $\E h<1$. We claim that pointwise
+\[
+h\ \le\ 2.15\,\frac{(Y-7)^2}{25}.
+\]
+When $X=1$ or $X\ge4$ the left-hand side is at most $0$. When $X=0$ we have $Y=0$ and the right-hand side is $2.15\cdot\frac{49}{25}>3$. When $X=2$ we have $Y\le2$, so the right-hand side is at least $2.15$. When $X=3$ we have $Y\le3$, so the right-hand side is at least $2.15\cdot\frac{16}{25}>1$. Taking expectations, with $\E Y=5$,
+\[
+\E h\ \le\ \frac{2.15}{25}\bigl(V(15)+4\bigr).
+\]
+The right-hand side is less than $1$ as soon as $V(15)<\frac{25}{2.15}-4$, that is, $A[15]<\frac{831}{86}=9.662\ldots$\,. With the value of Lemma~\ref{lem:energy-weak} it is less than $0.974$, and with that of Lemma~\ref{lem:energy-table} it equals $0.88074\ldots$\,.
 \end{proof}

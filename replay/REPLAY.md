@@ -2,7 +2,9 @@ AI draft, not yet checked by a mathematician
 
 # Replaying the Berger–Mani certificates
 
-Private companion to [Signed circle weights for sum-intersecting families](../../papers/written/arxiv-2304.14167.md) · arxiv-2304.14167 · 14 December 2026 · run 12m
+Companion to the paper in `paper/` and the proof notes in `proof/proof-draft.md` · arxiv-2304.14167 · 14 December 2026 · run 12m
+
+> **Note for public readers (20 December 2026).** This guide was written for the original working directory. The eleven ZIP archives are the release assets of this repository (release `v0.2-public-ready`); download them into one directory and use that directory wherever the guide says `~/maths/lefttosolve/notes/`. Links to `../../papers/…` and `../../notes/…` refer to that working directory: the proof notes are `proof/proof-draft.md`, the audit is `proof/audit.md`, and the Lean file is `lean/BergerMani-conditional.lean`. The replay was prepared on macOS with `clang++` (it uses `-dynamiclib`).
 
 ## What each check establishes
 

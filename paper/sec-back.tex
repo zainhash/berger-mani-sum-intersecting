@@ -1,90 +1,127 @@
-\section{An independent check for \texorpdfstring{$n\le 50$}{n <= 50}}\label{sec:finite}
+\section{Finite checks}\label{sec:finite}
 
-This section verifies \eqref{eq:goal} directly for every $T\subseteq[50]$, with code independent of the degree-by-degree arguments. It is used in the proof only for the degree-four quadruples with two disjoint doubling pairs and entries at most $40$ (Section~\ref{sec:deg45}). Since $L(T)$ depends only on $T$, a check on $[N]$ covers every ground set $[n]$ with $n\le N$.
+Since $L(T)$ depends only on $T$, a verification of~\eqref{eq:goal} for all $T\subseteq[N]$ covers every ground set $[n]$ with $n\le N$. This section describes four such computations. The first is used in the proof, for one finite family of sets in degree four (Section~\ref{sec:deg45}). The other three are not used in the proof and serve as checks on it. We describe them in some detail because two of them make no use of the degree-by-degree analysis, and therefore test the multiplier of Table~\ref{tab:h} directly.
 
-\subsection*{Atoms} Let $Q=3\operatorname{lcm}(1,\dots,N)$. The hit set $S(t)\cap[N]$ is constant between consecutive breakpoints $(3j+a)Q/(3i)$, with $a\in\{1,2\}$ and $0\le j<i\le N$. Sweeping $t$ and merging equal masks gives the \emph{atoms}: distinct hit masks with their exact probabilities. Each probability is rounded down to a multiple of $10^{-12}$. The total error in any expected weight, measured in thousandths, is then at most $3000$ times the number of atoms, in units of $10^{-12}$. Every comparison below includes this allowance.
+\subsection{Atoms}\label{sec:atoms} Fix $N$ and let $Q=3\operatorname{lcm}(1,\dots,N)$. By Remark~\ref{rem:exact}, the set $S(t)\cap[N]$ is constant between consecutive breakpoints, which in units of $1/Q$ are the integers $(3j+a)Q/(3i)$ with $a\in\{1,2\}$ and $0\le j<i\le N$. Sweeping $t$ over $[0,1)$ and merging intervals with equal hit sets gives the \emph{atoms}: the distinct sets $S(t)\cap[N]$ together with their exact probabilities. For $N=42$ there are $614$ atoms and $Q=657180569218773600$.
 
-\subsection*{Branch and bound on $[42]$} The program \texttt{c42.cpp} traverses subsets in increasing order. For each atom with current hit set $U$ it maintains upper bounds for $h$ and $-h$ over all supersets reachable in the subtree:
+\subsection{Branch and bound on $[42]$}\label{sec:c42} The program \texttt{c42.cpp} verifies~\eqref{eq:goal} for every $T\subseteq[42]$ of size at least three, in all degrees. It rounds each atom probability down to a multiple of $10^{-12}$; since $|h|\le3$, the resulting error in $L(T)$ is at most $3\cdot10^{-12}$ per atom, and every comparison below includes this allowance. The program traverses subsets $T$ by adding elements in increasing order. For each atom, with current hit set $U=T\cap S(t)$, it maintains upper bounds for $h$ and for $-h$ over all sets which can be reached by adding further elements, as follows, in thousandths:
 \begin{itemize}
-\item $(3000,3000)$ for no hits;
-\item $(2150,3000)$ for one hit;
-\item $(\max(1000,1000h(U)),0)$ for two hits;
-\item $(1000h(U),0)$ for three or more hits.
+\item $(3000,3000)$ if $U$ is empty;
+\item $(2150,3000)$ if $|U|=1$;
+\item $(\max(1000,1000h(U)),0)$ if $|U|=2$;
+\item $(1000h(U),0)$ if $|U|\ge3$.
 \end{itemize}
-These follow by inspecting the possible supersets of $U$. If an atom has no eligible future hit, its exact value is used. A subtree is discarded when both weighted upper bounds, including the allowance, are below $1000$. For $N=42$ there are $614$ atoms and $Q=657180569218773600$. The run visited $97{,}772{,}356$ nodes and pruned $86{,}805{,}784$ subtrees. The smallest slack among visited sets of size at least three was $4261904983458\cdot10^{-15}$, before the rounding allowance. All endpoints fit in signed $64$-bit integers, and scaled products use $128$-bit arithmetic.
+These bounds follow from the ranges of $h$ recorded after Table~\ref{tab:h}. If no element which could still be added hits the atom, its exact value is used instead. A subtree is discarded when both weighted upper bounds, including the allowance, are below $1$, since then $L>0$ at every set in the subtree, whatever its parity. The run, with the table \texttt{cfix}, visited $97{,}772{,}356$ nodes and pruned $86{,}805{,}784$ subtrees. The smallest value of $L$ among visited sets of size at least three was $0.004261904983458$ before the allowance, in agreement with the value $179/42000$ at $\{1,2,4,7\}$. All endpoints fit in signed $64$-bit integers, and scaled products use $128$-bit arithmetic.
 
-\subsection*{Extension to $n=50$} The ground set is then extended one element at a time, testing only sets that contain the new element $n$, in degrees $5$ to $11$. The degree bounds of Sections~\ref{sec:small} and~\ref{sec:tail} cover the other degrees. The programs \texttt{inc.cpp} and \texttt{tight.cpp} repeat the atom computation with $128$-bit signed endpoints. For each $n\le50$, $3\operatorname{lcm}(1,\dots,n)\cdot10^{12}<2^{127}$.
+\subsection{Extension to $[50]$ in degrees five to eleven}\label{sec:inc} The programs \texttt{inc.cpp} (for $n=43,44$) and \texttt{tight.cpp} (for $45\le n\le50$) extend the previous computation one element at a time, testing only the sets which contain the new element $n$, and only in degrees $5$ to $11$. Notably, this extension is therefore not independent of the rest of the proof: for sets with largest element between $43$ and $50$, degrees $1$ to $4$ and $12$ onwards are covered by Sections~\ref{sec:small}, \ref{sec:deg45}, \ref{sec:deg1213} and~\ref{sec:tail}. The atom computation is repeated with $128$-bit signed endpoints; for each $n\le50$ we have $3\operatorname{lcm}(1,\dots,n)\cdot10^{12}<2^{127}$. Table~\ref{tab:inc} records the runs. In every case the smallest value of $L$ found exceeds the rounding allowance of $3\cdot10^{-12}$ per atom by a wide margin.
 
-\begin{center}\small
+\begin{table}[ht]
+\centering\small
 \begin{tabular}{rrrrr}
 \toprule
-$n$ & atoms & visited & pruned & min.\ slack $\times10^{15}$\\
+$n$ & atoms & visited nodes & pruned subtrees & smallest $L$\\
 \midrule
-43 & 656 & 32{,}787{,}856 & 22{,}166{,}655 & 168851048918408\\
-44 & 676 & 38{,}691{,}970 & 26{,}417{,}093 & 81479409662152\\
-45 & 712 & 22{,}843{,}452 & 17{,}313{,}365 & 34722222462461\\
-46 & 734 & 23{,}969{,}068 & 18{,}306{,}697 & 128305138588770\\
-47 & 780 & 29{,}856{,}364 & 23{,}009{,}441 & 183301117817298\\
-48 & 804 & 36{,}713{,}078 & 28{,}486{,}999 & 5983333623933\\
-49 & 846 & 41{,}580{,}523 & 32{,}482{,}652 & 65436508247053\\
-50 & 866 & 57{,}104{,}695 & 44{,}597{,}942 & 5970370713714\\
+43 & 656 & 32{,}787{,}856 & 22{,}166{,}655 & 0.168851\\
+44 & 676 & 38{,}691{,}970 & 26{,}417{,}093 & 0.081479\\
+45 & 712 & 22{,}843{,}452 & 17{,}313{,}365 & 0.034722\\
+46 & 734 & 23{,}969{,}068 & 18{,}306{,}697 & 0.128305\\
+47 & 780 & 29{,}856{,}364 & 23{,}009{,}441 & 0.183301\\
+48 & 804 & 36{,}713{,}078 & 28{,}486{,}999 & 0.005983\\
+49 & 846 & 41{,}580{,}523 & 32{,}482{,}652 & 0.065436\\
+50 & 866 & 57{,}104{,}695 & 44{,}597{,}942 & 0.005970\\
 \bottomrule
 \end{tabular}
-\end{center}
-In every case the minimum slack exceeds the rounding allowance of at most $3000$ times the number of atoms, in units of $10^{-15}$.
+\caption{Extension of the finite check to $n=50$ in degrees $5$ to $11$: sets containing $n$. The last column is the smallest value of $L$ among visited sets, truncated to six decimal places.}\label{tab:inc}
+\end{table}
+
+\subsection{An all-degree check on $[50]$}\label{sec:boxes} During the audit described in Section~\ref{sec:ai}, a separate program, \texttt{boxes.cpp}, was written to verify~\eqref{eq:goal} for all $2^{50}$ subsets of $[50]$ without any restriction on the degree beyond the closed formulas for degrees $1$ and $2$. For each of the $866$ atoms it builds a binary decision tree over the elements in decreasing order, whose leaves store the value of $h$ and whose internal nodes store the minimum and maximum over their subtrees. A global recursion sums these intervals over the atoms and discards a subtree when the resulting range certifies $L>0$ for both parities; at each remaining leaf of size at least three the sign of $L$ is checked directly. The cube is partitioned by the $16$ prefixes on the elements $47$ to $50$. In total the run visited $217{,}869{,}680$ nodes, pruned $108{,}934{,}722$ subtrees and examined $126$ unpruned leaves, covering all $1{,}125{,}899{,}906{,}842{,}624$ subsets, and found no violation. The program and its logs are in the audit records of the repository.
+
+\subsection{Direct enumeration on $[30]$}\label{sec:ex30} Finally, as a check which is independent of the entire computational archive, the program \texttt{checks/exhaustive30.cpp} was written from Definition~\ref{def:h} and Table~\ref{tab:h} alone. For $N=30$ it computes the $316$ atoms with their exact probabilities as integers over $Q=6987268688400$, and then evaluates $1000\,Q\,L(T)$ in exact $64$-bit integer arithmetic for each of the $2^{30}-1$ nonempty subsets $T\subseteq[30]$, with no pruning. The result is as follows.
+\begin{itemize}
+\item No set has $L(T)<0$.
+\item $L(T)=0$ exactly for the $30$ singletons and the $15$ pairs $\{x,2x\}$ with $x\le15$, as predicted by Remark~\ref{rem:slackness}.
+\item The smallest value of $L$ in each degree $k\ge3$ is given in Table~\ref{tab:ex30}. In degrees $3$, $4$, $5$ and $7$ the minimum is below $0.006$; in every other degree from $6$ to $30$ it exceeds $0.16$.
+\end{itemize}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rll@{\qquad}rl}
+\toprule
+$k$ & $\min L$ & attained at & $k$ & $\min L$\\
+\midrule
+3 & $107/18000\approx0.005944$ & $\{1,3,4\}$ & 9 & 0.298779\\
+4 & $179/42000\approx0.004262$ & $\{1,2,4,7\}$ & 10 & 0.716448\\
+5 & $359/60000\approx0.005983$ & $\{1,3,4,5,8\}$ & 11 & 0.495766\\
+6 & 0.162930 & $\{1,5,6,7,15,24\}$ & 12 & 0.791798\\
+7 & $403/67500\approx0.005970$ & $\{1,2,3,5,6,9,10\}$ & 13 & 0.608567\\
+8 & 0.378507 & $\{1,3,4,7,10,11,12,28\}$ & $\ge14$ & $\ge0.737538$\\
+\bottomrule
+\end{tabular}
+\caption{The smallest value of $L(T)$ over all $T\subseteq[30]$ of each size $k$, from the direct enumeration, truncated to six decimal places. Minimisers are given up to dilation.}\label{tab:ex30}
+\end{table}
 
 \section{Proof of Theorem~\ref{thm:main}}\label{sec:conclusion}
-Sections~\ref{sec:small}, \ref{sec:deg45}, \ref{sec:deg69}, \ref{sec:deg1013} and \ref{sec:tail} together give $L(T)\ge0$ for every nonempty finite set $T$ of positive integers, and $L(\varnothing)=4$. Lemma~\ref{lem:fourier} therefore gives $4|\F|\le 2^n$ for every sum-intersecting $\F\subseteq2^{[n]}$. Equality holds for the supersets of $\{1,2\}$. \qed
+By Sections~\ref{sec:small}, \ref{sec:deg45}, \ref{sec:deg69}, \ref{sec:deg1013} and~\ref{sec:tail}, the latter three relying on the computations described there and Section~\ref{sec:deg45} relying in addition on the check of Section~\ref{sec:c42}, we have $L(T)\ge0$ for every nonempty finite set $T$ of positive integers, in every degree. Moreover $L(\varnothing)=4$. Lemma~\ref{lem:fourier} therefore gives $4|\F|\le 2^n$ for every sum-intersecting family $\F\subseteq2^{[n]}$, and equality holds for the family of supersets of $\{1,2\}$ when $n\ge2$. \qed
 
-\section{Verification, limitations and AI assistance}\label{sec:ai}
+\section{Verification, limitations and the use of AI}\label{sec:ai}
 
-\subsection*{What has been checked}
-An adversarial audit was carried out over sixteen review rounds. Where possible it used code written independently of the original verifiers, and it rechecked:
-\begin{itemize}[leftmargin=*]
-\item the reduction to \eqref{eq:goal} and the finite check through $50$;
-\item degrees $1$--$5$, $10$--$11$ and $\ge12$;
-\item the exhaustiveness of the profile lists;
-\item all $525$ profile certificates in degrees $6$--$9$, replayed from the archives.
-\end{itemize}
-The audit found one implementation defect, described in Section~\ref{sec:deg69}. It does not affect any bound.
+A proof of this kind is only as reliable as the checking it has received. In this section we therefore set out what has been verified and how, and what has not.
 
-\subsection*{Formal verification} Lemma~\ref{lem:fourier}, together with the reduction to the finitely many numerical inequalities used in degrees $3$--$13$ and the degree-$14$ energy bound, has been checked in Lean~4 (\texttt{lean/BergerMani-conditional.lean}). The numerical inequalities themselves are certified by the external C++ and Python verifiers described above, not in Lean.
+\subsection{What is proved in the text}
+Sections~\ref{sec:fourier} to~\ref{sec:small} and Section~\ref{sec:tail} are complete written arguments. They depend on computation only through the finite check of degree three in Section~\ref{sec:small}; the energy bound~\eqref{eq:energy-needed} needed in Section~\ref{sec:tail} is proved by hand in Lemma~\ref{lem:energy-weak}. Sections~\ref{sec:deg45}, \ref{sec:deg69} and~\ref{sec:deg1013} state the case analysis in degrees $4$ to $13$ and prove the lemmas which reduce each case to a finite computation, but the computations themselves, which comprise several thousand certificate files and the programs that verify them, reside in the public archive. For these degrees the paper is thus a description of a proof whose details can be checked only together with the archive.
 
-\subsection*{Limitations} The correctness of the theorem depends on the mathematical case analysis and on those verifiers. The work has not yet been refereed. We especially welcome scrutiny of the admissible-state deletions in Section~\ref{sec:deg69}.
+\subsection{The audit}
+The proof notes and the archive were audited over sixteen rounds, concluding on 15 December 2026. The audit was carried out by AI agents, and its record is in the repository (\texttt{proof/audit.md}). It rechecked the reduction to~\eqref{eq:goal}; the finite checks, including the independent computation of Section~\ref{sec:boxes}; the arguments for degrees $1$ to $5$ and $10$ onwards; the exhaustiveness of the profile lists; and all $525$ certificates of degrees $6$ to $9$, which were replayed from the archives. Two limitations of the audit should be stated plainly. First, for most certificates the audit \emph{replayed the archived verifier}; code written independently of the original verifiers covers selected computations only, and the audit's own register marks ``independent reimplementation of every routine'' as unchecked. Secondly, for several of the exception lists used in degrees $4$ and $5$ the audit checked the stored values, but the completeness of those lists rests on the archived search programs.
 
-\subsection*{AI assistance} The multiplier, the case analysis, the certificates, the audit and a first draft of this text were produced between 12 and 15 December 2026 by AI agents (OpenAI Codex models) set up and directed by the author. The author takes full responsibility for the content. The final case was certified on 13 December 2026 at 23:54~UTC, and the archives were committed to the public repository~\cite{repo} at 23:59~UTC.
+The audit found one implementation defect, a collision of $16$-bit labels in a degree-six verifier, and several errors of convention, bookkeeping and packaging. All were corrected, and none changes a certified bound; they are described in the verification notes of Sections~\ref{sec:deg45}, \ref{sec:deg69} and~\ref{sec:deg1013}.
 
-\subsection*{Acknowledgements} We thank Aaron Berger and Nitya Mani for the method and the problem, and \texttt{@brennanmceachran} for the pair-ratio weighting idea shared on Left to Solve~\cite{LTS}.
+\subsection{Review of this paper}
+The present text was reviewed on 20 December 2026 by further AI passes, which re-derived the arguments of Sections~\ref{sec:fourier} to~\ref{sec:small} and~\ref{sec:tail}, recomputed a sample of the stated values in every section, and reran several of the archived programs, including all the Python checks of degree four with the table \texttt{cfix}. These passes found no mathematical error in the proof, but they did find inaccurate or incomplete descriptions in an earlier draft, which have been corrected. The enumeration of Section~\ref{sec:ex30} was written and run as part of this review.
+
+\subsection{Formal verification}
+A Lean~4 file (\texttt{lean/BergerMani-conditional.lean}) proves Lemma~\ref{lem:fourier}, the exactness of grid averaging, dilation invariance, the cases of degree $1$ and $2$, a bound for the pair terms, and the deduction of all degrees $k\ge14$ from an energy bound for sets of size $14$. Its final theorem derives Theorem~\ref{thm:main} from two hypotheses: that $L(T)\ge0$ for every primitive set $T$ with $3\le|T|\le13$, and the energy bound. It is therefore a formalisation of the reduction only; degrees $3$ to $13$, which are the substance of the proof, are not formalised. The file was checked with Lean during the original work and has not been recompiled for this version.
+
+\subsection{Limitations}
+We summarise the main limitations.
+\begin{enumerate}[leftmargin=*]
+\item The case analysis of degrees $4$ to $13$ has not been verified line by line by hand, and the certificates have not been inspected individually; they have been checked by program and by automated audit only. The work has not been refereed.
+\item In degrees $4$ to $13$ the correctness of the proof depends on the correctness of the verifying programs and, more delicately, on the correspondence between what those programs check and the mathematical statements of Sections~\ref{sec:deg45} to~\ref{sec:deg1013}. We regard the rules by which states are deleted in Section~\ref{sec:deg69} as the place where an undetected error is most likely.
+\item Many certificates of degrees $6$ to $9$ establish their bound with a very small margin, because the prices were optimised only until the bound was met; the margins are reported in Appendix~\ref{app:deg69}. This is not a defect of the proof, but it means that a small error in an input could invalidate a certificate.
+\item The independent evidence of Section~\ref{sec:finite} covers only sets contained in $[50]$.
+\end{enumerate}
+We would be grateful for any scrutiny of these points, and in particular for independent re-implementations of the certificate verifiers.
+
+\subsection{Use of AI}
+This work was carried out by the author using AI systems as the principal tool. The author chose the problem, set up and directed the agents, decided on the strategy at each stage and on what is claimed here, and is responsible for the paper and for any errors in it. The multiplier, the case analysis, the certificates and the audit were produced between 12 and 15 December 2026 by AI agents (OpenAI Codex models) working under this direction. The present paper was drafted on 20 December 2026 from the resulting proof notes with the assistance of Claude models (Anthropic), which also carried out the review described above. As stated above, the intermediate degrees have so far been checked by program and by automated audit, and not by hand. The complete proof notes, the audit record and the certificate archives were made public on 20 December 2026~\cite{repo}.
+
+\subsection*{Acknowledgements} We thank Aaron Berger and Nitya Mani for the problem and for the method on which this work is built. We thank \texttt{@brennanmceachran}, whose notes on Left to Solve~\cite{LTS} of 12 December 2026 suggested weighting a pair of hits by its reduced ratio and bounding high degrees by a variance estimate.
 
 \appendix
 \section{Reproducing the computations}\label{app:replay}
 
-All code and data are in the repository~\cite{repo}. The eleven certificate archives must be replayed in the order below. Their SHA-256 digests are listed in \texttt{replay/SHA256SUMS-replay-archives.txt}.
+The repository~\cite{repo} contains the proof notes, the audit record, the Lean file, the replay guide and the program of Section~\ref{sec:ex30}. The certificate archives are attached to the repository as release assets (release \texttt{v0.2-public-ready}): eleven ZIP files, which must be replayed in the order of Table~\ref{tab:stages}, and one archive of research and audit notes, which includes the program of Section~\ref{sec:boxes}. The SHA-256 digests of the eleven archives are listed in \texttt{replay/SHA256SUMS-replay-archives.txt}.
 
-\begin{center}\small
+\begin{table}[ht]
+\centering\small
 \begin{tabular}{rll}
 \toprule
 Stage & Archive & Content\\
 \midrule
-1 & \texttt{run4d} & Base calculation\\
+1 & \texttt{run4d} & Base computations\\
 2 & \texttt{run4e-addendum} & Degrees ten and eleven\\
-3 & \texttt{run5f} & Corrected fifth stage\\
-4 & \texttt{run5-712-addendum} & Degree eleven, profile 712\\
+3 & \texttt{run5f} & Fifth stage, corrected\\
+4 & \texttt{run5-712-addendum} & Degree eleven, profile $(7,1,2)$\\
 5 & \texttt{run6c} & End of degree eleven; first combined census\\
-6 & \texttt{run7n} & Corrected parity cases\\
+6 & \texttt{run7n} & Parity cases, corrected\\
 7 & \texttt{run8n} & End of degree six\\
 8 & \texttt{run9p} & End of degree eight\\
 9 & \texttt{run10u} & End of degree seven\\
-10 & \texttt{run11t} & Degree nine, next $33$ profiles\\
+10 & \texttt{run11t} & Degree nine, $33$ profiles\\
 11 & \texttt{run12m} & Degree nine, final $25$ profiles; census\\
 \bottomrule
 \end{tabular}
-\end{center}
+\caption{The eleven certificate archives in replay order. Together they contain $5{,}908$ distinct files.}\label{tab:stages}
+\end{table}
 
-\emph{Requirements:} Python~3.10 with NumPy and SciPy, and a C++17 compiler with signed \texttt{\_\_int128} support. The guide \texttt{replay/REPLAY.md} gives the exact commands, the expected inventories and the expected outputs at each stage. The command \texttt{python3 r12/census.py --complete} checks that the union of certified profiles equals the full list of $71+105+148+201$ profiles.
+The replay was prepared on macOS and requires a Bash-compatible shell, Python~3.10 with NumPy and SciPy, and \texttt{clang++} with support for C++17, signed \texttt{\_\_int128} and \texttt{-dynamiclib}. The guide \texttt{replay/REPLAY.md} gives the exact commands, the expected inventories and the expected outputs at each stage. The command \texttt{python3 r12/census.py --complete} checks that the union of the certified profiles of degrees $6$ to $9$ equals the full list of $71+105+148+201$ profiles. The enumeration of Section~\ref{sec:ex30} needs only a C++17 compiler: \texttt{c++ -O2 -std=c++17 -o exhaustive30 exhaustive30.cpp} followed by \texttt{./exhaustive30 30}; it takes about twelve minutes of processor time.
 
-\begin{thebibliography}{9}
-\bibitem{BM} A.~Berger and N.~Mani, \emph{On sum-intersecting families of positive integers}, European J.\ Combin.\ \textbf{120} (2024); arXiv:2304.14167.
-\bibitem{LTS} Left to Solve, problem \texttt{arxiv-2304.14167}, \url{https://lefttosolve.com/p/arxiv-2304.14167}.
-\bibitem{repo} Z.~Hashmi, \emph{berger-mani-sum-intersecting} (code, certificates and audit), \url{https://github.com/zainhash/berger-mani-sum-intersecting}.
-\end{thebibliography}

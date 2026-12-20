@@ -1,82 +1,100 @@
 \section{Introduction}\label{sec:intro}
 
-A family $\F$ of subsets of $[n]=\{1,\dots,n\}$ is \emph{sum-intersecting} if for all $A,B\in\F$, with $A=B$ allowed, there are $x,y,z\in A\cap B$ with $x+y=z$, where $x=y$ is allowed. Berger and Mani~\cite{BM} introduced these families as an additive analogue of intersecting families. They proved that every sum-intersecting family satisfies $|\F|\le 0.32\cdot 2^{n}$, and conjectured the optimal bound.
+Intersection problems ask how large a family of sets can be when any two of its members are required to share a prescribed structure. A family $\F$ of subsets of $[n]=\{1,\dots,n\}$ is \emph{sum-intersecting} if for all $A,B\in\F$, with $A=B$ allowed, there exist $x,y,z\in A\cap B$ with $x+y=z$, where $x=y$ is allowed. Berger and Mani~\cite{BM} introduced these families as an additive analogue of the classical intersecting families, in the spirit of the triangle-intersecting families of graphs studied by Ellis, Filmus and Friedgut~\cite{EFF} and of the related work of Berger and Zhao~\cite{BZ}. Since a sum-intersecting family cannot contain both a set and its complement, we have $|\F|\le\frac12\cdot2^n$ trivially. Berger and Mani improved this to $|\F|\le 0.32\cdot 2^{n}$ by a Fourier-analytic linear programming bound. Motivated by a result of Chung, Graham, Frankl and Shearer~\cite{CGFS}, they conjectured that the family of all supersets of $\{1,2\}$, which is sum-intersecting because $1+1=2$, is optimal \cite[Conjecture~1.2]{BM}. They also observed that their method reduces the conjecture, in principle, to a finite computation, although not to one that is clearly tractable.
 
-\begin{theorem}[Berger--Mani Conjecture 1.2]\label{thm:main}
+In this paper we present a computer-assisted proof of the conjecture.
+
+\begin{theorem}[Berger--Mani conjecture]\label{thm:main}
 For every $n\ge 0$, every sum-intersecting family $\F\subseteq 2^{[n]}$ satisfies $4|\F|\le 2^{n}$.
 \end{theorem}
 
-The bound is attained for every $n\ge2$ by the family of all supersets of $\{1,2\}$, which is sum-intersecting because $1+1=2$. In this paper we prove Theorem~\ref{thm:main}. The proof is computer-assisted.
+The bound is attained for every $n\ge2$ by the family of all supersets of $\{1,2\}$.
 
-\subsection{Strategy}
-We follow the signed Fourier method of Berger and Mani. For $t$ uniform in $[0,1)$ the set
+\subsection{Method}
+We follow the method of Berger and Mani. For $t\in[0,1)$ the set
 \[
 S(t)=\{x\in[n]:\{xt\}\in[1/3,2/3)\}
 \]
-is sum-free. For any real function $h$ on finite sets of positive integers, the sum-intersecting property forces a cancellation identity in the Walsh--Fourier expansion of $\mathbf 1_{\F}$ (Lemma~\ref{lem:fourier}). If the averaged multiplier
+is sum-free. Let $h$ be any real function on finite sets of positive integers, and for $t$ uniform in $[0,1)$ define the \emph{averaged multiplier}
 \[
-L(T)=1+(-1)^{|T|}\,\E_t\,h\bigl(T\cap S(t)\bigr)
+L(T)=1+(-1)^{|T|}\,\E_t\,h\bigl(T\cap S(t)\bigr).
 \]
-satisfies $L(\varnothing)=4$ and $L(T)\ge0$ for all nonempty $T$, then $4|\F|\le 2^n$. Berger and Mani's bound comes from simple choices of $h$. To reach the sharp constant we construct an explicit $h$ supported on sets of size at most three (Section~\ref{sec:multiplier}). The idea of weighting a pair by its reduced ratio is due to \texttt{@brennanmceachran}~\cite{LTS}. We then prove
+The linear programming bound of~\cite{BM} (Lemma~\ref{lem:fourier} below) shows that if $h(\varnothing)=3$, so that $L(\varnothing)=4$, and if $L(T)\ge0$ for every nonempty $T\subseteq[n]$, then $4|\F|\le 2^n$ for every sum-intersecting $\F\subseteq 2^{[n]}$. Berger and Mani obtain the constant $0.32$ from a function $h$ depending only on whether $|T\cap S(t)|$ is $0$ or $1$. To reach the sharp constant we use an explicit function $h$ supported on sets of at most three integers, which depends on a pair or triple only through its reduced ratio and takes $37$ tabulated values (Section~\ref{sec:multiplier}). The idea of weighting a pair of hits by its reduced ratio, and of controlling high degrees through variance bounds, is due to \texttt{@brennanmceachran}~\cite{LTS}. The theorem then follows from the single statement
 \begin{equation}\label{eq:goal}
 L(T)\ge 0\qquad\text{for every nonempty finite set $T$ of positive integers.}
 \end{equation}
-Since $h$ is invariant under dilation, so is $L$, and $L$ does not depend on $n$. We organise the proof by the \emph{degree} $k=|T|$.
+Since $h$ depends only on reduced ratios and the map $t\mapsto gt$ preserves Lebesgue measure on the circle, $L$ is invariant under dilation of $T$ and does not depend on $n$. Accordingly, \eqref{eq:goal} is a statement about infinitely many sets, and we organise its proof by the \emph{degree} $k=|T|$, as summarised in Table~\ref{tab:overview}.
 
-\begin{center}
-\begin{tabular}{ll}
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
 \toprule
-Degree $k$ & Method \\
+Degree $k$ & Method & Role of computation \\
 \midrule
-$1,2,3$ & Explicit formulas; a finite exceptional search (Section~\ref{sec:small}) \\
-$4,5$ & Case analysis with exact finite checks (Section~\ref{sec:deg45}) \\
-$6$--$9$ & $525$ profiles, each closed by an exact price certificate (Section~\ref{sec:deg69}) \\
-$10$--$13$ & Parity and divisibility profiles; three translates; energy bounds (Section~\ref{sec:deg1013}) \\
-$\ge14$ & Second-moment tail estimate (Section~\ref{sec:tail}) \\
+$1,2,3$ & explicit formulas (Section~\ref{sec:small}) & one finite check in degree $3$ \\
+$4,5$ & case analysis (Section~\ref{sec:deg45}) & exact finite searches, some large \\
+$6$--$9$ & $525$ profiles (Section~\ref{sec:deg69}) & one exact certificate per profile \\
+$10$--$13$ & parity profiles, three translates (Section~\ref{sec:deg1013}) & exact certificates and searches \\
+$\ge14$ & second-moment estimate (Section~\ref{sec:tail}) & none \\
 \bottomrule
 \end{tabular}
-\end{center}
+\caption{Organisation of the proof of~\eqref{eq:goal} by degree.}\label{tab:overview}
+\end{table}
 
-As an independent consistency check, \eqref{eq:goal} is also verified exhaustively for all $T\subseteq[50]$ (Section~\ref{sec:finite}). Apart from closing one finite family of degree-four cases with entries at most $40$ (Section~\ref{sec:deg45}), it serves as an independent consistency check.
+Notably, the difficulty is concentrated in the intermediate degrees. In degrees $1$ to $3$ the multiplier can be evaluated in closed form, and in degrees at least $14$ a second-moment estimate suffices. In degrees $4$ to $13$ the set $T$ ranges over infinitely many configurations which are neither small nor amenable to averaging, and here we classify $T$ by the residues of its elements modulo $3$ and by their parities, and reduce each class to exact computations on finitely many states. In degrees $6$ to $9$ this takes the form of a linear programming duality argument: for each of $525$ profiles, a vector of rational \emph{prices} certifies an upper bound for the relevant expectation over every set $T$ with that profile (Theorem~\ref{thm:certificate}).
 
-\subsection{Nature of the proof}
-Every computational step reduces to integer or rational arithmetic on explicitly described finite data. Numerical optimisation is used only to \emph{find} weights and prices. Every certificate is verified independently of the optimiser. All programs, inputs and outputs are public, together with a step-by-step replay guide (Appendix~\ref{app:replay}). The argument and the certificates were produced with substantial AI assistance and then audited independently, as described in Section~\ref{sec:ai}. The reduction of Theorem~\ref{thm:main} to the numerical inequalities has been checked in Lean~4. The numerical inequalities themselves have not been formalised.
+\subsection{Supporting evidence}
+Two computations, which are independent of the degree-by-degree argument, support~\eqref{eq:goal}. First, a direct enumeration from Table~\ref{tab:h} alone evaluates $L(T)$ exactly for every nonempty $T\subseteq[30]$, and finds no negative value. Secondly, a branch-and-bound computation covers every $T\subseteq[50]$. These are described in Section~\ref{sec:finite}. As such, any error in the proof would have to concern sets with at least one element exceeding $50$.
 
-\section{The Fourier reduction}\label{sec:fourier}
+\subsection{Status of the proof}
+We wish to be clear about the nature of this work. We obtained the multiplier, the case analysis and the certificates by means of AI agents which we set up and directed, and we then subjected the result to an audit by further AI agents; the present text was drafted with AI assistance from the resulting proof notes. The argument has not yet been verified line by line by an independent mathematician, and it has not been refereed. As such, we present it as a claimed proof awaiting independent verification. Section~\ref{sec:ai} records precisely what has been checked, by what means, and what has not.
+
+Every computational step reduces to integer or rational arithmetic on explicitly described finite data. Numerical optimisation was used only to \emph{find} the multiplier values and the prices; every certificate is then verified in exact arithmetic, independently of the optimiser. For degrees $1$ to $3$ and at least $14$ the argument is given in full in the text. For degrees $4$ to $13$ the text states the case analysis and the lemmas on which it rests, and describes each computation which closes a case; the certificates themselves, the programs which verify them, and a replay guide are public (Appendix~\ref{app:replay}).
+
+\subsection{Organisation}
+The remainder of the paper is structured as follows. Section~\ref{sec:fourier} recalls the linear programming bound. Section~\ref{sec:multiplier} defines the multiplier $h$ and computes the pair probabilities. Section~\ref{sec:small} treats degrees $1$ to $3$. Sections~\ref{sec:deg45}, \ref{sec:deg69} and~\ref{sec:deg1013} treat degrees $4$--$5$, $6$--$9$ and $10$--$13$ respectively, and Section~\ref{sec:tail} treats all degrees from $14$. Section~\ref{sec:finite} describes the finite checks, Section~\ref{sec:conclusion} assembles the proof of Theorem~\ref{thm:main}, and Section~\ref{sec:ai} discusses verification, limitations and the use of AI. The appendices contain the replay guide and the detailed tables for the intermediate degrees.
+
+\section{The linear programming bound}\label{sec:fourier}
 
 \begin{lemma}\label{lem:sumfree}
-For every $t\in[0,1)$ the set $S(t)$ is sum-free: there are no $x,y\in S(t)$ (allowing $x=y$) with $x+y\in S(t)$.
+For every $t\in[0,1)$ the set $S(t)$ is sum-free: there are no $x,y\in S(t)$, with $x=y$ allowed, such that $x+y\in S(t)$.
 \end{lemma}
 \begin{proof}
 If $\{xt\},\{yt\}\in[1/3,2/3)$ then $\{xt\}+\{yt\}\in[2/3,4/3)$, so $\{(x+y)t\}\in[2/3,1)\cup[0,1/3)$.
 \end{proof}
 
+The following lemma is the linear programming bound of Berger and Mani, namely \cite[Proposition~2.3]{BM} combined with \cite[Lemma~2.4]{BM}, specialised to the distribution $S(t)$ and to a single function $h$. In their notation, $\hat\nu(T)=L(T)-1$. We include the short proof for completeness.
+
 \begin{lemma}\label{lem:fourier}
-Let $h$ be a real function on finite subsets of $[n]$ with $h(\varnothing)=3$, and define $L$ as above. If $L(T)\ge 0$ for every nonempty $T\subseteq[n]$, then every sum-intersecting $\F\subseteq2^{[n]}$ satisfies $4|\F|\le 2^n$.
+Let $h$ be a real function on subsets of $[n]$ with $h(\varnothing)=3$, and define $L$ as above. If $L(T)\ge 0$ for every nonempty $T\subseteq[n]$, then every sum-intersecting family $\F\subseteq2^{[n]}$ satisfies $4|\F|\le 2^n$.
 \end{lemma}
 
 \begin{proof}
-Put $N=2^n$ and, for $T\subseteq[n]$, $w_T=\sum_{A\in\F}(-1)^{|A\cap T|}$. Then
+Put $N=2^n$ and, for $T\subseteq[n]$, let $w_T=\sum_{A\in\F}(-1)^{|A\cap T|}$. Then
 \[
 \sum_{T}w_T^2=\sum_{A,B\in\F}\ \sum_T(-1)^{|A\cap T|+|B\cap T|}=N|\F|,
 \]
-because for $A\ne B$ the inner sum vanishes. To see this, toggle a fixed point of the symmetric difference in $T$.
+because for $A\ne B$ the inner sum vanishes, as one sees by toggling in $T$ a fixed element of the symmetric difference of $A$ and $B$.
 
-Fix $t$ and $A,B\in\F$, allowing $A=B$. Since $A\cap B$ contains a solution of $x+y=z$ and $S(t)$ is sum-free, at least one of $x,y,z$ lies outside $S(t)$. Choose such a $u\in(A\cap B)\setminus S(t)$. The involution $T\mapsto T\triangle\{u\}$ leaves $T\cap S(t)$ unchanged. It also leaves $(-1)^{|A\cap T|+|B\cap T|}$ unchanged, since $u\in A\cap B$, and it reverses $(-1)^{|T|}$. Hence
+Fix $t$ and $A,B\in\F$, allowing $A=B$. Since $A\cap B$ contains a solution of $x+y=z$ and $S(t)$ is sum-free, at least one of $x,y,z$ lies outside $S(t)$. Choose such an element $u\in(A\cap B)\setminus S(t)$. The involution $T\mapsto T\triangle\{u\}$ leaves $T\cap S(t)$ unchanged. It also leaves $(-1)^{|A\cap T|+|B\cap T|}$ unchanged, since $u\in A\cap B$, and it reverses $(-1)^{|T|}$. Hence
 \[
 \sum_{T}(-1)^{|T|}\,h\bigl(T\cap S(t)\bigr)\,(-1)^{|A\cap T|+|B\cap T|}=0 .
 \]
-Summing over $A,B$ and averaging over $t$ gives $\sum_T(L(T)-1)w_T^2=0$, that is, $\sum_TL(T)w_T^2=N|\F|$. Now $L(\varnothing)=1+h(\varnothing)=4$ and $w_\varnothing=|\F|$. Dropping the nonnegative terms with $T\ne\varnothing$ yields $4|\F|^2\le N|\F|$.
+Summing over $A,B\in\F$ and averaging over $t$ gives $\sum_T(L(T)-1)w_T^2=0$, that is, $\sum_TL(T)w_T^2=N|\F|$. Now $L(\varnothing)=1+h(\varnothing)=4$ and $w_\varnothing=|\F|$. Dropping the nonnegative terms with $T\ne\varnothing$ yields $4|\F|^2\le N|\F|$.
 \end{proof}
 
-\begin{remark}
-No positivity of $h$ is required. Membership in $S(t)$ is constant on the intervals of the grid of mesh $1/Q$, where $Q=3\operatorname{lcm}(1,\dots,n)$, so the average over $t$ may be replaced by an exact average over $Q$ points. Every computation below uses this kind of exact averaging, or exact integration of piecewise-polynomial functions.
+\begin{remark}\label{rem:exact}
+No positivity of $h$ is required. Membership of $x$ in $S(t)$ changes only at the points $t=j/(3x)$, so for $T\subseteq[n]$ the set $T\cap S(t)$ is constant on each interval of the grid of mesh $1/Q$, where $Q=3\operatorname{lcm}(1,\dots,n)$. The average over $t$ is therefore an exact finite average with rational weights. The computations below use this exact averaging, or exact integration of piecewise-polynomial functions; the only exception is the branch-and-bound check of Section~\ref{sec:finite}, where probabilities are rounded and the rounding error is bounded explicitly.
+\end{remark}
+
+\begin{remark}\label{rem:slackness}
+Equality in Lemma~\ref{lem:fourier} requires $L(T)w_T^2=0$ for every nonempty $T$. For the family of supersets of $\{1,2\}$ one has $w_T\ne0$ exactly when $T\subseteq\{1,2\}$, so any multiplier which proves the sharp bound must satisfy $L(\{1\})=L(\{2\})=L(\{1,2\})=0$. For a dilation-invariant multiplier this forces $L$ to vanish on all singletons and on all pairs $\{x,2x\}$. Inequality~\eqref{eq:goal} is thus tight on infinitely many sets, and it is nearly tight on further small sets: the smallest positive values of $L$ of which we are aware are $179/42000$ at $\{1,2,4,7\}$, $107/18000$ at $\{1,3,4\}$, $403/67500$ at $\{1,2,3,5,6,9,10\}$ and $359/60000$ at $\{1,3,4,5,8\}$.
 \end{remark}
 
 \section{The multiplier}\label{sec:multiplier}
 
 \begin{definition}\label{def:h}
-Let $U$ be a finite set of positive integers. Set $h(\varnothing)=3$ and $h(\{x\})=-3$. If $|U|\in\{2,3\}$, divide $U$ by $\gcd(U)$ and sort the result. If every reduced entry is at most $10$ and the reduced tuple appears in Table~\ref{tab:h}, then $h(U)$ is the tabulated value divided by $1000$. Otherwise $h(U)=1.582$ for a pair and $h(U)=0$ for a triple. Finally $h(U)=0$ for $|U|\ge4$.
+Let $U$ be a finite set of positive integers. Set $h(\varnothing)=3$ and $h(\{x\})=-3$. If $|U|\in\{2,3\}$, divide the elements of $U$ by $\gcd(U)$ and sort the result. If every reduced entry is at most $10$ and the reduced tuple appears in Table~\ref{tab:h}, then $h(U)$ is the tabulated value divided by $1000$. Otherwise $h(U)=1.582$ for a pair and $h(U)=0$ for a triple. Finally $h(U)=0$ whenever $|U|\ge4$.
 \end{definition}
 
 \begin{table}[ht]
@@ -98,12 +116,16 @@ $(1,10)$ & 2150 & $(3,8)$ & 1898 & $(6,7)$ & 1500 & $(2,3,8)$ & 1000\\
  & & & & & & $(4,5,6)$ & 1000\\
 \bottomrule
 \end{tabular}
-\caption{The $37$ tabulated values of $1000\,h$ on primitive sorted pairs and triples with entries at most $10$.}\label{tab:h}
+\caption{The $37$ tabulated values of $1000\,h$ on primitive sorted pairs and triples with entries at most $10$. Every other pair has $1000h=1582$ and every other triple has $h=0$.}\label{tab:h}
 \end{table}
 
-The values were found by linear programming on finite test families, with pair values capped at $2.15$. Nothing below depends on how they were found. The pair $(2,7)$ is listed with the default value $1.582$ for bookkeeping. Among pairs of units modulo $3$, only $(1,10)$ exceeds the default value. Some checks in the computational archive were run with an earlier table, \texttt{c215}, which differs only in the value $1600$ for $(2,7)$. Lowering a pair value can only increase $L$ in odd degree, so odd-degree checks run with \texttt{c215} remain valid. Degree four uses the final table \texttt{cfix} throughout. The large-degree majorants are unaffected, and the equal-residue exceptional sets in degree twelve cannot contain the ratio $2:7$.
+The values were found by linear programming on finite families of test sets, with pair values capped at $2.15$. Nothing below depends on how they were found. We record three properties which are used repeatedly: every pair value lies in $[0.285,2.15]$, every triple value lies in $[0,1]$, and among pairs both of whose entries are prime to $3$, only $(1,10)$ exceeds the default value $1.582$. The pair $(2,7)$ is listed with the default value for bookkeeping, for the following reason.
 
-Throughout, $\chi$ denotes the nonprincipal Dirichlet character modulo $3$.
+\begin{remark}[Two versions of the table]\label{rem:tables}
+The computational archive contains two versions of Table~\ref{tab:h}: the final table, stored as \texttt{cfix}, and an earlier one, stored as \texttt{c215}, which differs only in assigning $1600$ rather than $1582$ to the pair $(2,7)$. In odd degree, $L(T)=1-\E h(T\cap S(t))$, so lowering a pair value can only increase $L$, and a check passed with \texttt{c215} remains valid for \texttt{cfix}. In even degree the inequality goes the other way, and each even-degree computation either is run with \texttt{cfix} or does not involve the value at $(2,7)$; this is recorded in the relevant sections.
+\end{remark}
+
+Throughout, $\chi$ denotes the nonprincipal Dirichlet character modulo $3$, so that $\chi(j)=1,-1,0$ according as $j\equiv1,2,0\pmod 3$.
 
 \begin{lemma}[Pair probabilities]\label{lem:pair}
 Let $a,b$ be coprime positive integers. The probability that both $a$ and $b$ lie in $S(t)$ is
@@ -112,32 +134,61 @@ P(a,b)=\frac19\Bigl(1+\frac{2\chi(ab)}{ab}\Bigr).
 \]
 \end{lemma}
 \begin{proof}
-The indicator of $[1/3,2/3)$ has mean $1/3$ and nonconstant Fourier coefficients $-\sqrt3\,\chi(j)/(2\pi j)$. In $\int_0^1 f(at)f(bt)\,dt$ the surviving pairs of frequencies are $(bj,-aj)$ with $j\ne0$. Summing $\chi(abj^2)\,\tfrac{3}{4\pi^2 j^2 ab}$ over $j\ne0$ gives $\chi(ab)\cdot\tfrac{2}{9ab}$.
+This is a result of Shakan \cite[Proposition~1]{Sh}, quoted as \cite[Theorem~2.5]{BM}; we recall the computation. Let $f$ be the indicator function of $[1/3,2/3)$ on the circle. Its Fourier coefficients are $\hat f(0)=1/3$ and, for $j\ne0$,
+\[
+\hat f(j)=\frac{e^{-2\pi i j/3}-e^{-4\pi i j/3}}{2\pi i j}=-\frac{\sqrt3\,\chi(j)}{2\pi j}.
+\]
+The functions $t\mapsto f(at)$ and $t\mapsto f(bt)$ are square-integrable, with Fourier coefficients $\hat f(j)$ at the frequencies $aj$ and $bj$ respectively and zero elsewhere. By Parseval's identity, and since $a,b$ are coprime, the frequencies which contribute to $\int_0^1 f(at)f(bt)\,dt$ are $abm$ for $m\in\mathbb Z$, so that
+\[
+P(a,b)=\sum_{m\in\mathbb Z}\hat f(bm)\,\hat f(-am)=\frac19+\sum_{m\ne0}\frac{3\,\chi(bm)\chi(-am)}{4\pi^2\cdot bm\cdot(-am)}=\frac19+\frac{3\chi(ab)}{4\pi^2ab}\sum_{\substack{m\ne0\\3\nmid m}}\frac1{m^2},
+\]
+where we used $\chi(-1)=-1$ and $\chi(m)^2=1$ for $3\nmid m$. The last sum equals $2\cdot\frac89\cdot\frac{\pi^2}{6}=\frac{8\pi^2}{27}$, and the series converges absolutely. This gives the stated formula.
 \end{proof}
+
+For an arbitrary pair $\{x,y\}$ the probability is $P(a,b)$ with $a=x/\gcd(x,y)$ and $b=y/\gcd(x,y)$. In particular $P(1,2)=0$, and $P(a,b)\ge1/9$ exactly when $\chi(ab)\ge0$.
 
 \section{Degrees one, two and three}\label{sec:small}
 
-\subsection*{Degree one} A singleton lies in $S(t)$ with probability $1/3$, so $L(\{x\})=1-\tfrac13\cdot 3=0$.
+Throughout this section $X=|T\cap S(t)|$ denotes the number of elements of $T$ which lie in $S(t)$; we say that these elements \emph{hit}.
 
-\subsection*{Degree two} For a pair $T$ with reduced entries $a,b$, $h(T\cap S)$ is $3$, $-3$ or $h(T)$ according as $0$, $1$ or $2$ entries hit. A short computation gives $L(T)=(9+h(T))P(a,b)$. Since $h(T)\ge0.285$ for every pair, this is nonnegative.
+\subsection*{Degree one} A singleton hits with probability $1/3$, so $\E h=\frac23\cdot3+\frac13\cdot(-3)=1$ and $L(\{x\})=1-1=0$.
+
+\subsection*{Degree two} Let $T$ be a pair with reduced entries $a,b$, and write $P=P(a,b)$. Then $\Pr[X=2]=P$, and from $\E X=2/3$ we obtain $\Pr[X=1]=\frac23-2P$ and $\Pr[X=0]=\frac13+P$. Hence
+\[
+L(T)=1+3\bigl(\tfrac13+P\bigr)-3\bigl(\tfrac23-2P\bigr)+h(T)P=\bigl(9+h(T)\bigr)P(a,b)\ \ge\ 0 .
+\]
+Equality holds exactly for the pairs $\{x,2x\}$, in accordance with Remark~\ref{rem:slackness}.
 
 \subsection*{Degree three}
-Let $T$ be a triple. For each of its pairs let $W=(9+h_{\mathrm{pair}})P$, and let $R$ be the probability that all three entries hit. The function $3-6X+\sum_{\text{pairs}}(9+h_{\mathrm{pair}})\mathbf 1[\text{both hit}]$, where $X$ is the number of hits, agrees with $h(T\cap S)$ when $X\le2$. When $X=3$ it equals $12+\sum h_{\mathrm{pair}}$. Hence
+Let $T$ be a triple. For each of its three pairs $p$, let $h_p$ be the value of $h$ on that pair, $P_p$ its pair probability, and $W_p=(9+h_p)P_p$. Let $R$ be the probability that all three elements hit. The function
 \[
-L(T)=4-\sum_{\text{pairs}}W+\Bigl(12+\sum h_{\mathrm{pair}}-h(T)\Bigr)R,
+3-6X+\sum_{p}(9+h_p)\,\mathbf 1[\text{both elements of $p$ hit}]
 \]
-and the bracket is at least $11$.
+takes the values $3$, $-3$ and $h_p$ when $X=0$, $X=1$ and $X=2$ with hit pair $p$, respectively, and thus agrees with $h(T\cap S(t))$ when $X\le2$. When $X=3$ it equals $12+\sum_p h_p$, whereas $h(T\cap S(t))=h(T)$. Taking expectations and using $\E X=1$, we obtain
+\begin{equation}\label{eq:deg3}
+L(T)=4-\sum_{p}W_p+\Bigl(12+\sum_p h_p-h(T)\Bigr)R,
+\end{equation}
+and the bracket is at least $12+3\cdot0.285-1>11$.
 
 \begin{lemma}\label{lem:W}
-For every coprime pair, $W\le1.679$. Moreover $W>4/3$ only for the reduced pairs $(1,4),(1,7),(1,10),(2,5),(1,13)$, and each of these has $P\ge1/9$.
+For every coprime pair $(a,b)$ with $a<b$ we have $W=(9+h(a,b))P(a,b)\le1.679$. Moreover $W>4/3$ exactly for the pairs $(1,4)$, $(1,7)$, $(1,10)$ and $(1,13)$, and each of these has $P=\frac19(1+\frac2{ab})\ge\frac19$.
 \end{lemma}
 \begin{proof}
-For $b\le10$ this is a finite check over the table. For $b>10$ we have $h=1.582$, and $W>4/3$ forces $ab<15$ with $\chi(ab)=1$.
+For $b\le10$ this is a finite check over Table~\ref{tab:h}; the values of $W$ at $(1,4)$, $(1,7)$ and $(1,10)$ are $1.67883\ldots$, $1.50942\ldots$ and $1.48666\ldots$, and no other pair with $b\le 10$ exceeds $4/3$. For $b>10$ we have $h=1.582$, so $W=\frac{10.582}{9}\bigl(1+\frac{2\chi(ab)}{ab}\bigr)$, and $W>4/3$ forces $\chi(ab)=1$ and $ab<14.93$. Since $b\ge11$ this leaves $a=1$ and $b\in\{11,12,13,14\}$, of which only $b=13$ has $\chi(b)=1$. Here $W=1.35666\ldots$.
 \end{proof}
 
-If no pair of $T$ has $W>4/3$, then $L(T)\ge 4-3\cdot\frac43=0$. Otherwise, after dividing by the gcd, $T=\{ag,bg,c\}$ with $(a,b)$ exceptional and $\gcd(c,g)=1$.
+We call the four pairs of Lemma~\ref{lem:W} \emph{exceptional}. If no pair of $T$ has $W>4/3$, then~\eqref{eq:deg3} gives $L(T)\ge 4-3\cdot\frac43=0$. Otherwise, after dividing $T$ by its greatest common divisor, we may write $T=\{g,bg,c\}$ with $(1,b)$ exceptional, so that $b\in\{4,7,10,13\}$, and with $\gcd(c,g)=1$. Let $P=P(1,b)\ge\frac19$ be the probability that $g$ and $bg$ both hit.
 
-\emph{Large $g$ or $c$.} If $g\ge20$ or $c\ge1000$, each other pair has a reduced entry at least $20$, so its $W$ is at most $(10.582/9)(1+2/20)<1.294$. It then suffices to show $11R\ge0.267$. Conditioning on $u=\{gt\}$, the $g$ lifts of $u$ form a uniformly spaced grid for $\{ct\}$, so $R\ge P\lfloor g/3\rfloor/g$, which suffices when $g\ge20$. Alternatively, the hit proportion is $1/c$-periodic with mean $1/3$ and pointwise deviation at most $1/g$, and the simultaneous $a,b$ hit set is a union of at most $a+b$ intervals. This gives $R\ge P/3-(a+b)/(cg)$, which suffices for $c\ge1000$ and $g\ge2$. For $g=1$ the bound $R\ge P/3-2(a+b)/(9c)$ holds and suffices.
+\subsubsection*{Large $g$ or large $c$} Suppose that $g\ge20$ or $c\ge1000$. The pair $\{g,c\}$ is reduced, and the pair $\{bg,c\}$ has reduced entries $bg/d$ and $c/d$ with $d=\gcd(b,c)\le13$. In either case each of these two pairs has a reduced entry exceeding $10$, so that $h=1.582$, and the product of its reduced entries is at least $20$. Hence each has $W\le\frac{10.582}{9}\bigl(1+\frac2{20}\bigr)<1.294$, and by~\eqref{eq:deg3} and Lemma~\ref{lem:W},
+\[
+L(T)\ \ge\ 4-1.679-2\cdot1.294+11R\ =\ 11R-0.267 .
+\]
+It therefore suffices to show that $R\ge0.0243$. The events that $g$ and $bg$ hit depend only on $u=\{gt\}$. Conditionally on $u$, the point $t$ is uniform on the $g$ points $(u+j)/g$, $0\le j<g$, and since $\gcd(c,g)=1$ the values $\{ct\}$ run over a full coset of the grid of mesh $1/g$. An interval of length $1/3$ contains at least $\lfloor g/3\rfloor$ and at most $\lceil g/3\rceil$ points of such a coset. Writing $\pi(u)$ for the conditional probability that $c$ hits, we thus have $\pi(u)\ge\lfloor g/3\rfloor/g$ and $|\pi(u)-\frac13|\le \frac1g$.
 
-\emph{The finite remainder.} The remaining cases are $1\le g<20$ and $1\le c<1000$, with $\gcd(c,g)=1$ and three distinct entries, for each exceptional pair. They were checked exactly by \texttt{tr215.cpp}. It splits $[0,1)$ at all hit endpoints over the common denominator $3\operatorname{lcm}(ag,bg,c)\le 3\cdot247^2\cdot999$ and sums integer weights. Across $60{,}335$ tests the minimum slack was at least $0.00594$.
+If $g\ge20$, then $\pi(u)\ge\frac{3}{10}$, so $R\ge\frac{3}{10}P\ge\frac1{30}$, which suffices.
 
+If $c\ge1000$ and $2\le g<20$, we use in addition that $\pi$ is periodic with period $1/c$ and has mean $\frac13$. The set of $u$ for which $g$ and $bg$ both hit is a union of at most $b+1$ intervals, and on each interval the integral of $\pi-\frac13$ is at most $\frac1c\cdot\frac1g$ in absolute value, since complete periods contribute zero. Hence $R\ge\frac P3-\frac{b+1}{cg}\ge\frac1{27}-\frac{14}{2000}>0.030$, which suffices.
+
+If $c\ge1000$ and $g=1$, then $\pi$ is the indicator function of $\{cu\}\in[\frac13,\frac23)$, and the integral of $\pi-\frac13$ over any interval is at most $\frac{2}{9c}$ in absolute value. Hence $R\ge\frac P3-\frac{2(b+1)}{9c}\ge\frac1{27}-\frac{28}{9000}>0.033$, which suffices.
+
+\subsubsection*{The finite remainder} There remain the triples $\{g,bg,c\}$ with $1\le g<20$, $1\le c<1000$, $\gcd(c,g)=1$ and three distinct elements, for each of the four exceptional pairs. These are checked exactly by the program \texttt{tr215.cpp}, which splits $[0,1)$ at all the points where a hit begins or ends, over the common denominator $3\operatorname{lcm}(g,bg,c)$, and sums integer weights. The program makes $60{,}335$ tests, counting repetitions and counting also the pair $(2,5)$, which is not needed; the smallest value of $L$ found is $107/18000\approx0.00594$, attained at $\{1,3,4\}$. The check was run with the table \texttt{c215}, which is sufficient by Remark~\ref{rem:tables}, and gives the same result with \texttt{cfix}. This completes degree three.

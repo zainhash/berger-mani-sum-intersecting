@@ -1,76 +1,311 @@
-% ---------------------------------------------------------------------
-% Section: degrees ten to thirteen.  AI draft, not yet checked by a
-% mathematician.  Cross-references to other sections use the labels
-% sec:setup, lem:pair, sec:triples, sec:tail, sec:deg5; adjust on merge.
-% ---------------------------------------------------------------------
 \section{Degrees ten to thirteen}\label{sec:deg1013}
 
-Throughout this section $T$ is a finite set of $k$ distinct positive
-integers with $10\le k\le 13$. Since $h$ is dilation invariant, so is
-$L$, and we assume $\gcd(T)=1$. Put $\sigma=(-1)^{k+1}$. The required
-inequality $L(T)\ge 0$ is
+Throughout this section $T$ is a set of $k$ positive integers with
+$10\le k\le 13$. Since $h$ is invariant under dilation, so is $L$, and we
+assume that $\gcd(T)=1$. We put $\sigma=(-1)^{k+1}$, so that the required
+inequality $L(T)\ge 0$ reads
 \[
   \sigma\,\E_t\, h\bigl(T\cap S(t)\bigr)\le 1 .
 \]
-Scores are mostly given in thousandths, so that $h(\emptyset)=3000$,
-$h(\{x\})=-3000$, the default pair score is $1582$, the largest pair score
-is $2150$ (reduced ratios $1\!:\!10$, $3\!:\!4$ and $3\!:\!10$) and the
-largest triple score is $1000$. We write $\chi$ for the nonprincipal
-character modulo $3$, and for $x,y\in T$ we write $x/y=a/b$ in lowest terms
-and call $ab$ the \emph{reduced product} of the pair.
+Values of $h$ are often quoted in thousandths. In these units
+$h(\varnothing)=3000$ and $h(\{x\})=-3000$, the default value on a pair is
+$1582$, the largest value on a pair is $2150$ (attained at the reduced
+ratios $1\!:\!10$, $3\!:\!4$ and $3\!:\!10$), and the largest value on a
+triple is $1000$. As before, $\chi$ is the nonprincipal character modulo
+$3$. For distinct positive integers $x,y$ we call
+\[
+  \pi(x,y)=\frac{xy}{\gcd(x,y)^2}
+\]
+the \emph{reduced product} of the pair; it is the product of the numerator
+and the denominator of $x/y$ in lowest terms. In this notation
+Lemma~\ref{lem:pair} states that $x$ and $y$ lie in $S(t)$ simultaneously
+with probability $\bigl(1+2\chi(\pi(x,y))/\pi(x,y)\bigr)/9$.
 
-An entry of $T$ is a \emph{unit} if it is prime to $3$ and a
+An element of $T$ is a \emph{unit} if it is prime to $3$ and a
 \emph{nonunit} otherwise. We write $m$ for the number of units, $a$ and
-$b=m-a$ for the numbers of odd and even units, and $c$ and $e$ for the
-numbers of odd and even nonunits, so $a+b+c+e=k$. Since $\gcd(T)=1$, some
-entry is odd and some entry is prime to $3$ (possibly different entries),
-so
+$b=m-a$ for the numbers of odd and even units, and $c$ and $c'=k-m-c$ for
+the numbers of odd and even nonunits. Since $\gcd(T)=1$, some element is
+odd and some element is prime to $3$ (possibly different elements), so
+that
 \begin{equation}\label{eq:profile-constraints}
   m\ge 1,\qquad 0\le a\le m,\qquad 0\le c\le k-m,\qquad a+c\ge 1 .
 \end{equation}
-For $k=10,11$ the triple $(m,c,a)$ is called the \emph{count profile} of
-$T$. There are $265$ count profiles in degree ten and $341$ in degree
-eleven. In degrees twelve and thirteen only $m$ matters, and we write
-$d=k-m$ for the number of nonunits.
+For $k=10$ and $k=11$ the triple $(m,c,a)$ is called the \emph{count
+profile} of $T$. There are $265$ triples satisfying
+\eqref{eq:profile-constraints} when $k=10$ and $341$ when $k=11$. In
+degrees twelve and thirteen only $m$ matters, and we write $m'=k-m$ for the
+number of nonunits.
 
-All the arguments below are reductions to finite computations whose
-certificates are checked in exact rational (or integer) arithmetic. These
-computations are external to the Lean development.
+\paragraph{What is proved in the text and what is computed.}
+The arguments of this section are of three kinds, and we distinguish them
+throughout. Lemma~\ref{lem:energy-weak}, the first case of
+Proposition~\ref{prop:k12m12} and the reductions stated as lemmas
+(Lemmas~\ref{lem:energy-classes}, \ref{lem:translates}, \ref{lem:exhaust}
+and~\ref{lem:dual}) are proved completely in the text.
+Lemma~\ref{lem:energy-table} and Proposition~\ref{prop:deg1213} are proved
+in the text up to a finite computation which is stated exactly and is
+small. The remaining results (the second case of
+Proposition~\ref{prop:k12m12} and Theorems~\ref{thm:deg10}
+and~\ref{thm:deg11}) are reductions to larger finite computations with
+archived certificates; for these the text states what each computation
+verifies and how large it is, and the list of count profiles treated by each
+computation is given in Appendix~\ref{app:deg1013}. Every certificate is
+checked in exact integer or rational arithmetic. Passages which describe a
+computation, as opposed to proving a statement, are introduced by the word
+\emph{Computation}.
 
 % ---------------------------------------------------------------------
-\subsection{The energy and the improved energy table}\label{sec:energy}
+\subsection{The energy of a set}\label{sec:energy}
 
-For a finite set $U$ of positive integers define its \emph{energy}
+For a finite set $U$ of positive integers we define its \emph{energy} and
+its \emph{signed energy} by
 \[
-  D(U)=\sum_{\substack{\{x,y\}\subseteq U\\ \chi(ab)=1}}\frac1{ab},
+  D(U)=\sum_{\substack{\{x,y\}\subseteq U\\ \chi(\pi(x,y))=1}}\frac1{\pi(x,y)},
+  \qquad
+  D^{\pm}(U)=\sum_{\{x,y\}\subseteq U}\frac{\chi(\pi(x,y))}{\pi(x,y)},
 \]
-the sum over unordered pairs of distinct entries with reduced product $ab$
-satisfying $\chi(ab)=1$. Let $X=|U\cap S(t)|$. By the pair formula
-(Lemma~\ref{lem:pair}) the covariance of the hit indicators of $x,y$ is
-$2\chi(ab)/(9ab)$. Keeping only the positive terms and counting each
-unordered pair twice gives
+where the sums are over unordered pairs of distinct elements. Clearly
+$D^{\pm}(U)\le D(U)$. Let $X=|U\cap S(t)|$. By Lemma~\ref{lem:pair} the
+covariance of the indicators of the events $x\in S(t)$ and $y\in S(t)$ is
+$2\chi(\pi(x,y))/(9\pi(x,y))$, and each indicator has variance $2/9$. Hence
 \begin{equation}\label{eq:var}
-  \E X=\frac{|U|}3,\qquad \operatorname{Var}X\le\frac{2|U|+4D(U)}9 .
+  \E X=\frac{|U|}3,\qquad
+  \operatorname{Var}X=\frac{2|U|+4D^{\pm}(U)}9\le\frac{2|U|+4D(U)}9 .
 \end{equation}
+This is the inequality \eqref{eq:variance} of Section~\ref{sec:tail}.
+
+We say that two positive integers lie in the same \emph{class} if they
+have the same $3$-adic valuation $\nu$ and their quotients by $3^{\nu}$
+are congruent modulo $3$.
 
 \begin{lemma}[Structure of positive pairs]\label{lem:energy-classes}
-A pair $x,y$ contributes to $D(U)$ only if $x$ and $y$ have the same
-$3$-adic valuation $v$ and $x/3^v\equiv y/3^v\pmod 3$. For two entries in
-one such class with $x/y=a/b$ in lowest terms,
-$1/(ab)=\prod_{p}p^{-|v_p(x)-v_p(y)|}$, the product over primes $p\ne3$.
+Let $x\ne y$ be positive integers. Then $\chi(\pi(x,y))=1$ if and only if
+$x$ and $y$ lie in the same class. In that case
+\[
+  \frac1{\pi(x,y)}=\prod_{p\ne 3}p^{-|v_p(x)-v_p(y)|},
+\]
+where the product is over the primes $p\ne3$ and $v_p$ denotes the $p$-adic
+valuation.
 \end{lemma}
 
 \begin{proof}
-If the valuations differ then $3\mid ab$ and $\chi(ab)=0$. If they agree,
-write $x=3^vgu$, $y=3^vgw$ with $\gcd(u,w)=1$; then $ab=uw$ and since $g$ is
-invertible modulo $3$, $\chi(uw)=1$ if and only if $u\equiv w$, that is, if
-and only if $x/3^v\equiv y/3^v\pmod 3$. The product formula is immediate
-from $a b=\prod_p p^{|v_p(x)-v_p(y)|}$.
+Since $\pi(x,y)=\prod_p p^{|v_p(x)-v_p(y)|}$, the product formula holds
+whenever $v_3(x)=v_3(y)$. If $v_3(x)\ne v_3(y)$ then $3\mid\pi(x,y)$ and
+$\chi(\pi(x,y))=0$. Suppose that $v_3(x)=v_3(y)=\nu$, and write
+$x=3^{\nu}gx_1$ and $y=3^{\nu}gy_1$ with $\gcd(x_1,y_1)=1$ and $3\nmid
+gx_1y_1$. Then $\pi(x,y)=x_1y_1$, and $\chi(x_1y_1)=1$ if and only if
+$x_1\equiv y_1\pmod 3$. As $g$ is invertible modulo $3$, this holds if and
+only if $gx_1\equiv gy_1\pmod 3$.
+\end{proof}
+
+We give two upper bounds for the energy. The first is weaker, is proved
+entirely by hand, and is all that Section~\ref{sec:tail} requires. The
+second is sharper and computer-assisted; it is used in the rest of the
+present section.
+
+\begin{lemma}[A bound for the energy proved by hand]\label{lem:energy-weak}
+For every set $U$ of $s\ge1$ distinct positive integers,
+\[
+  D(U)\le\frac{3(s-1)}{10}+\frac{s(s-1)}{44}.
+\]
+In particular $D(U)\le\frac{442}{55}<8.04$ if $|U|=14$, and
+$D(U)\le\frac{987}{110}<8.98$ if $|U|=15$.
+\end{lemma}
+
+\begin{proof}
+Write $B(s)$ for the right-hand side, so that $B(1)=0$ and
+\begin{equation}\label{deg1013-eq:weak-add}
+  B(i+j)=B(i)+B(j)+\frac3{10}+\frac{ij}{22}\qquad(i,j\ge1).
+\end{equation}
+We argue by induction on $s$. The case $s=1$ is trivial. Let $s\ge2$ and
+suppose that the bound holds for all smaller sets.
+
+\emph{Case A: some prime $p\ge7$ has a valuation which is not constant on
+$U$.} Let $U_1$ consist of the elements of $U$ of least $p$-adic valuation
+and let $U_2=U\setminus U_1$; put $i=|U_1|\ge1$ and $j=|U_2|\ge1$. Then
+$D(U)=D(U_1)+D(U_2)+D_{12}$, where $D_{12}$ is the sum of $1/\pi(x,y)$ over
+the pairs $x\in U_1$, $y\in U_2$ with $\chi(\pi(x,y))=1$. For such a pair
+$v_p(y)>v_p(x)$, so $p$ divides $\pi(x,y)$, and
+$\pi(x,y)\equiv1\pmod 3$. Write $\pi(x,y)=p\,q$.
+
+If $p\equiv2\pmod 3$, then $q\equiv2\pmod3$, so $q\ge2$ and
+$\pi(x,y)\ge 2p\ge22$. Hence $D_{12}\le ij/22$.
+
+If $p\equiv1\pmod 3$, then $q\equiv1\pmod 3$, so $q=1$ or $q\ge4$. If $q=1$
+then $\pi(x,y)=p$ and, since $p$ divides the reduced denominator of $x/y$,
+we have $y=px$. For a given $x$ there is at most one such $y$, and for a
+given $y$ at most one such $x$. Hence at most $\min(i,j)$ pairs have $q=1$;
+each of them contributes $1/p\le1/7$, and every other pair contributes at
+most $1/(4p)\le1/28$. Writing $\ell=\min(i,j)$ we obtain
+\[
+  D_{12}\le\frac{\ell}{p}+\frac{ij-\ell}{4p}=\frac{3\ell+ij}{4p}
+  \le\frac{3\ell+ij}{28}.
+\]
+We claim that the right-hand side is at most $\frac3{10}+\frac{ij}{22}$.
+Indeed, since $\frac1{22}-\frac1{28}=\frac3{308}$ and $ij\ge\ell^2$, it
+suffices that $\frac{3\ell}{28}\le\frac3{10}+\frac{3\ell^2}{308}$, that is,
+$5\ell^2-55\ell+154\ge0$, and this quadratic has negative discriminant
+$55^2-4\cdot5\cdot154=-55$.
+
+In both subcases $D_{12}\le\frac3{10}+\frac{ij}{22}$, and the induction
+hypothesis and \eqref{deg1013-eq:weak-add} give $D(U)\le B(i)+B(j)+
+\frac3{10}+\frac{ij}{22}=B(s)$.
+
+\emph{Case B: every prime $p\ge7$ has constant valuation on $U$.} Then for
+every pair of elements of $U$ the reduced product is divisible by no prime
+other than $2$, $3$ and $5$. A pair with $\chi(\pi)=1$ therefore has
+$\pi=2^{e}5^{f}$ with $(e,f)\ne(0,0)$, and since $2\equiv5\equiv-1\pmod3$
+the condition $\pi\equiv1\pmod 3$ means that $e+f$ is even. Let $\Gamma$ be
+the set of rational numbers $\gamma\in(0,1)$ whose numerator and
+denominator in lowest terms have product of this form, and call that
+product the weight denominator of $\gamma$. For given $(e,f)$ the fractions
+in lowest terms with product $2^e5^f$ are $1/(2^e5^f)$ and $2^e/5^f$ and
+their inverses; exactly one of each inverse pair is less than $1$, and the
+two coincide up to inversion if and only if $e=0$ or $f=0$. Hence $\Gamma$
+contains two elements of weight denominator $2^e5^f$ if $e,f\ge1$ and one
+element otherwise. Listing the admissible values of $2^e5^f$ in increasing
+order, namely $4,10,16,25,40,64,100,\dots$, we find that the weights
+$1/\pi$ of the elements of $\Gamma$, in decreasing order and with
+multiplicity, begin
+\begin{equation}\label{deg1013-eq:weights}
+  \tfrac14,\ \tfrac1{10},\ \tfrac1{10},\ \tfrac1{16},\ \tfrac1{25},\
+  \tfrac1{40},\ \tfrac1{40},\ \tfrac1{64},\ \dots
+\end{equation}
+and that their total is
+\[
+  \sum_{e\ge1}\frac1{4^{e}}+\sum_{f\ge1}\frac1{25^{f}}
+  +2\sum_{\substack{e,f\ge1\\ e+f\ \mathrm{even}}}\frac1{2^{e}5^{f}}
+  =\frac13+\frac1{24}+2\Bigl(\frac23\cdot\frac5{24}+\frac13\cdot\frac1{24}\Bigr)
+  =\frac{49}{72}.
+\]
+Let $\varrho(n)$ be the sum of the first $n$ terms of
+\eqref{deg1013-eq:weights}. Thus
+\[
+  \varrho(1),\dots,\varrho(8)=\tfrac14,\ \tfrac7{20},\ \tfrac9{20},\
+  \tfrac{41}{80},\ \tfrac{221}{400},\ \tfrac{231}{400},\ \tfrac{241}{400},\
+  \tfrac{989}{1600},
+\]
+and $\varrho(n)<\frac{49}{72}$ for all $n$.
+
+Now list the elements of $U$ in increasing order, $y_1<\dots<y_s$. For a
+fixed $r$, the elements $y_q$ with $q<r$ and $\chi(\pi(y_q,y_r))=1$ give
+rise to distinct elements $y_q/y_r$ of $\Gamma$, and the pair contributes
+the weight of that element. As there are at most $r-1$ of them, their total
+contribution is at most $\varrho(r-1)$. Summing over $r$,
+\[
+  D(U)\le\sum_{n=1}^{s-1}\varrho(n),
+  \qquad\text{while}\qquad
+  B(s)=\sum_{n=1}^{s-1}\Bigl(\frac3{10}+\frac n{22}\Bigr).
+\]
+It remains to compare the partial sums. Put
+$\beta(n)=\frac3{10}+\frac n{22}$. For $n=1,\dots,7$ the partial sums
+$\sum_{r\le n}\varrho(r)$ are
+\[
+  0.25,\quad 0.6,\quad 1.05,\quad 1.5625,\quad 2.115,\quad 2.6925,\quad
+  3.295,
+\]
+and the partial sums $\sum_{r\le n}\beta(r)=B(n+1)$ are, rounded downwards
+to four places,
+\[
+  0.3454,\quad 0.7363,\quad 1.1727,\quad 1.6545,\quad 2.1818,\quad
+  2.7545,\quad 3.3727 .
+\]
+Thus $\sum_{r\le n}\varrho(r)\le B(n+1)$ for $n\le7$. For $n=8$ we have
+$\varrho(8)<0.6182<0.6636<\beta(8)$, and for $n\ge9$ we have
+$\varrho(n)<\frac{49}{72}<0.6806<0.7090<\beta(9)\le\beta(n)$. Hence the
+inequality between the partial sums persists for all $n$, and $D(U)\le
+B(s)$.
+
+Finally $B(14)=\frac{39}{10}+\frac{91}{22}=\frac{442}{55}$ and
+$B(15)=\frac{42}{10}+\frac{105}{22}=\frac{987}{110}$.
+\end{proof}
+
+\begin{remark}\label{deg1013-rem:weak}
+The proof of Lemma~\ref{lem:tail} uses the energy only through the
+inequalities $D(U)<\frac{97}{12}=8.0833\ldots$ for $|U|=14$ and
+$D(U)<\frac{831}{86}=9.6627\ldots$ for $|U|=15$, which are the exact forms
+of \eqref{eq:energy-needed}. Both follow from
+Lemma~\ref{lem:energy-weak}, so that Section~\ref{sec:tail} does not
+depend on any computation. With the values of
+Lemma~\ref{lem:energy-weak} the two expectations bounded in the proof of
+Lemma~\ref{lem:tail} are at most $\frac{27}{256}\bigl(\frac{3308}{495}+
+\frac{25}9\bigr)=\frac{126441}{126720}<0.9978$ in even degree and
+$\frac{2.15}{25}\bigl(\frac{1208}{165}+4\bigr)<0.9737$ in odd degree. The
+bound of Lemma~\ref{lem:energy-weak} is far from sharp: the set
+$\{22,55,88,154,220,352,385,616,880,1540,2464,3520,6160,24640\}$ has
+energy $5.95$, and Lemma~\ref{lem:energy-table} below shows that no set of
+fourteen integers has energy above $5.9500001$.
+\end{remark}
+
+For the sharper bound we need three estimates for the energy between two
+parts of a set. For $\epsilon\in\{0,1\}$ and $\ell\ge0$ let
+$c_\epsilon(\ell)$ be the sum of the $\ell$ largest terms of the family
+$\bigl(2^{-|n|}\bigr)$, where $n$ runs over the integers with
+$n\equiv\epsilon\pmod 2$; thus $c_0$ sums the first terms of
+$1,\frac14,\frac14,\frac1{16},\frac1{16},\dots$ and $c_1$ those of
+$\frac12,\frac12,\frac18,\frac18,\dots$\,. For $i,j\ge1$ put
+\[
+  \Gamma_\epsilon(i,j)=\sum_{r=0}^{\min(i,j)-1}c_\epsilon(i+j-1-2r).
+\]
+
+\begin{lemma}[Chain bound]\label{deg1013-lem:chain}
+Let $e_1<\dots<e_i$ and $f_1<\dots<f_j$ be integers such that consecutive
+terms of each sequence differ by at least $2$ and every difference
+$e_u-f_v$ is congruent to $\epsilon$ modulo $2$. Then
+\[
+  \sum_{u=1}^{i}\sum_{v=1}^{j}2^{-|e_u-f_v|}\le\Gamma_\epsilon(i,j),
+\]
+with equality when both sequences are arithmetic progressions of common
+difference $2$ whose midpoints differ by at most $1$.
+\end{lemma}
+
+\begin{proof}
+Arrange the numbers $\delta_{uv}=e_u-f_{j+1-v}$ in an $i\times j$ array.
+Moving one step to the right or one step downwards increases the entry by
+at least $2$. The first row followed by the last column is therefore a
+sequence of $i+j-1$ integers, each exceeding its predecessor by at least
+$2$ and all congruent to $\epsilon$ modulo $2$. They are distinct, so the
+sum of $2^{-|\delta|}$ over this sequence is at most $c_\epsilon(i+j-1)$.
+Deleting the first row and the last column leaves an array of the same
+kind with $i-1$ rows and $j-1$ columns, and we repeat the argument;
+after $\min(i,j)$ steps the array is exhausted. This proves the
+inequality. If $e_u=2u$ and $f_v=2v+\omega$, each of the sequences just
+described is an arithmetic progression of common difference $2$ centred at
+$i-j-\omega$. When $|i-j-\omega|\le1$ it consists of the integers of its
+parity nearest to zero, and its sum equals the corresponding value of
+$c_\epsilon$.
+\end{proof}
+
+\begin{lemma}[Gram bound]\label{deg1013-lem:gram}
+Let $p\ge5$ be a prime and let $U_1,U_2$ be disjoint subsets of one class
+such that every prime $q\ne3$ with a nonconstant valuation on $U_1\cup U_2$
+satisfies $q\le p$, the valuation $v_p$ is constant on $U_1$ and on $U_2$,
+and these two constants differ by $\epsilon\ge1$. Then
+\[
+  \sum_{x\in U_1}\sum_{y\in U_2}\frac1{\pi(x,y)}\le
+  p^{-\epsilon}\sqrt{\bigl(|U_1|+2D(U_1)\bigr)\bigl(|U_2|+2D(U_2)\bigr)} .
+\]
+\end{lemma}
+
+\begin{proof}
+For $0<\varrho<1$ the vectors
+$\phi_n=\sqrt{1-\varrho^2}\sum_{r\ge0}\varrho^{r}\mathbf e_{n+r}$
+$(n\in\mathbb Z)$ of $\ell^2(\mathbb Z)$, where $(\mathbf e_n)$ is the
+standard basis, satisfy $\langle\phi_n,\phi_{n'}\rangle=\varrho^{|n-n'|}$.
+Taking tensor products over the finitely many primes $q<p$, $q\ne3$, with
+$\varrho=1/q$, we obtain for each $x\in U_1\cup U_2$ a unit vector $\Phi_x$
+such that $\langle\Phi_x,\Phi_y\rangle=\prod_{q<p,\,q\ne3}
+q^{-|v_q(x)-v_q(y)|}$. By Lemma~\ref{lem:energy-classes} this inner product
+equals $1/\pi(x,y)$ if $x\ne y$ lie both in $U_1$ or both in $U_2$, and
+equals $p^{\epsilon}/\pi(x,y)$ if $x\in U_1$ and $y\in U_2$. Hence the left
+side is $p^{-\epsilon}\bigl\langle\sum_{x\in U_1}\Phi_x,\sum_{y\in
+U_2}\Phi_y\bigr\rangle$, and the squared norm of $\sum_{x\in U_r}\Phi_x$ is
+$|U_r|+2D(U_r)$. The Cauchy--Schwarz inequality completes the proof.
 \end{proof}
 
 \begin{lemma}[Improved energy table]\label{lem:energy-table}
-For $0\le s\le 15$ and every set $U$ of $s$ distinct positive integers,
-$D(U)\le A[s]$, where $10^7A[0..15]$ is
+For $0\le s\le 15$ and every set $U$ of $s$ distinct positive integers we
+have $D(U)\le A[s]$, where $10^7A[s]$ is given by the following table.
 \begin{center}
 \begin{tabular}{@{}rr@{\qquad}rr@{\qquad}rr@{\qquad}rr@{}}
 \toprule
@@ -83,371 +318,533 @@ $s$ & $10^7A[s]$ & $s$ & $10^7A[s]$ & $s$ & $10^7A[s]$ & $s$ & $10^7A[s]$\\
 \bottomrule
 \end{tabular}
 \end{center}
-All entries are rounded upward in units of $10^{-7}$.
 \end{lemma}
 
+The proof consists of a written reduction (Steps 1 and 3 below) and one
+finite computation (Step 2).
+
 \begin{proof}
-By Lemma~\ref{lem:energy-classes} only pairs inside one class (fixed
-$3$-adic valuation and fixed unit residue after removing it) contribute,
-and all pairs inside a class do contribute. Divide each class by its gcd.
-The bound for a class is obtained by induction over the primes $p\ne3$ in
-increasing order, as follows.
-
-\emph{Only the prime $2$.} Entries of a class that are powers of $2$ have
-the same residue modulo $3$, so their exponents have equal parity and
-distinct exponents differ by at least $2$. Hence the energy of $s$ such
-entries is at most $\sum_{j=1}^{s-1}(s-j)4^{-j}$.
-
-\emph{Adding a prime $p$.} Group the entries by their valuation at the
-largest prime $p$ allowed so far, and enumerate the ordered compositions
-of $s$ formed by the sizes of the nonempty layers (reversal preserves all
-bounds). Inside a layer use the bound already proved for smaller primes.
-For two layers of sizes $x,y$ separated by $d$ occupied-layer steps the
-actual exponent difference at $p$ is at least $d$. The cross term is
-bounded as follows.
-\begin{itemize}[leftmargin=*]
-\item $p=5$. Each layer is a list of powers of $2$ whose exponents have
-fixed parity. If the exponent difference at $5$ is $e\ge d$, it fixes the
-parity of every difference of $2$-exponents across the two layers. List
-the first layer's $2$-exponents increasingly and the second decreasingly;
-the differences on the resulting $x\times y$ rectangle increase by at
-least two along every right or down step. Peeling off the top row and then
-the last column, repeatedly, partitions the rectangle into chains of
-lengths $x+y-1,x+y-3,\dots$. Each chain sum is bounded using the
-differences of the required parity nearest to zero. These bounds are
-attained simultaneously by two progressions of step two whose centres are
-as close as the parity permits (for progressions the peeled chains run
-from one extreme difference to the other in steps of two and have the
-same centre). One takes the larger of the bounds at $e=d$ and $e=d+1$,
-since a further increase of $e$ by two decreases every contribution. This
-is the function \texttt{cross} in \texttt{configs.py}.
-\item $p\ge7$. The product kernel $\prod_{q<p}q^{-|v_q(x)-v_q(y)|}$ is
-positive semidefinite: in one coordinate $\rho^{|i-j|}$ is the Gram matrix
-of the unit vectors $\sqrt{1-\rho^2}\sum_{r\ge0}\rho^re_{i+r}$, and tensor
-products handle finitely many primes. The squared norms of the sums over
-the two layers are at most $x+2A[x]$ and $y+2A[y]$, so the cross term is at
-most
+For a prime $p\ne3$, call a finite set of positive integers
+\emph{$p$-smooth} if it is contained in one class and every prime with a
+nonconstant valuation on it is at most $p$. We define tables $A_p[s]$,
+$0\le s\le15$, for $p=2,5,7,11,\dots,31$, recursively. Put
 \[
-  p^{-d}\min\Bigl(xy,\ \sqrt{(x+2A[x])(y+2A[y])}\Bigr).
+  A_2[s]=\sum_{r=1}^{s-1}(s-r)\,4^{-r}.
 \]
-\item $p=7$, row bound. For a fixed vertex the directed reduced ratios to
-the other layer, after removing the powers of $7$, are distinct, supported
-on the primes $2,5$, with numerator and denominator congruent modulo $3$.
-Their reciprocal products are bounded, in decreasing order, by
-$1,\tfrac14,\tfrac14$ and then $\tfrac1{10}$ each. Sum the first
-$\max(x,y)$ of these, multiply by $\min(x,y)$ and divide by $7^d$.
-\end{itemize}
-The enumeration stops after $p=31$, because the computed table satisfies
-$A[i+j]\ge A[i]+A[j]+ij/32$ for all splits, so a split at a prime $p\ge37$
-(where each cross term is at most $1/p$) cannot exceed the table. The same
-superadditivity, valid for all splits of sizes up to $15$, combines the
-different classes. The enumeration is \texttt{configs.py}.
-\end{proof}
+Let $p\ge5$ and let $p^-$ be the largest prime less than $p$ other than
+$3$. Let $\varrho_7(n)$ be the sum of the first $n$ terms of the sequence
+$1,\frac14,\frac14,\frac1{10},\frac1{10},\frac1{10},\dots$\,. For
+$i,j,\delta\ge1$ define
+\begin{align*}
+  \beta_5(i,j,\delta)&=\max\bigl(5^{-\delta}\,\Gamma_{\delta\bmod2}(i,j),\
+     5^{-\delta-1}\,\Gamma_{(\delta+1)\bmod2}(i,j)\bigr),\\
+  \beta_p(i,j,\delta)&=p^{-\delta}\min\Bigl(ij,\
+     \sqrt{\bigl(i+2A_{p^-}[i]\bigr)\bigl(j+2A_{p^-}[j]\bigr)}\Bigr)
+     \qquad(p\ge11),\\
+  \beta_7(i,j,\delta)&=7^{-\delta}\min\Bigl(ij,\
+     \sqrt{\bigl(i+2A_{5}[i]\bigr)\bigl(j+2A_{5}[j]\bigr)},\
+     \min(i,j)\,\varrho_7(\max(i,j))\Bigr),
+\end{align*}
+and let
+\begin{equation}\label{deg1013-eq:recursion}
+  A_p[s]=\max_{(s_1,\dots,s_r)}\Bigl(\sum_{u=1}^{r}A_{p^-}[s_u]
+  +\sum_{1\le u<w\le r}\beta_p(s_u,s_w,w-u)\Bigr),
+\end{equation}
+where the maximum is over all compositions $(s_1,\dots,s_r)$ of $s$ into
+positive parts, including the composition with one part.
 
-\begin{remark}[Independent check]
-An independent program \texttt{energy.py} enumerates all cuts of ordered
-lists including reversals, bounds chains by their distance order
-statistics and generates directed ratios by products excluding the
-stripped prime. Its upper bounds are no larger than the entries of
-Lemma~\ref{lem:energy-table}; its termination tests succeed at $31$ for the
-unrestricted table, at $61$ for the odd table below and at $47$ for the
-parity-resolved table.
-\end{remark}
+\emph{Step 1. For each $p$, every $p$-smooth set $U$ with $|U|=s\le15$
+satisfies $D(U)\le A_p[s]$.} We use induction on $p$. Note first that by
+Lemma~\ref{lem:energy-classes} every pair of elements of a subset of one
+class contributes to the energy. Let $U=\{x_1,\dots,x_s\}$ be $2$-smooth.
+Then the quotients $x_u/x_w$ are powers of $2$ which are congruent to $1$
+modulo $3$, so the valuations $v_2(x_u)$ are distinct and of the same
+parity. Ordering them increasingly, two elements whose positions differ by
+$r$ have valuations differing by at least $2r$, whence $D(U)\le A_2[s]$.
+
+Let $p\ge5$ and let $U$ be $p$-smooth. Partition $U$ into \emph{layers}
+according to the value of $v_p$, and let $U_1,\dots,U_r$ be the nonempty
+layers in increasing order of $v_p$, with sizes $s_1,\dots,s_r$. Each layer
+is $p^-$-smooth, so $D(U_u)\le A_{p^-}[s_u]$ by the induction hypothesis.
+For $u<w$ the valuations of $U_u$ and $U_w$ differ by some $\epsilon\ge
+w-u$. It suffices to prove that the energy $D_{uw}$ between $U_u$ and
+$U_w$ is at most $\beta_p(s_u,s_w,w-u)$; summing over the layers and the
+pairs of layers then gives one of the terms of
+\eqref{deg1013-eq:recursion}.
+
+For $p=5$, each layer consists of numbers whose quotients are powers of
+$2$ congruent to $1$ modulo $3$, so the $2$-adic valuations in a layer are
+distinct and of one parity. For $x\in U_u$ and $y\in U_w$ we have
+$\pi(x,y)=5^{\epsilon}2^{|v_2(x)-v_2(y)|}\equiv1\pmod 3$, so
+$v_2(x)-v_2(y)\equiv\epsilon\pmod2$. Lemma~\ref{deg1013-lem:chain} gives
+$D_{uw}\le5^{-\epsilon}\Gamma_{\epsilon\bmod2}(s_u,s_w)$. As $\Gamma$
+depends on $\epsilon$ only through its parity, the right-hand side is
+largest, among all $\epsilon\ge w-u$, at $\epsilon=w-u$ or
+$\epsilon=w-u+1$. Hence $D_{uw}\le\beta_5(s_u,s_w,w-u)$.
+
+For $p\ge7$, the bound $D_{uw}\le p^{-\epsilon}s_us_w$ is trivial, and
+Lemma~\ref{deg1013-lem:gram} together with the induction hypothesis gives
+the bound with the square root. Both decrease with $\epsilon$. For $p=7$
+there is a third bound. Fix $x\in U_u$. For $y\in U_w$ the number
+$\gamma=7^{-\epsilon}y/x$ is a rational number whose numerator and
+denominator involve only the primes $2$ and $5$, distinct elements $y$
+give distinct $\gamma$, and $1/\pi(x,y)=7^{-\epsilon}/\pi_\gamma$, where
+$\pi_\gamma$ is the product of the numerator and denominator of $\gamma$.
+Since $7\equiv1\pmod3$ we have $\pi_\gamma\equiv1\pmod3$, so
+$\pi_\gamma\in\{1,4,10,16,\dots\}$; the value $1$ is taken only by
+$\gamma=1$ and the value $4$ only by $\gamma=4$ and $\gamma=\frac14$.
+Therefore the sum of $1/\pi(x,y)$ over $y\in U_w$ is at most
+$7^{-\epsilon}\varrho_7(s_w)$. Summing over $x$, and using the symmetric
+argument with the roles of the layers exchanged, we obtain $D_{uw}\le
+7^{-\epsilon}\min(s_u,s_w)\,\varrho_7(\max(s_u,s_w))$. This completes
+Step~1.
+
+\emph{Step 2 (Computation).} The recursion \eqref{deg1013-eq:recursion}
+is evaluated for the nine primes $p=5,7,11,13,17,19,23,29,31$ and for
+$s\le15$. For each prime this is a maximisation over the $2^{s-1}$
+compositions of each $s\le15$, that is, over fewer than $2^{15}$
+compositions in all; the bound $\beta_p$ is symmetric in its first two
+arguments, so a composition and its reversal give the same value. The
+program \texttt{configs.py} carries this out in integer arithmetic in
+units of $10^{-7}$, rounding every term upwards and computing
+$\Gamma_\epsilon(i,j)$ as the double sum of
+Lemma~\ref{deg1013-lem:chain} for two progressions; its output is thus an
+upper bound for the numbers $A_p[s]$. The output for $p=31$ is the table
+in the statement, which we denote by $A[s]$ (the table does not change
+after $p=7$). The program also verifies that this table satisfies
+\begin{equation}\label{deg1013-eq:super}
+  A[i]+A[j]+\frac{ij}{32}\le A[i+j]\qquad(i,j\ge1,\ i+j\le15).
+\end{equation}
+
+\emph{Step 3. Conclusion.} We first show by induction on $s$ that
+$D(U)\le A[s]$ for every subset $U$ of one class with $|U|=s\le15$. If
+$U$ is $31$-smooth this is Steps~1 and~2. Otherwise some prime $q\ge37$
+has a nonconstant valuation on $U$. Let $U_1$ consist of the elements of
+least $q$-adic valuation and $U_2=U\setminus U_1$, with sizes $i,j\ge1$.
+For $x\in U_1$ and $y\in U_2$ the prime $q$ divides $\pi(x,y)$, so
+$\pi(x,y)\ge37>32$. By the induction hypothesis and
+\eqref{deg1013-eq:super}, $D(U)\le A[i]+A[j]+ij/32\le A[s]$.
+
+Finally let $U$ be arbitrary with $|U|=s\le15$. By
+Lemma~\ref{lem:energy-classes}, $D(U)$ is the sum of the energies of the
+intersections of $U$ with the classes, and \eqref{deg1013-eq:super} shows
+in particular that $A[i]+A[j]\le A[i+j]$. Hence $D(U)\le A[s]$.
+\end{proof}
 
 For $0\le s\le15$ put
 \[
   V(s)=\frac{2s+4A[s]}9 .
 \]
-By \eqref{eq:var}, $V(s)$ bounds the variance of the number of hits of any
-$s$-set. If $k\ge s$, then $X/k$ is the average over all $s$-subsets of the
-hit fraction, so by convexity of the square of a centred average,
-$\operatorname{Var}(sX/k)\le V(s)$. This is the form used for the tail
-$k\ge14$ in Section~\ref{sec:tail}.
+By \eqref{eq:var}, $V(s)$ bounds the variance of $|U\cap S(t)|$ for every
+set $U$ of size $s$.
 
-\paragraph{Odd lists.} For sets of odd integers the same method
-(\texttt{confodd.py}) gives the sharper bounds $D(U)\le A_{\mathrm{odd}}[s]$
-with $10^7A_{\mathrm{odd}}[0..10]$ equal to
+\paragraph{Sets of odd integers (Computation)} For sets of odd integers
+the same method gives sharper bounds $D(U)\le A_{\mathrm{odd}}[s]$ for
+$s\le10$, where $10^7A_{\mathrm{odd}}[0],\dots,10^7A_{\mathrm{odd}}[10]$
+are
 \[
 \begin{gathered}
 0,\ 0,\ 1428572,\ 3061226,\ 4723035,\ 6467824,\\
 8901103,\ 10928816,\ 13249614,\ 15397790,\ 17607097 .
 \end{gathered}
 \]
-Here the first prime is $5$ and the ratios at that step are powers of $25$.
-At $7$ the chains use $5$-exponent distances $0,2,2,4,4,\dots$ with the
-factor $7^{-d}$. For later primes $p$ the Gram bound is combined with a
-row bound: at $p$-exponent gap $h$ the reduced pairs consist of odd entries
-with product $\equiv p^h\pmod 3$, the directed pairs from a fixed entry are
-distinct, and one sums the smallest $\max(x,y)$ products (both orders,
-listed through $201$, which suffices since the first ten products of
-either sign are below $201$) together with $p^{-h}$, times $\min(x,y)$.
-The better of this and the Gram bound is taken at $h=d,d+1$, then the worse
-of the two gaps. Termination is at $p=61$.
-
-A second variant keeps track of the number of odd entries (for prime $2$
-alone, the power-of-four bound for zero or one odd entry; at $5$, at most
-one odd entry per layer, and $w$ odd-containing layers in an interval of
-$d$ occupied steps force a gap at least $\max(2(w-1),d)$, rounded up to
-even when both ends are odd; later primes use the row bound listed through
-$150$ and the Gram bound with each layer's odd count). It enumerates every
-distribution of the odd entries over the layers and is used, under the
-minimum of all applicable bounds, for lists with prescribed odd counts.
+The recursion is as in the proof of Lemma~\ref{lem:energy-table}, with
+the following changes. The first prime is $5$: in a set of odd integers
+in one class on which only $v_5$ varies, the quotients are powers of $25$,
+so that the initial table is $\sum_{r=1}^{s-1}(s-r)25^{-r}$. At $p=7$ the
+bound between two layers is the chain bound of
+Lemma~\ref{deg1013-lem:chain} with $5$ in place of $2$; since
+$7\equiv1\pmod3$ the differences of $5$-adic valuations are even, and
+each chain is bounded by the terms $1,\frac1{25},\frac1{25},
+\frac1{625},\dots$, multiplied by $7^{-\delta}$. For a prime $p\ge11$ and
+valuation difference $\epsilon$, the bound is the smaller of the Gram
+bound and a row bound, namely $\min(i,j)$ times $p^{-\epsilon}$ times
+the sum of the $\max(i,j)$ largest values of $1/\pi_\gamma$ over the
+rationals $\gamma$ with odd numerator and denominator and
+$\pi_\gamma\equiv p^{\epsilon}\pmod 3$; one takes the larger of the values
+at $\epsilon=\delta$ and $\epsilon=\delta+1$. The program
+\texttt{confodd.py} evaluates this recursion for $s\le10$ (at most $2^{9}$
+compositions for each $s$ and each prime) and verifies the analogue of
+\eqref{deg1013-eq:super}, with $ij/(p+1)$ in place of $ij/32$, at $p=61$.
+A second table, used only inside the profile test of
+Section~\ref{sec:deg10}, bounds the energy of a set of $s\le10$ integers
+with a prescribed number of odd elements; it is computed in the same way,
+enumerating in addition the distribution of the odd elements over the
+layers. We do not reproduce it here.
 
 % ---------------------------------------------------------------------
 \subsection{Degrees twelve and thirteen}\label{sec:deg1213}
 
 \begin{lemma}[Three translates]\label{lem:translates}
-Let $U$ consist of $m$ units and $d$ nonunits. For $j=0,1,2$ let $u_j$ be
-the number of units hit at phase $t+j/3$ and $z$ the number of nonunits
-hit at $t$. Then $u_0+u_1+u_2=m$, the number of nonunits hit at $t+j/3$ is
-$z$ for every $j$, and for uniform $t$
+Let $U$ consist of $m$ units and $m'$ nonunits, with $m+m'\le15$. For
+$j\in\{0,1,2\}$ let $X^{\mathrm u}_j$ be the number of units of $U$ in
+$S(t+j/3)$, and let $X^{\mathrm n}$ be the number of nonunits of $U$ in
+$S(t)$. Then $X^{\mathrm u}_0+X^{\mathrm u}_1+X^{\mathrm u}_2=m$, the
+number of nonunits of $U$ in $S(t+j/3)$ equals $X^{\mathrm n}$ for every
+$j$, and for $t$ uniform in $[0,1)$
 \[
-  \E z=\frac d3,\qquad \operatorname{Var}z\le V(d),\qquad
-  \E\frac13\sum_{j}\Bigl(u_j-\frac m3\Bigr)^2\le V(m).
+  \E X^{\mathrm n}=\frac{m'}3,\qquad
+  \operatorname{Var}X^{\mathrm n}\le V(m'),\qquad
+  \E\,\frac13\sum_{j=0}^{2}\Bigl(X^{\mathrm u}_j-\frac m3\Bigr)^2\le V(m).
 \]
 \end{lemma}
 
 \begin{proof}
-For a unit $x$ the three numbers $\{x(t+j/3)\}$ are $\{xt\}$ shifted by the
-three distinct multiples of $1/3$, so exactly one lies in $[1/3,2/3)$. For a
-nonunit the shift is an integer. The mean and variance of $z$ follow from
-\eqref{eq:var} and Lemma~\ref{lem:energy-table}. The last quantity is the
-average over the three translates of the squared deviation of the unit hit
-count; since each translate of a uniform phase is uniform, its expectation
-is the variance of the unit hit count, at most $V(m)$. No independence is
-used.
+For a unit $x$ the three numbers $\{x(t+j/3)\}$, $j=0,1,2$, are the
+translates of $\{xt\}$ by the three multiples of $1/3$ modulo $1$, so
+exactly one of them lies in $[1/3,2/3)$. For a nonunit $x$ the number
+$xj/3$ is an integer, so $\{x(t+j/3)\}=\{xt\}$. The mean and variance of
+$X^{\mathrm n}$ are given by \eqref{eq:var} and
+Lemma~\ref{lem:energy-table}. Since $t+j/3$ is uniform for each $j$, each
+$X^{\mathrm u}_j$ has the law of $X^{\mathrm u}_0$, which has mean $m/3$
+and variance at most $V(m)$; hence the expectation of each of the three
+squares is at most $V(m)$. No independence is used.
 \end{proof}
 
-For even $k$ put $g(0)=-3$, $g(1)=3$ and $g(j)=0$ for $j\ge2$. For odd $k$
-put $g(0)=3$, $g(1)=-3$, $g(2)=2.15$, $g(3)=1$ and $g(j)=0$ for $j\ge4$. Then
-$\sigma h(W)\le g(|W|)$ for every finite set $W$: for even $k$ because pair and triple scores are nonnegative, for odd $k$
-because $2.15$ and $1$ are the largest pair and triple scores.
+For even $k$ define $\omega(0)=-3$, $\omega(1)=3$ and $\omega(j)=0$ for
+$j\ge2$. For odd $k$ define $\omega(0)=3$, $\omega(1)=-3$,
+$\omega(2)=2.15$, $\omega(3)=1$ and $\omega(j)=0$ for $j\ge4$. Then
+$\sigma h(W)\le\omega(|W|)$ for every finite set $W$ of positive integers:
+for even $k$ because $h$ is nonnegative on pairs and triples, and for odd
+$k$ because $2.15$ and $1$ are the largest values of $h$ on pairs and on
+triples.
 
 \begin{proposition}\label{prop:deg1213}
 If $k\in\{12,13\}$ and $(k,m)\ne(12,12)$, then $L(T)\ge0$.
 \end{proposition}
 
 \begin{proof}
-Averaging over the three translates, which preserves the uniform law,
+Let $X^{\mathrm u}_j$ and $X^{\mathrm n}$ be as in
+Lemma~\ref{lem:translates} with $U=T$. Averaging over the three
+translates, which preserves the uniform law of $t$, we have
 \[
-\sigma\E h(T\cap S)\le \E\,\frac13\sum_{j=0}^2 g(u_j+z).
+\sigma\,\E\, h(T\cap S(t))\le
+\E\,\frac13\sum_{j=0}^2\omega\bigl(X^{\mathrm u}_j+X^{\mathrm n}\bigr).
 \]
-The file \texttt{dual215} contains, for each $(k,m)$, a row of integers
-$(k,m,\alpha,\beta,\gamma,\varphi)$; dividing the last four by $10^6$ gives
-rationals with $\gamma,\varphi\ge0$ such that
-\begin{align}
-  \frac13\sum_j g(u_j+z)&\le \alpha+\beta z+\gamma\cdot\frac13\sum_j
-  \Bigl(u_j-\frac m3\Bigr)^2+\varphi\Bigl(z-\frac d3\Bigr)^2,
-  \label{eq:dual-pointwise}\\
-  \alpha+\beta\frac d3+\gamma V(m)+\varphi V(d)&<1 .\label{eq:dual-mean}
-\end{align}
-The program \texttt{verify215.py} checks \eqref{eq:dual-pointwise} at every
-partition of $m$ into three nonnegative parts (the inequality is symmetric
-in the $u_j$) and every integer $z\in[0,d]$, and checks
-\eqref{eq:dual-mean} in rational arithmetic. Taking expectations in
-\eqref{eq:dual-pointwise} and applying Lemma~\ref{lem:translates} and
-\eqref{eq:dual-mean} gives the claim. The certificate also contains
-redundant rows for $k=15$. The only row excluded is $k=m=12$.
+Suppose that $\alpha,\beta,\gamma,\varphi$ are rational numbers with
+$\gamma,\varphi\ge0$ such that
+\begin{equation}\label{eq:dual-pointwise}
+  \frac13\sum_{j=0}^{2}\omega(n_j+n')\le \alpha+\beta n'
+  +\frac{\gamma}3\sum_{j=0}^{2}\Bigl(n_j-\frac m3\Bigr)^2
+  +\varphi\Bigl(n'-\frac{m'}3\Bigr)^2
+\end{equation}
+for all integers $n_0,n_1,n_2\ge0$ with sum $m$ and all integers $n'$ with
+$0\le n'\le m'$, and such that
+\begin{equation}\label{eq:dual-mean}
+  \alpha+\beta\,\frac{m'}3+\gamma V(m)+\varphi V(m')<1 .
+\end{equation}
+Substituting $n_j=X^{\mathrm u}_j$ and $n'=X^{\mathrm n}$ in
+\eqref{eq:dual-pointwise}, taking expectations and applying
+Lemma~\ref{lem:translates} and \eqref{eq:dual-mean}, we obtain
+$\sigma\,\E\,h(T\cap S(t))<1$.
+
+\emph{Computation.} The file \texttt{dual215} contains, for each pair
+$(k,m)$ with $k\in\{12,13\}$, $1\le m\le k$ and $(k,m)\ne(12,12)$, one row
+of six integers $(k,m,10^6\alpha,10^6\beta,10^6\gamma,10^6\varphi)$. The
+program \texttt{verify215.py} checks $\gamma,\varphi\ge0$ and
+\eqref{eq:dual-pointwise}, the latter for every partition of $m$ into
+three nonnegative parts (both sides are symmetric in the $n_j$) and every
+$n'$, and checks \eqref{eq:dual-mean}, all in rational arithmetic. The
+file also contains rows for $k=15$, which are not needed. In all there are
+$39$ rows and $1828$ instances of \eqref{eq:dual-pointwise}, and the
+largest value of the left side of \eqref{eq:dual-mean} is
+$1481723899/1500000000<0.98782$.
 \end{proof}
 
-\begin{remark}[Audit]
-An independent check of every ordering of each partition confirmed all
-$7942$ pointwise inequalities over the $39$ rows of \texttt{dual215}
-($11$ rows for $k=12$, $13$ for $k=13$, $15$ for $k=15$), nonnegativity of
-the second-moment coefficients, and a largest expectation bound of
-$1481723899/1500000000<0.98782$.
-\end{remark}
-
-\subsubsection*{The exceptional row $k=m=12$}
+\subsubsection*{The exceptional case $k=m=12$}
 
 \begin{proposition}\label{prop:k12m12}
-If $|T|=12$ and every entry of $T$ is prime to $3$, then $L(T)\ge0$.
+If $|T|=12$ and every element of $T$ is prime to $3$, then $L(T)\ge0$.
 \end{proposition}
 
-The proof splits on $D=D(T)$.
+\begin{proof}
+We distinguish two cases according to the energy of $T$. The first is
+proved here; the second is a reduction to a finite computation.
 
-\emph{Case $D\le 9/2$.} Then $\operatorname{Var}X\le(24+18)/9=14/3$, so
-$\E\sum_j(u_j-4)^2\le 14$. For a triple of nonnegative integers summing to
-$12$, the number of parts equal to $1$ is at most $\sum_j(u_j-4)^2/14$:
-with one singleton the smallest value of the sum is $14$, at $(1,5,6)$, and
-with two it is $54$, at $(1,1,10)$. Hence the expected number of singleton
-bins is at most one. Since $-h$ is positive only at one hit, where it is
-$3$, $-\E h\le \E\frac13\cdot3\cdot\#\{j:u_j=1\}\le1$.
-
-\emph{Case $D>9/2$.} The remaining argument reduces this case to $72$
-explicit primitive sets.
-\begin{enumerate}[label=(\roman*),leftmargin=*]
-\item \emph{One residue class.} Since $A[i]+A[12-i]\le 4.1710358$ for
-$1\le i\le 11$ and the cross terms between the two unit residue classes are
-nonpositive, all twelve entries lie in one residue class.
-\item \emph{Primes at most $31$.} If a prime $p\ge37$ divides some but not
-all entries, splitting by the valuation at $p$ into sizes $i,12-i$ gives
-$D\le A[i]+A[12-i]+i(12-i)/37<4.5$ for each $i$. (The maximum over $i$ is $4.4683\ldots$, attained at $i=1$ and $i=11$; the weaker constant $1/35$ used in the audit also gives a maximum below $4.5$.)
-\item \emph{Primes $11$ to $31$.} For each $p\le31$, \texttt{configs.py}
-prints every composition with at least two layers whose upper bound
-exceeds $4.5$, up to reversal. At $p=11,13$ only the layer sizes $1,11$
-remain, and there are no survivors for larger primes. For a gap of at least
-two the cross term is at most $11/p^2$. For gap one, the eleven directed
-products from the singleton, after stripping $p$, are bounded below at
-$p=11$ by $2,2,5,5,8,8,11,11,14,14,14$ and at $p=13$ by
-$1,4,4,7,7,10,10,10,10,13,13$ (listing coprime pairs of the required
-residue ratio). Their reciprocal sums divided by $p$ are $3151/16940$ and
-$2129/11830$, both below $0.19$, which excludes the split.
-\item \emph{Shape at $7$.} Hence the entries involve only $2,5,7$, with at
-most two layers at $7$, of sizes $a',12-a'$ with $a'\in\{3,4,5,6\}$ and
-gap exactly one at $7$ (larger gaps are excluded by the same cross bound
-with the factor $1/49$, or the trivial product divided by $49$). The case
-without $7$ is represented by $a'=0$. For the energy enumeration the smaller
-layer may be put first; for the hit calculation both assignments of the
-factor $7$ are considered.
-\item \emph{Consecutive $5$-levels} (\texttt{units12.py}, units of
-$10^{-7}$). Within each $7$-layer group the entries by $5$-valuation. The
-chain bound above gives \texttt{core} for consecutive occupied levels. A
-gap larger than one at $5$ costs at least the loss from increasing that gap
-from one to two, since the chain bound decreases with the gap (the parity
-change alters nearest distances by at most one while the factor from $5$
-decreases fivefold). The function \texttt{checkgap} combines the largest
-bound with such a gap in one layer with the largest unrestricted bound in
-the other, using Cauchy--Schwarz across layers; all five such bounds are
-below $4.5$. So both lists occupy consecutive $5$-levels. Enumerating
-their relative offset (lists separated by more than one step are dominated
-by adjacent ones) and using the row bound $2.6/7$ per vertex of the smaller
-layer, a relaxation of the $p=7$ row bound, leaves sixteen ordered shapes,
-all with offset zero.
-\item \emph{Gaps at $2$.} In each column of fixed $5$- and $7$-exponents
-the $2$-exponents have fixed parity and increase by at least two. The
-largest surplus of a shape bound over $4.5$ is less than $0.258$ (audit:
-at most $0.2571448$). Two gaps of at least four lose at least
-$2(\tfrac14-\tfrac1{16})$; a gap of at least six loses at least
-$\tfrac14-\tfrac1{64}$, and in a column of size at least three another
-$\tfrac1{16}-\tfrac1{256}$; and the only shape with surplus at least
-$\tfrac14-\tfrac1{64}$ has all columns of size three. So it suffices to
-allow at most one gap of four in each column and all other gaps two.
-\item \emph{Bounded span.} Join two entries if their reduced product is at
-most $34$. The graph is connected, since
-$A[i]+A[12-i]+i(12-i)/35<4.5$ for every split. Each edge changes the
-exponent of $2$ by at most five, so the total span of $2$-exponents is at
-most $55$. Fixing the first column's initial exponent at zero, the others
-are enumerated within this span with parity determined by the
-$5$-exponents; the smallest exponent is subtracted at the end. As each
-column is placed, the difference between each chain bound and the actual
-(upward rounded) sum is subtracted for the newly determined pairs; the
-chain argument survives rounding since the terms decrease monotonically,
-and pruning at residual bound $\le4.5$ is safe.
-\item \emph{Final check.} The surviving primitive sets are written to
-\texttt{unitsets}. With both assignments of the factor $7$ there are $72$
-sets, with largest entry $6400$. The independent integer sweep
-\texttt{twelve215.py} evaluates the actual multiplier on each and finds
+\emph{Case $D(T)\le 9/2$.} Let $X^{\mathrm u}_j$ be as in
+Lemma~\ref{lem:translates}. By \eqref{eq:var} the number of elements of
+$T$ in $S(t)$ has variance at most $(24+18)/9=14/3$, so
+$\E\sum_j(X^{\mathrm u}_j-4)^2\le 14$. For nonnegative integers
+$n_0,n_1,n_2$ with sum $12$, the number of indices $j$ with $n_j=1$ is at
+most $\frac1{14}\sum_j(n_j-4)^2$: if exactly one $n_j$ equals $1$ the sum of
+squares is at least $14$, with equality at $(1,5,6)$, and if two of them
+equal $1$ it is $54$. Hence the expected number of indices $j$ with
+$X^{\mathrm u}_j=1$ is at most $1$. Since $-h$ is positive only on
+singletons, where it equals $3$, we obtain
 \[
-  \min L=\frac{1075931}{1120000}\approx0.9607>0 .
+  -\E\,h(T\cap S(t))\le\E\,\frac13\cdot3\cdot
+  \#\{j:X^{\mathrm u}_j=1\}\le1 .
+\]
+
+\emph{Case $D(T)>9/2$.} We show that $T$ is one of $72$ explicit sets, on
+which $L$ is then evaluated exactly. Steps (i) to (iv) are short deductions
+from Lemma~\ref{lem:energy-table} and from the output of
+\texttt{configs.py}; steps (v) to (viii) describe the computation
+performed by \texttt{units12.py} and \texttt{twelve215.py}, with the
+reasons for which its prunings are valid.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{One class.} Since $A[i]+A[12-i]\le 4.1710358$ for
+$1\le i\le 11$, and pairs of units in different classes do not contribute
+to $D(T)$, all twelve elements lie in one class.
+\item \emph{Primes at most $31$.} If a prime $p\ge37$ had a nonconstant
+valuation on $T$, then splitting $T$ as in Step~3 of the proof of
+Lemma~\ref{lem:energy-table} into parts of sizes $i$ and $12-i$ would give
+$D(T)\le A[i]+A[12-i]+i(12-i)/37\le4.4684$, the maximum being attained at
+$i=1$ and $i=11$.
+\item \emph{Primes $11$ to $31$.} For each prime $p\le31$ the program
+\texttt{configs.py} lists every composition of $12$ with at least two
+parts for which the expression maximised in
+\eqref{deg1013-eq:recursion} exceeds $4.5$. For $p=11$ and $p=13$ only the
+compositions $(1,11)$ and $(11,1)$ are listed, and for $17\le p\le31$
+none. Consider the case of one element $x$ in one layer and eleven in the
+other, with $p$-adic valuations differing by $\epsilon$. If $\epsilon\ge2$
+the energy between the layers is at most $11/p^2$. If $\epsilon=1$, the
+eleven values of $p\,/\pi(x,y)$ are reciprocals of reduced products, prime
+to $p$, of distinct rationals; these products are congruent to $p$ modulo
+$3$, and listing the rationals with the smallest products shows that they
+are at least $2,2,5,5,8,8,11,11,14,14,14$ for $p=11$ and at least
+$1,4,4,7,7,10,10,10,10,13,13$ for $p=13$. The energy between the layers is
+therefore at most $3151/16940$, respectively $2129/11830$, and both are
+below $0.19$. In every case $D(T)\le A[1]+A[11]+0.19<4.5$. Hence no prime
+$p\ge11$ has a nonconstant valuation on $T$.
+\item \emph{Shape at $7$.} The same list for $p=7$ contains only the
+compositions $(\ell,12-\ell)$ with $\ell\in\{3,4,5,6\}$ and their
+reversals. Thus $T$ involves only the primes $2,5,7$ and has at most two
+layers at $7$; if there are two, their sizes are $\ell$ and $12-\ell$ with
+$\ell\in\{3,4,5,6\}$ and their $7$-adic valuations differ by exactly one
+(for a larger difference the bounds $\beta_7$ carry an additional factor
+$1/7$ and fall below $4.5$). The case of a single layer is denoted by
+$\ell=0$. For the energy the smaller layer may be taken to have the
+smaller valuation; in the final evaluation both assignments are
+considered.
+\item \emph{Consecutive $5$-levels.} Within each $7$-layer, group the
+elements by $5$-adic valuation into \emph{columns}. The energy of a layer
+with consecutive occupied $5$-levels is bounded by the chain bound of
+Lemma~\ref{deg1013-lem:chain}. If some $5$-level between two occupied
+levels of a layer is empty, the chain bounds across the gap may be
+replaced by their values with the valuation difference increased by one,
+which are smaller: the change of parity alters the nearest admissible
+differences of $2$-adic valuations by at most one, while the factor from
+$5$ decreases fivefold. Combining, for each $\ell$, the largest bound for
+a layer with such a gap with the largest bound for the other layer by
+means of Lemma~\ref{deg1013-lem:gram}, the program finds that all the
+resulting bounds are below $4.5$. So both layers occupy consecutive
+$5$-levels. The program then enumerates the compositions of the two layers
+into columns and the relative offset of their $5$-levels, bounding the
+energy between the layers by the chain bound and, in a preliminary test,
+by $\frac{2.6}{7}$ per element of the smaller layer (a relaxation of the
+row bound of $\beta_7$). Sixteen configurations have a bound above $4.5$,
+all with offset zero.
+\item \emph{Gaps at $2$.} In each column the $2$-adic valuations have a
+fixed parity and increase by steps of at least two. The largest excess
+over $4.5$ of the bounds of the sixteen configurations is less than
+$0.258$. Two steps of at least four lose at least
+$2(\tfrac14-\tfrac1{16})$; a step of at least six loses at least
+$\tfrac14-\tfrac1{64}$, and in a column of size at least three a further
+$\tfrac1{16}-\tfrac1{256}$; and the only configuration with excess at
+least $\tfrac14-\tfrac1{64}$ has all its columns of size three. So in each
+column at most one step equals four and all the others equal two.
+\item \emph{Bounded span.} Join two elements of $T$ if their reduced
+product is at most $34$. The resulting graph is connected, since otherwise
+$D(T)\le A[i]+A[12-i]+i(12-i)/35<4.5$ for some $i$. Along an edge the
+$2$-adic valuation changes by at most five, so the $2$-adic valuations of
+$T$ span an interval of length at most $55$. The program enumerates the
+positions of the columns within this span, with parities determined by
+the $5$-adic valuations, and subtracts from the bound of the
+configuration, as each column is placed, the difference between each chain
+bound and the actual sum for the pairs thereby determined; a branch is
+abandoned when the remaining bound is at most $4.5$.
+\item \emph{Final evaluation.} After division by the greatest common
+divisor, and with both assignments of the factor $7$ in (iv), the program
+\texttt{units12.py} produces $72$ sets, the largest element of any of them
+being $6400$. The program \texttt{twelve215.py} computes $L$ exactly for
+each of them, by summation over the intervals on which $T\cap S(t)$ is
+constant, and finds
+\[
+  \min L=\frac{1075931}{1120000}>0.96 .
 \]
 \end{enumerate}
-An independent reconstruction (\texttt{twelve.py}) of steps (v)--(viii)
-produced the same $72$ lists, each with exact energy above $9/2$, and an
-independent integration (\texttt{direct.cpp}) gave the same minimum.
-This proves Proposition~\ref{prop:k12m12}, and with
-Proposition~\ref{prop:deg1213} all of degrees twelve and thirteen.
+This completes the proof.
+\end{proof}
+
+Propositions~\ref{prop:deg1213} and~\ref{prop:k12m12} together establish
+\eqref{eq:goal} in degrees twelve and thirteen.
 
 % ---------------------------------------------------------------------
 \subsection{Phase systems for degrees ten and eleven}\label{sec:phases}
 
-Degrees ten and eleven are treated by finite linear-programming
-certificates on joint laws of hit counts at several related phases. We set
-up the common framework.
+Degrees ten and eleven are treated by linear-programming certificates on
+the joint laws of the numbers of elements of $T$ in $S(\theta)$ for several
+related phases $\theta$. In this subsection we set up the common framework
+and prove the two lemmas on which every certificate rests.
 
-\paragraph{Three phases.} For a phase $\theta$ and $j\in\{0,1,2\}$ call
-$\theta+j/3$ the $j$-th \emph{column}. A unit hits in exactly one column
-(Lemma~\ref{lem:translates}); its \emph{label} at $\theta$ is that column.
-We use the three phases $t$, $t+\tfrac12$ and $2t$, where at the doubled
-phase the $j$-th column is $2(t+j/3)$, read with the same initial
-index $j$. (Reading frequency $x$ on $2t+j/3$ instead permutes the columns by
-$j\mapsto -j$; this matters when labels are compared jointly.)
+\paragraph{Three phases.} For a phase $\theta$ and $j\in\{0,1,2\}$ we call
+$S(\theta+j/3)$ the $j$-th \emph{column} at $\theta$. A unit lies in
+exactly one column (Lemma~\ref{lem:translates}), and the index of that
+column is its \emph{label} at $\theta$; a nonunit lies in all three
+columns or in none. We use the three phases $t$, $t+\tfrac12$ and $2t$,
+called the \emph{initial}, \emph{half-shifted} and \emph{doubled} phases.
+At the doubled phase the $j$-th column is by convention $S(2(t+j/3))$, so
+that the columns at the three phases are indexed consistently. (The set
+$S(2t+j/3)$ is the column of index $-j$ modulo $3$ in this convention; the
+distinction matters whenever labels at different phases are compared.)
 
 \begin{lemma}[Label exhaustion]\label{lem:exhaust}
-Fix a column $j$. An odd entry $x$ hits at exactly one of the phases
-$t+j/3$, $t+j/3+\tfrac12$, $2(t+j/3)$. An even entry hits at $t+j/3$ if and
-only if it hits at $t+j/3+\tfrac12$, and then it does not hit at
-$2(t+j/3)$.
+Fix $j\in\{0,1,2\}$ and let $t$ lie outside a finite set. An odd integer
+$x$ lies in exactly one of the sets $S(t+j/3)$, $S(t+j/3+\tfrac12)$ and
+$S(2(t+j/3))$. An even integer $x$ lies in $S(t+j/3)$ if and only if it
+lies in $S(t+j/3+\tfrac12)$, and in that case it does not lie in
+$S(2(t+j/3))$.
 \end{lemma}
 
 \begin{proof}
-Put $s=\{x(t+j/3)\}$. The hit conditions at the three phases are
-$s\in[\tfrac13,\tfrac23)$, $\{s+x/2\}\in[\tfrac13,\tfrac23)$ and
-$\{2s\}\in[\tfrac13,\tfrac23)$. For odd $x$ these are
-$s\in[\tfrac13,\tfrac23)$, $s\in[0,\tfrac16)\cup[\tfrac56,1)$ and
-$s\in[\tfrac16,\tfrac13)\cup[\tfrac23,\tfrac56)$, which partition $[0,1)$.
-For even $x$ the first two coincide and are disjoint from the third.
+Put $\vartheta=\{x(t+j/3)\}$. Membership in the three sets means
+$\vartheta\in[\tfrac13,\tfrac23)$, $\{\vartheta+x/2\}\in[\tfrac13,\tfrac23)$
+and $\{2\vartheta\}\in[\tfrac13,\tfrac23)$ respectively. For odd $x$ these
+conditions are $\vartheta\in[\tfrac13,\tfrac23)$,
+$\vartheta\in[0,\tfrac16)\cup[\tfrac56,1)$ and
+$\vartheta\in[\tfrac16,\tfrac13)\cup[\tfrac23,\tfrac56)$, and the three
+sets partition $[0,1)$. For even $x$ the first two conditions coincide and
+are incompatible with the third.
 \end{proof}
 
-Consequently, writing $x,y,z\in\mathbb Z_{\ge0}^3$ for the column counts of
-the odd units at the three phases, $r,r,s$ for the even units, $f,g,\ell$ for
-the odd nonunits (scalars, since all columns agree) and $u,u,v$ for the
-even nonunits, we have
+For a subset of $T$ and a phase, the \emph{column count vector} is the
+vector in $\mathbb Z_{\ge0}^3$ whose $j$-th coordinate is the number of
+elements of the subset in the $j$-th column. We write
+$\mathbf x,\mathbf y,\mathbf z$ for the column count vectors of the odd
+units at the initial, half-shifted and doubled phases, and
+$\mathbf r,\mathbf r,\mathbf s$ for those of the even units (the first two
+coincide by Lemma~\ref{lem:exhaust}). For nonunits all three coordinates
+agree, and we write $f_1,f_2,f_3$ for the numbers of odd nonunits in the
+columns at the three phases and $g_1,g_1,g_2$ for the even nonunits. By
+Lemma~\ref{lem:exhaust}, with inequalities between vectors understood
+coordinatewise and $|\cdot|$ denoting the sum of the coordinates,
 \[
-  x+y+z=(a,a,a),\quad |x|=|y|=|z|=a,\quad r+s\le b,\quad f+g+\ell=c,\quad
-  u+v\le e .
+  \mathbf x+\mathbf y+\mathbf z=(a,a,a),\quad
+  |\mathbf x|=|\mathbf y|=|\mathbf z|=a,\quad
+  \mathbf r+\mathbf s\le(b,b,b),\quad f_1+f_2+f_3=c,\quad g_1+g_2\le c' .
 \]
-The \emph{one-phase profile} is the three column pairs of unit counts
-(odd, even), sorted together, with the two nonunit counts. Since $t$,
-$t+\tfrac12$ and $2t$ are each uniform and column permutations are
-immaterial, all three phases have the same profile law; it suffices to
-impose that twice the law at the doubled phase is the sum of the laws at
-the first two (\emph{stationarity}).
+The \emph{one-phase profile} at a phase consists of the three pairs (number
+of odd units, number of even units) of its columns, as a multiset,
+together with the two nonunit counts. Since each of $t$, $t+\tfrac12$ and
+$2t$ is uniformly distributed and the profile does not depend on the
+numbering of the columns, the profile has the same law at the three
+phases. We use this in the form that twice the law at the doubled phase
+is the sum of the laws at the other two, and call this relation
+\emph{stationarity}.
 
-\paragraph{Moment statistics.} For a sublist of size $n$ with column counts
-$w$, let $C=\sum_j\binom{w_j}2$ (for nonunits, the same count three
-times). By the pair formula and \eqref{eq:var},
-$\E C\le(\binom n2+2D)/3$ for any energy bound $D$, and equivalently
-$\E\bigl(3\sum_j\binom{w_j}2-\binom n2\bigr)/2$ equals the signed energy.
-For a unit sublist let $R=\sum_j\binom{w_j}3$; then
+\paragraph{Moment statistics.} Let $U\subseteq T$ have $s$ elements and
+column count vector $\mathbf w=(w_0,w_1,w_2)$ at some phase, and put
+$C=\sum_j\binom{w_j}2$ (for a set of nonunits, $C$ is three times the
+binomial coefficient of the common count). If $U$ consists of units, two
+of its elements have the same label with probability three times the
+probability of Lemma~\ref{lem:pair}; if $U$ consists of nonunits the same
+holds for the probability that both lie in the columns. Hence
 \[
-  9R-3(n-2)C+(n-2)\tbinom n2-\tbinom n3
+  \E\,C=\frac13\Bigl(\binom s2+2D^{\pm}(U)\Bigr)\le
+  \frac13\Bigl(\binom s2+2\bar D\Bigr)
 \]
-has mean equal to the sum of the centred triple integrals. These are
-bounded above by $0.715$, by $0.310$ for nonresonant triples, and lie in
-$[-0.280,0.616]$ for triples of odd units; odd triples cannot be additive,
-and a unit sublist of size $n$ has at most $\binom n2$ resonant triples.
-These triple bounds are established in Section~\ref{sec:small} (tables
-\texttt{small100}, \texttt{low4data}, checked in \texttt{tenodd.py}).
+for any upper bound $\bar D$ for the energy of $U$; indeed, the statistic
+$\bigl(3C-\binom s2\bigr)/2$ has mean $D^{\pm}(U)$.
 
-\paragraph{Sign statistic.} Orient each odd unit by sign to be $1$ modulo
-$6$ (reflection of the arc preserves labels outside a null set), and give it
-sign $+1$ if its doubled label minus its initial label is $1$ modulo $3$,
-and $-1$ otherwise. For signed frequency $A$ this sign is
-$(-1)^{\lfloor 6At\rfloor}$, and for two such frequencies the mean sign
-product is their signed pair energy: after cancelling the gcd the odd
-integers $u,v$ are congruent modulo $3$, the square wave has sine
-coefficients $4/(\pi j)$ on odd $j$, and matching frequencies gives
-$1/(uv)$ times mean square one, with sign $\chi(|uv|)$. If $l_i$ of the
-$x_i$ labels move forward by one then $z_i=l_{i-1}+x_{i+1}-l_{i+1}$
-(indices modulo $3$), and the expected sum of sign products lies between
-the minimum and maximum of $\bigl((2\sum_il_i-a)^2-a\bigr)/2$ over these
-choices.
+For three distinct positive integers $x_1,x_2,x_3$ the \emph{centred
+triple integral} is
+\[
+  \tau(x_1,x_2,x_3)=\E_t\prod_{i=1}^{3}\bigl(3\cdot\mathbf
+  1[x_i\in S(t)]-1\bigr);
+\]
+this is the quantity $T(v)$ of Section~\ref{sec:deg45}. Let $U$ consist of
+$s$ units and let $R=\sum_j\binom{w_j}3$. By \eqref{eq:45R} three units
+have a common label with probability $\frac19\bigl(1+2\sum\chi(\pi)/\pi
++\tau\bigr)$, the sum being over their three pairs. Summing over the
+triples of $U$ and using the formula for $\E\,C$, we find that the
+statistic
+\[
+  9R-3(s-2)C+(s-2)\tbinom s2-\tbinom s3
+\]
+has mean equal to the sum of $\tau$ over the triples of $U$. For triples of
+units we use the bounds $\tau\le0.715$, and $\tau\le0.310$ if the triple is
+not resonant; for triples of odd units we use $-0.280\le\tau\le0.616$.
+These are the rows ``All units'' and ``All odd units'' of
+Table~\ref{tab:deg69-triples}. They are not proved in the present section:
+for triples whose largest reduced element is at least $96$ the upper
+bounds follow from Proposition~\ref{prop:triple}, and the remaining
+triples and the lower bound are covered by the exact tables
+\texttt{small100} and \texttt{low4data} described in
+Section~\ref{sec:deg45}; the program \texttt{tenodd.py} checks the values
+used here against those tables. A triple of odd integers is not additive,
+and a set of $s$ units contains at most $\binom s2$ resonant triples,
+because for two units exactly one of their sum and their difference is
+prime to $3$, so that they are the two outer elements of at most one
+resonant triple of units.
+
+\paragraph{Sign statistic.} For an odd unit $x$ let $\varepsilon_x=+1$ if
+its label at the doubled phase exceeds its label at the initial phase by
+$1$ modulo $3$, and $\varepsilon_x=-1$ otherwise. Let $\xi=\pm x$ be the
+sign for which $\xi\equiv1\pmod6$. Checking the six intervals of length
+$1/6$ shows that $\varepsilon_x=(-1)^{\lfloor6\xi t\rfloor}$ outside a
+finite set, and expanding this square wave in a Fourier series, as in the
+proof of Lemma~\ref{lem:pair}, shows that for two odd units
+$\E\,\varepsilon_x\varepsilon_y=\chi(\pi(x,y))/\pi(x,y)$. Consequently, for
+the set of odd units, the sum of $\varepsilon_x\varepsilon_y$ over pairs
+has mean equal to its signed energy. This sum equals
+$\bigl((2\ell-a)^2-a\bigr)/2$, where $\ell$ is the number of odd units with
+$\varepsilon_x=+1$. If $\ell_j$ of the odd units with initial label $j$
+have $\varepsilon_x=+1$, then $\ell=\ell_0+\ell_1+\ell_2$ and
+$z_j=\ell_{j-1}+x_{j+1}-\ell_{j+1}$ (indices modulo $3$), where
+$\mathbf x=(x_0,x_1,x_2)$ and $\mathbf z=(z_0,z_1,z_2)$. The certificates
+use the resulting bounds: for a state with given $\mathbf x$ and
+$\mathbf z$, the sum of sign products lies between the minimum and the
+maximum of $\bigl((2\ell-a)^2-a\bigr)/2$ over the integers
+$0\le\ell_j\le x_j$ satisfying these relations.
 
 \begin{lemma}[Dual certificates]\label{lem:dual}
-Let $\mu_1,\dots,\mu_r$ be probability laws on finite state sets
-$\Sigma_1,\dots,\Sigma_r$, and suppose $\sum_\ell\E_{\mu_\ell}\phi_{i\ell}\le
-\beta_i$ $(i\in I)$ and $\sum_\ell\E_{\mu_\ell}\psi_{j\ell}=\gamma_j$
-$(j\in J)$. For any $q_i\ge0$ and real $v_j$, and any score functions
-$F_\ell$ on $\Sigma_\ell$,
+Let $\mu_1,\dots,\mu_R$ be probability measures on finite sets
+$\Sigma_1,\dots,\Sigma_R$, and let $F_\rho$, $\phi_{i\rho}$ $(i\in I)$ and
+$\psi_{j\rho}$ $(j\in J)$ be real functions on $\Sigma_\rho$, where $I$ and
+$J$ are finite. Suppose that
 \[
- \sum_\ell\E_{\mu_\ell}F_\ell\le\sum_\ell\max_{\Sigma_\ell}\Bigl(F_\ell-\sum_i
- q_i\phi_{i\ell}-\sum_j v_j\psi_{j\ell}\Bigr)+\sum_iq_i\beta_i+\sum_jv_j\gamma_j .
+  \sum_{\rho}\E_{\mu_\rho}\phi_{i\rho}\le b_i\quad(i\in I)
+  \qquad\text{and}\qquad
+  \sum_{\rho}\E_{\mu_\rho}\psi_{j\rho}=b'_j\quad(j\in J).
+\]
+Then for all real numbers $\lambda_i\ge0$ $(i\in I)$ and $\kappa_j$
+$(j\in J)$,
+\[
+ \sum_\rho\E_{\mu_\rho}F_\rho\le\sum_\rho\max_{\Sigma_\rho}\Bigl(F_\rho-\sum_{i\in I}
+ \lambda_i\phi_{i\rho}-\sum_{j\in J}\kappa_j\psi_{j\rho}\Bigr)
+ +\sum_{i\in I}\lambda_ib_i+\sum_{j\in J}\kappa_jb'_j .
 \]
 \end{lemma}
 
 \begin{proof}
-Bound each $\E_{\mu_\ell}$ of the bracket by its maximum and add back the
-constraints.
+For each $\rho$ the expectation under $\mu_\rho$ of the function in
+brackets is at most its maximum. Summing over $\rho$ and adding
+$\sum_i\lambda_i\sum_\rho\E_{\mu_\rho}\phi_{i\rho}\le\sum_i\lambda_ib_i$
+and $\sum_j\kappa_j\sum_\rho\E_{\mu_\rho}\psi_{j\rho}=\sum_j\kappa_jb'_j$
+gives the claim.
 \end{proof}
 
-Every verifier below has this form: the coefficients $q,v$ are stored as
-scaled integers, the residual maxima are recomputed on every state, and
-the final combination is done in exact arithmetic. The coefficients may
-have been found by any method; only the recomputation matters. Couplings
-between different phase systems are expressed as equalities between
-marginal laws, so no independence between different groups of entries is
-ever assumed.
+\paragraph{The form of the computations.} Every certificate in
+Sections~\ref{sec:deg10} and~\ref{sec:deg11} is an instance of
+Lemma~\ref{lem:dual}. The sets $\Sigma_\rho$ consist of all combinations of
+column count vectors compatible with Lemma~\ref{lem:exhaust}; the measures
+$\mu_\rho$ are the (unknown) laws of these vectors for the set $T$ or for
+rescaled subsets of it; $F_\rho$ is a pointwise upper bound for the
+relevant sum of values of $\sigma h$ over columns; the equalities express
+stationarity, the known means of nonunit counts and the agreement of
+marginal laws of different systems; and the inequalities are the moment
+bounds above. Couplings between different systems are always expressed as
+equalities between marginal laws, so that no independence between
+different groups of elements is assumed. A certificate consists of the
+multipliers $\lambda_i,\kappa_j$, stored as integers with a fixed
+denominator. The verifying program enumerates every state, recomputes the
+maxima and evaluates the right-hand side of Lemma~\ref{lem:dual} exactly;
+the multipliers were found by linear programming, but the verification does
+not depend on how they were found. A \emph{row} of a certificate file is
+one application of Lemma~\ref{lem:dual}. What the text below does not, and
+could not reasonably, reproduce is the enumeration of the states and the
+exact form of each $F_\rho$; these are defined by the programs named.
 
 % ---------------------------------------------------------------------
 \subsection{Degree ten}\label{sec:deg10}
@@ -456,31 +853,39 @@ ever assumed.
 If $|T|=10$ then $L(T)\ge0$.
 \end{theorem}
 
-The proof covers all $265$ count profiles in five steps.
+The proof treats the $265$ count profiles in five steps. Step~2 is a
+written argument which relies on one small computation. Steps~1, 3, 4
+and~5 are computations of the kind just described. The step which treats
+each profile is recorded in Table~\ref{app1013-tab:deg10}.
 
-\paragraph{Step 1: profile test ($245$ profiles).} In the third phase
-bound the score by the sum over the three columns of $-3000,3000,-285,0$ at
-counts $0,1,2,\ge3$; its expectation must be at most $3000$. The
-constraints are stationarity, the nonunit means $c/3,e/3$, the pair bounds
-on odd units, even units, all units, odd, even and all nonunits, and the
-triple bounds. In the program, pair and triple scores use the default and
-every matching table score as candidates, determined by multiplying an
-exceptional tuple by $1,2,3,6$ and counting the four types, since only
-divisibility by $2$ and $3$ matters. When the first test gives a bound
-strictly between $3000$ and $3250$ and $2\le c+e\le7$, one also splits on
-whether all nonunits share one $3$-adic valuation: if not, their energy is
-bounded by the best split into two classes; if so, the nonunits divided by
-the common power of $3$ are themselves a unit list whose sorted column
-profile must be a mixture of uniform laws on the three columns, and the
-function \texttt{sub} tries all compatible alignments. The maximum of the
-two conditional bounds is unconditional. The verifier \texttt{other.py}
-certifies $245$ of the $265$ profiles. (The audit's independent
-recomputation, \texttt{profiles.py}, uses $281$ rows on $662{,}071$ states.)
-The remaining profiles are:
+\paragraph{Step 1: the profile test ($245$ profiles; computation)} At the
+doubled phase we bound $\sigma h$ on the three columns by the sum of
+$-3000$, $3000$, $-285$ and $0$ for columns containing $0$, $1$, $2$ and
+at least $3$ elements of $T$; the expectation of this sum must be shown to
+be at most $3000$. In the program the bound for a column with two or three
+elements is refined according to the numbers of its elements of the four
+types (odd or even, unit or nonunit): it is the largest value of $\sigma
+h$ among the default value and those entries of Table~\ref{tab:h} which
+are compatible with these numbers, where an entry is compatible if one of
+its multiples by $1$, $2$, $3$ or $6$ has the given numbers of elements of
+each type. The constraints are stationarity, the means $c/3$ and $c'/3$ of
+the nonunit counts, the bounds on $\E\,C$ for the odd units, the even
+units, all units, the odd nonunits, the even nonunits and all nonunits,
+and the bounds for triples. When this test yields a bound strictly between
+$3000$ and $3250$ and $2\le c+c'\le7$, a second test distinguishes two
+cases. If the nonunits do not all have the same $3$-adic valuation, their
+energy is at most the largest sum of the energy bounds of two nonempty
+parts. If they do, the nonunits divided by their common power of $3$ form
+a set of units, to which the first test applies; the law of their counts
+is then a mixture of the laws of the columns of that set, and all
+compatible alignments are tried. The larger of the two conditional bounds
+is an unconditional bound. The program \texttt{other.py} verifies in this
+way $245$ of the $265$ profiles; the computation comprises $281$ rows on
+$662{,}071$ states in all. The $20$ remaining profiles are the following.
 \begin{center}
 \begin{tabular}{@{}ccl@{}}
 \toprule
-$m$ & $c$ & remaining $a$\\
+$m$ & $c$ & remaining values of $a$\\
 \midrule
 7 & 1 & 3\\ 7 & 2 & 3\\ 7 & 3 & 0, 2\\ 8 & 2 & 2, 3\\ 9 & 0 & 1\\
 9 & 1 & 1, 2, 4\\ 10 & 0 & 1, \dots, 10\\
@@ -488,111 +893,206 @@ $m$ & $c$ & remaining $a$\\
 \end{tabular}
 \end{center}
 
-\paragraph{A signed energy test.} At degree ten the quadratic
-$5000-2000X+500\binom X2$ majorizes $\sigma h$ in thousandths at every
-integer count. Since $\E\binom X2=(45+2E)/9$, with $E$ the signed energy,
-$E\le1.5$ implies the inequality for any degree-ten set.
+\paragraph{A test by the signed energy.} In degree ten the quadratic
+$5000-2000n+500\binom n2$ is at least $\sigma h$, in thousandths, on every
+set of $n$ elements: its values at $n=0,1,2,3,4$ are $5000$, $3000$,
+$1500$, $500$ and $0$, and it is nonnegative for $n\ge4$. With $X=|T\cap
+S(t)|$ we have $\E\binom X2=(45+2D^{\pm}(T))/9$, so that
+\begin{equation}\label{deg1013-eq:signed10}
+  D^{\pm}(T)\le\tfrac32\quad\Longrightarrow\quad L(T)\ge0
+  \qquad(|T|=10).
+\end{equation}
 
-\paragraph{Step 2: all ten entries odd units, $(m,c,a)=(10,0,10)$.} Let
-$E$ be the signed pair energy and $T_3$ the sum of the $120$ centred triple
-products. For a column profile let $Y$ be the number of singleton columns
-minus the number of empty columns; $Y$ majorizes the signed score divided
-by $3000$. With $e_0=(3C-45)/2$ and $t_0=9R-120-16e_0$ (means $E$ and
-$T_3$), checking the fourteen partitions of ten into at most three parts
-gives
+\paragraph{Step 2: ten odd units, $(m,c,a)=(10,0,10)$.} Let $\Theta$ be
+the sum of the centred triple integrals over the $120$ triples of $T$. For
+a triple $\mathbf w$ of nonnegative integers with sum $10$ let $J(\mathbf
+w)$ be the number of coordinates equal to $1$ minus the number equal to
+$0$; then one third of $\sigma h$ summed over the columns is at most
+$J(\mathbf w)$ at the column count vector $\mathbf w$ of $T$, and it
+suffices to show that $\E J\le1$. With $C$ and $R$ as above put
+$\varepsilon_0=(3C-45)/2$ and $\tau_0=9R-24C+240$, so that
+$\E\,\varepsilon_0=D^{\pm}(T)$ and $\E\,\tau_0=\Theta$. A check of the
+fourteen partitions of $10$ into at most three parts shows that
 \[
-  Y\le1+\frac{e_0-3/2}{18},\qquad
-  Y\le1+\frac{\tfrac{19}2e_0-t_0-\tfrac{129}4}{81}.
+  J\le1+\frac{\varepsilon_0-3/2}{18},\qquad
+  J\le1+\frac{\tfrac{19}2\varepsilon_0-\tau_0-\tfrac{129}4}{81}.
 \]
-If both residues occur at least twice, $E\le1.5$ by the odd table. Otherwise
-we use the second inequality. With a single residue $E\le1.7607097$; with
-one exceptional entry $E\le1.539779$. For the negative triple moments: odd
-triples are not additive and admit no relation of product seven; using the
-lower bound $-0.115$ with the exceptional relations of products four and
-ten, \texttt{auxplane.cpp} (tolerance $0.015$, centre $-0.1$, list
-\texttt{lo115b}) and \texttt{tenodd.py} find $17$ exceptional primitive
-triples, each using both residues, with total excess below $0.423$. For
-product four at most thirteen triples are possible, each bounded by
-$-0.280$. Hence $\tfrac{19}2E-T_3\le 9.5\cdot1.7607097+120\cdot0.115$ for
-one residue, and $\le9.5\cdot1.539779+120\cdot0.115+13\cdot0.165+0.423$
-with one exceptional entry; both are below $129/4$.
+The first inequality recovers \eqref{deg1013-eq:signed10}. By the second,
+it suffices to prove that
+\begin{equation}\label{deg1013-eq:step2}
+  \tfrac{19}2D^{\pm}(T)-\Theta\le\tfrac{129}4=32.25 .
+\end{equation}
+The elements of $T$ are odd units and fall into two classes according to
+their residue modulo $3$. If both classes contain at least two elements,
+then $D^{\pm}(T)\le D(T)\le\max_{2\le i\le5}
+\bigl(A_{\mathrm{odd}}[i]+A_{\mathrm{odd}}[10-i]\bigr)<1.47$ and
+\eqref{deg1013-eq:signed10} applies. Otherwise either all ten elements lie
+in one class, and $D(T)\le A_{\mathrm{odd}}[10]=1.7607097$, or exactly one
+element lies in the other class, and $D(T)\le
+A_{\mathrm{odd}}[9]=1.539779$.
 
-\paragraph{Step 3: two successive parity splits ($a\in\{1,2,3,7,8,9\}$,
-$c=e=0$).} Use the upper score $-1,1,-0.095,0$ at column sizes
-$0,1,2,\ge3$ (score$/3000$), with target expected sum $1$. The first state
-consists of the odd vectors $x,y,z$ and the even vectors $r,r,s$; the
-transition $\{(r_i,s_i)\}$, sorted, depends only on the even sublist, which
-we divide by its common power of $2$. If this sublist has $d\ge1$ odd
-entries, a second state of the same kind is formed on sizes $d,b-d$, with
-$u=x+r$, $v=y+r$, $w=z+s$ in its letters; the first transition law is the
-average of the laws of the sorted $(u_i,w_i)$ and $(v_i,w_i)$, since adding
-a half to the phase leaves the doubled list unchanged. Both states also
-use stationarity, the energy and triple bounds, and the sign statistic.
-Two cross bounds help: for $a=1$ the reciprocals of the nine smallest odd
-to even products $4,10,10,16,22,22,28,28,34$ sum to less than $0.71$; for
-$a=9$ the products at $2$-valuation $h=1$ are at least
-$10,10,22,22,34,34,46,46,58$ and at $h=2$ at least
-$4,28,28,52,52,76,76,100,100$, scaling by four when $h$ increases by two,
-so $0.42$ suffices. The program \texttt{dyadic4.py} checks the
-certificate \texttt{dycert4} on all $30$ pairs $(a,d)$ (coefficient scale
-$10^7$, $64$-bit range guaranteed by a norm check). The largest bound is
-$2456750302963/2500000000000<0.983$.
-
-\paragraph{Step 4: the ten mixed profiles.} These are $(7,1,3)$,
-$(7,2,3)$, $(7,3,0)$, $(7,3,2)$, $(8,2,2)$, $(8,2,3)$, $(9,0,1)$, $(9,1,1)$,
-$(9,1,2)$, $(9,1,4)$. Use Step~3 on the units, with the first system
-augmented by the three odd nonunit counts and two even nonunit counts,
-their means, pair bounds and trivial bounds, and the cross bound $0.71$
-for one odd unit (otherwise $100$). For $(m,a)=(7,2),(7,3),(8,3)$ the
-unit energy is bounded by $2.10$, $1.88$, $2.38$ respectively, with the
-following exceptions. If both residues occur the energy is at most
-$1.714286$ at size seven and $2.165625$ at size eight. For one residue,
-\texttt{mixedgrid4.py} enumerates lists in $2,5,7$ by rows ($7$-exponents)
-and cells ($5$-exponents), with odd flags, the \texttt{cross} chain bound,
-a matching recursion between rows, and Gram and row bounds for primes from
-eleven on (superadditivity at $41$; a split at a larger prime costs at
-least $1/42$ per pair). The only lists exceeding a limit have three rows
-of one flagged cell each, of sizes $(1,3,3)$, $(2,3,2)$, $(2,3,3)$ up to
-reversal, with less than $0.10$ to spare; this forces the unit list
-$\{7^j4^i\}$ with $0\le j\le2$ and $i$ less than the row size. For these,
-integration over intervals of length $1/(3M)$ ($M$ the lcm) of the maximum
-over nonunit counts gives averages $1961/2240$, $16347/19600$,
-$65769/78400$, $56519/78400$ and $753/1120$. The program
-\texttt{mixcheck4.py} verifies the $59$ rows of \texttt{mixcert4}; the
-largest bound is $12489796519043/12500000000000<0.9992$.
-
-\paragraph{Step 5: halving the even entries ($a\in\{4,5,6\}$, $c=e=0$).}
-Partition the units by $2$-adic valuation into $A$ (odd), $D$ (least
-positive valuation $H$) and $P$ (larger valuation), of sizes $a,d,e'$, and
-put $h=1$ if $H=1$ and $h=2$ otherwise. Three laws are used.
+It remains to bound $-\Theta$ in these two cases. We use the lower bound
+$\tau\ge-0.115$ for triples of odd units, which holds with the following
+exceptions (see the lower bounds of Section~\ref{sec:deg45}, list
+\texttt{lo115b}): triples satisfying a linear relation whose coefficients
+have absolute product $4$ or $10$, and a finite list of primitive triples.
+A triple of odd integers satisfies no relation with coefficients $\pm1$,
+and none with coefficients of product $7$, since the sum of three odd
+integers is not zero.
 \begin{itemize}[leftmargin=*]
-\item $S$: vectors $x,y,z$ for $A$, $r,r,s$ for $D$ and $p,p,q$ for $P$,
-with $r+s\le d$, $p+q\le e'$, the score evaluated on $z+s+q$, and the
-doubled profile $(z,s,q,r,p)$.
-\item $V$: the data $(x,y,r,p)$ with their law in $S$, together with labels
-$u,v$ for $D/2$ and $w$ for $P/2$, $u+r\le d$, $w+p\le e'$, $v=d-u-r$ if
-$h=1$ and $v=u$ if $h=2$; the average of the laws of $(x,r,p,u,w)$ and
-$(y,r,p,v,w)$ equals the law of $(z,s,q,r,p)$ in $S$.
-\item $U$ (for $h=2$): the transitions of the even entries divided by
-$2^H$, matched to $(r,p,s,q)$ in $S$.
+\item \emph{Product ten and the finite list (computation).} The
+coefficients are $(1,1,10)$ or $(1,2,5)$ up to order and sign. The
+programs \texttt{auxplane.cpp} and \texttt{tenodd.py} determine the
+primitive triples of odd units in these families and in \texttt{lo115b}
+for which $\tau<-0.115$: there are $17$ of them, each contains elements of
+both classes, and the sum of the excesses $-\tau-0.115$ over the $17$
+triples, computed exactly, is less than $0.423$. Hence no such triple
+occurs when $T$ lies in one class. When exactly one element $x_0$ lies in
+the other class, every such triple in $T$ contains $x_0$, and each of the
+$17$ primitive triples occurs at most once as the reduced form of a triple
+of $T$, because the position of the element of the minority class
+determines the scaling.
+\item \emph{Product four.} The coefficients $(1,2,2)$ are excluded by
+parity, so the relation is $\pm x\pm y=4z$. If $x,y,z$ lie in one class
+this is impossible: reduction modulo $3$ would force both signs to be
+negative. If $x_0$ is the only element of its class, it occurs as $z$ in
+at most four such triples (the other nine elements are paired by $x+y=4z$),
+and as $x$ in at most nine (for each $z$ at most one $y$, since reduction
+modulo $3$ forces $x-y=4z$). For these at most
+thirteen triples we use $\tau\ge-0.280$, an excess of $0.165$ each.
 \end{itemize}
-The constraints are the energy bounds on $A$, $D$, $P$, $D\cup P$ and the
-whole list, the two signs of the odd triple estimate on $A$ and on $D$, the
-sign statistics, and for $h=1$ the product of the sign sums on $A$ and on
-$D/2$, whose mean is $-2$ times the signed cross energy of $A$ and $D$. The
-cross energies are bounded by sums $R(n,J)$ of the $n$ largest reciprocals
-of $2^jxy$ ($j\in J$, coprime odd $x,y\le100$, product $\equiv1\pmod3$),
-with a cutoff check. For $(a,d,h)=(5,2,1)$ split at odd energy $0.55$: above
-it all five odd entries share one residue and are connected by reduced
-products at most $61$; \texttt{oddlist4.py} grows $175609$ such lists, of
-which $25$ have energy above $0.55$, and their exact laws (file
-\texttt{olaw4}, compared in \texttt{tightodd4.py}) enter as a potential.
-The program \texttt{checkallanc4.py} (with \texttt{finalanc4.py}) verifies
-$31$ rows (all $d$, both $h$, both branches of $(5,2,1)$) with maximum below
+Therefore $\tfrac{19}2D^{\pm}(T)-\Theta$ is at most
+$9.5\cdot1.7607097+120\cdot0.115<30.53$ when $T$ lies in one class, and at
+most $9.5\cdot1.539779+120\cdot0.115+13\cdot0.165+0.423<31.00$ when
+exactly one element lies in the other class. This proves
+\eqref{deg1013-eq:step2}.
+
+\paragraph{Step 3: two successive parity splits ($m=10$,
+$a\in\{1,2,3,7,8,9\}$; computation)} The score on a column is bounded by
+$-1,1,-0.095,0$ (in units of $3000$) for $0,1,2$ and at least $3$
+elements, and the expected sum over the three columns must be shown to be
+at most $1$. Two systems are coupled. The states of the first consist of
+the vectors $\mathbf x,\mathbf y,\mathbf z$ of the odd elements and
+$\mathbf r,\mathbf r,\mathbf s$ of the even elements. The law of the
+multiset of pairs $(r_j,s_j)$ depends only on the set of even elements,
+which may be divided by its common power of $2$; if $d\ge1$ of the
+resulting integers are odd, a second system of the same kind is formed for
+them, with sizes $d$ and $b-d$. Writing
+$\mathbf x',\mathbf y',\mathbf z',\mathbf r',\mathbf s'$ for its vectors
+and putting $\mathbf u=\mathbf x'+\mathbf r'$, $\mathbf v=\mathbf
+y'+\mathbf r'$, $\mathbf w=\mathbf z'+\mathbf s'$, the law of the multiset
+of pairs $(r_j,s_j)$ in the first system is the average of the laws of the
+multisets of pairs $(u_j,w_j)$ and $(v_j,w_j)$, because adding $\frac12$ to
+the phase leaves the doubled phase unchanged. Both systems use
+stationarity, the bounds for energies and triples, and the sign statistic.
+Two bounds for the energy between the odd and the even elements are also
+used. For $a=1$: the reduced products of the odd element with the nine
+even elements that contribute are even, distinct as ratios, and their
+nine smallest possible values with multiplicity are
+$4,10,10,16,22,22,28,28,34$, the sum of whose reciprocals is less than
+$0.71$. For $a=9$: if the even element has $2$-adic valuation $1$, the
+nine products are at least $10,10,22,22,34,34,46,46,58$; if it is $2$,
+at least $4,28,28,52,52,76,76,100,100$; and increasing the valuation by two
+multiplies these lower bounds by four; so the energy is at most $0.42$. The
+program \texttt{dyadic4.py} verifies the certificate \texttt{dycert4},
+which has $30$ rows, one for each pair $(a,d)$ with $1\le d\le 10-a$; the
+largest bound obtained is $2456750302963/2500000000000<0.983$.
+
+\paragraph{Step 4: the ten mixed profiles (computation)} These are
+$(7,1,3)$, $(7,2,3)$, $(7,3,0)$, $(7,3,2)$, $(8,2,2)$, $(8,2,3)$,
+$(9,0,1)$, $(9,1,1)$, $(9,1,2)$ and $(9,1,4)$. The two systems of Step~3
+are applied to the units, the first being augmented by the three counts of
+odd nonunits and the two counts of even nonunits, with their means, their
+bounds for $\E\,C$ and the trivial bounds, and by the bound $0.71$ for the
+energy between one odd unit and the even units. For
+$(m,a)=(7,2),(7,3),(8,3)$ the certificates assume that the energy of the
+units is at most $2.10$, $1.88$ and $2.38$ respectively. This assumption is
+justified as follows. If both classes of units occur, the energy is at
+most $A[1]+A[6]=1.7142858$ for seven units and $A[1]+A[7]=2.165625$ for
+eight. If all units lie in one class, the program \texttt{mixedgrid4.py}
+bounds their energy by the method of Lemma~\ref{lem:energy-table},
+keeping track of the odd elements: it enumerates the sets involving only
+the primes $2,5,7$ by their layers at $7$ and, within a layer, their
+columns at $5$, using the chain bound within a layer and a matching bound
+between layers, and treats the primes from $11$ onwards by the Gram and
+row bounds; the inequality \eqref{deg1013-eq:super} holds at $p=41$ for
+the resulting tables, and beyond it each pair separated by a larger prime
+contributes at most $1/42$. The only configurations whose bound exceeds
+the assumed limit have three layers at $7$, each a single column containing
+an odd element, with sizes $(1,3,3)$, $(2,3,2)$ or $(2,3,3)$ up to
+reversal, and their bounds exceed the limit by less than $0.10$. In these
+configurations every loss of at least $0.10$ is excluded: consecutive
+$2$-adic valuations in a column differ by exactly two (a larger step loses
+at least $\frac14-\frac1{16}$), consecutive layers have $7$-adic
+valuations differing by one (otherwise at least $\frac17-\frac1{49}$ is
+lost), and the columns of consecutive layers have the same $5$-adic
+valuation (otherwise the energy between them drops from at least
+$\min(i,j)/7$ to at most $ij/175$). Hence the units are, up to dilation,
+the numbers $7^{j}4^{i}$ with $0\le j\le2$ and $0\le i<s_j$, where
+$(s_0,s_1,s_2)$ is one of the five size vectors. For these five sets the
+required expectation is bounded directly: the maximum of the score over
+all possible numbers of nonunits in the columns is integrated exactly over
+the intervals of length $1/(3M)$, where $M$ is the least common multiple of
+the units, giving $1961/2240$, $16347/19600$, $65769/78400$, $56519/78400$
+and $753/1120$. The program \texttt{mixcheck4.py} verifies the $59$ rows
+of \texttt{mixcert4}; the largest bound is
+$12489796519043/12500000000000<0.9992$.
+
+\paragraph{Step 5: halving the even elements ($m=10$, $a\in\{4,5,6\}$;
+computation)} Partition the ten units by $2$-adic valuation into the set
+$G_0$ of odd elements, the set $G_1$ of elements of the least positive
+valuation $H$, and the set $G_2$ of the remaining elements, of sizes $a$,
+$d\ge1$ and $b-d$. Put $\eta=1$ if $H=1$ and $\eta=2$ otherwise. Three
+systems are coupled.
+\begin{itemize}[leftmargin=*]
+\item The first has the vectors $\mathbf x,\mathbf y,\mathbf z$ for $G_0$,
+$\mathbf r,\mathbf r,\mathbf s$ for $G_1$ and $\mathbf p,\mathbf p,\mathbf
+q$ for $G_2$, with $\mathbf r+\mathbf s\le(d,d,d)$ and $\mathbf p+\mathbf
+q\le(b-d,b-d,b-d)$; the score is evaluated on $\mathbf z+\mathbf s+\mathbf
+q$.
+\item The second has $(\mathbf x,\mathbf y,\mathbf r,\mathbf p)$, with
+the law it has in the first system, together with the vectors $\mathbf
+u,\mathbf v$ of the set $\frac12G_1$ at the initial and half-shifted
+phases and the vector $\mathbf w$ of $\frac12G_2$ (the same at both).
+Here $\mathbf u+\mathbf r\le(d,d,d)$, $\mathbf w+\mathbf p\le(b-d,b-d,b-d)$,
+and $\mathbf v=(d,d,d)-\mathbf u-\mathbf r$ if $\eta=1$, $\mathbf
+v=\mathbf u$ if $\eta=2$. The average of the laws of $(\mathbf x,\mathbf
+r,\mathbf p,\mathbf u,\mathbf w)$ and $(\mathbf y,\mathbf r,\mathbf
+p,\mathbf v,\mathbf w)$ equals the law of $(\mathbf z,\mathbf s,\mathbf
+q,\mathbf r,\mathbf p)$ in the first system; this is stationarity for the
+enlarged set $G_0\cup G_1\cup G_2\cup\frac12G_1\cup\frac12G_2$.
+\item The third, used when $\eta=2$, is the system of Step~3 for the even
+elements divided by $2^{H}$, matched to $(\mathbf r,\mathbf p,\mathbf
+s,\mathbf q)$ in the first.
+\end{itemize}
+The inequalities are the energy bounds for $G_0$, $G_1$, $G_2$, $G_1\cup
+G_2$ and $T$, the upper and lower bounds for the triples of $G_0$ and of
+$G_1$ (divided by $2^H$), the sign statistics, and, for $\eta=1$, a bound
+for the product of the sums of signs of $G_0$ and of $\frac12G_1$, whose
+mean is $-2$ times the signed energy between $G_0$ and $G_1$. The energies
+between two of the sets are bounded by row sums: sums of the largest
+reciprocals of products $2^{j}x_1x_2$ with $x_1,x_2$ coprime, odd and at
+most $100$, and $j$ in the appropriate range, the truncation being checked
+by the program. For $(a,d,\eta)=(5,2,1)$ the cases $D(G_0)\le0.55$ and
+$D(G_0)>0.55$ are treated separately. In the second case the five odd
+elements lie in one class and are connected by pairs of reduced product
+at most $61$ (otherwise $D(G_0)\le A_{\mathrm{odd}}[4]+4/61$ or
+$D(G_0)\le A_{\mathrm{odd}}[2]+A_{\mathrm{odd}}[3]+6/61$, both below
+$0.55$); the program \texttt{oddlist4.py} generates the $175{,}609$
+primitive sets of five odd integers so connected, of which $25$ have
+energy above $0.55$, and the exact laws of the vectors $(\mathbf x,\mathbf
+y)$ for these $25$ sets (file \texttt{olaw4}, recomputed by
+\texttt{tightodd4.py}) enter the certificate as a further constraint. The
+program \texttt{checkallanc4.py}, with \texttt{finalanc4.py}, verifies
+$31$ rows: one for each $a\in\{4,5,6\}$, $1\le d\le10-a$ and
+$\eta\in\{1,2\}$, and two for $(5,2,1)$. The largest bound is less than
 $0.99941$.
 
-Steps 1--5 cover $245+1+6+10+3=265$ profiles, proving
-Theorem~\ref{thm:deg10}.
+\begin{proof}[Proof of Theorem~\ref{thm:deg10}]
+Steps 1 to 5 treat $245+1+6+10+3=265$ profiles, and by
+Table~\ref{app1013-tab:deg10} every count profile is treated exactly
+once.
+\end{proof}
 
 % ---------------------------------------------------------------------
 \subsection{Degree eleven}\label{sec:deg11}
@@ -601,166 +1101,265 @@ Theorem~\ref{thm:deg10}.
 If $|T|=11$ then $L(T)\ge0$.
 \end{theorem}
 
-\paragraph{A signed energy test.} Replace any pair score above $1582$ by
-$1582$. The quadratic $3144.4-847.6X+132.8\binom X2$ majorizes this score
-at counts $0,\dots,11$ for every triple weight up to $1000$. Its mean is
-$3144.4-847.6\cdot\tfrac{11}3+132.8(55+2E)/9$; adding for each exceptional
-pair its excess over $1582$ times its joint hit probability $(1+2\epsilon)/9$
-($\epsilon$ its signed energy) gives a sufficient test. In particular every
-degree-eleven set without an exceptional pair satisfies the inequality, by
-$E\le A[11]=4.1710358$.
+The proof treats the $341$ count profiles in eighteen stages, labelled
+\texttt{A} to \texttt{R}. All of them are computations in the sense of
+Section~\ref{sec:phases}. We first record a simple sufficient condition,
+then describe the ingredients which go beyond Section~\ref{sec:deg10}, and
+finally list the stages. The stage which treats each profile is recorded
+in Table~\ref{app1013-tab:deg11}.
 
-The remaining argument covers all $341$ count profiles in stages, each
-certified by Lemma~\ref{lem:dual}. We describe the ingredients and then
-list the stages.
+\paragraph{A test by the signed energy.} Let $h'$ be obtained from $h$ by
+replacing every value on a pair which exceeds $1.582$ by $1.582$. In
+thousandths, the quadratic $3144.4-847.6n+132.8\binom n2$ is at least
+$h'$ on every set of $n\le11$ elements: its values at $n=0,1,2,3$ are
+$3144.4$, $2296.8$, $1582$ and $1000$, and it is nonnegative for
+$4\le n\le11$. With $X=|T\cap S(t)|$ its mean is
+$3144.4-847.6\cdot\tfrac{11}3+132.8\,(55+2D^{\pm}(T))/9$, which is at most
+$1000$ when $D^{\pm}(T)\le5.14$. Since $D^{\pm}(T)\le A[11]<4.18$, every set
+of eleven integers in which no pair has a value of $h$ above $1.582$
+satisfies $L(T)\ge0$. This test is not needed for the stages below.
 
-\paragraph{Eleven units.} For $a\ge8$ the profile test suffices. For
-$1\le a\le7$ use $S,V,U$ of Step~5 with $a+d+e'=11$. Unit pair scores are
-at most $1582$ except at ratio $1\!:\!10$ ($2150$), and the only positive
-unit triples are $(1,4,7)$ and $(2,5,8)$ (scores $1000$, $384$); the
-function \texttt{upper11} uses the resulting type-dependent upper scores.
-Two savings are added. (i) For $h=1$, a column with one $A$ hit in each
-half phase, one $D$ hit and no $P$ hit involves two distinct odd entries,
-at most one of which is the unique odd ratio-ten partner of the $D$ entry;
-this saves $568$ per such column ($568/6000$ in $S$). (ii) For
-$(a,d,h)=(1,3,1),(1,4,1)$, an analogous argument on the four quarter
-phases $t/2+j/4$ saves $568/12000$ per qualifying column in $V$. The two
-savings concern disjoint deficit types. The program \texttt{full11.py}
-checks $98$ choices of $(a,d,h)$ with largest bound below $0.999796$.
+\paragraph{Eleven units (stage \texttt{B})} For $a\ge8$ the profile test
+of Step~1 suffices. For $1\le a\le7$ we use the three systems of Step~5,
+with sets $G_0,G_1,G_2$ of sizes $a$, $d$ and $11-a-d$. Among pairs of
+units only the ratio $1\!:\!10$ has a value above $1582$, namely $2150$,
+and the only triples of units with a positive value are $(1,4,7)$ and
+$(2,5,8)$, with values $1000$ and $384$; the upper bounds $F_\rho$ take
+into account which of the sets $G_0,G_1,G_2$ can contain the elements of
+such a pair or triple. Two further savings are used. (i) Let $\eta=1$, and
+consider a column which, at both the initial and the half-shifted phase,
+contains one element of $G_0$ and one element of $G_1$ and none of $G_2$.
+The element of $G_1$ is the same at both phases, the two elements of
+$G_0$ are different by Lemma~\ref{lem:exhaust}, and at most one of them is
+the unique odd integer in the ratio $1\!:\!10$ with the element of $G_1$.
+So at one of the two phases the value on the column is at most $1582$
+rather than $2150$, a saving of $568$. (ii) For $(a,d,\eta)=(1,3,1)$ and
+$(1,4,1)$ an analogous argument at the four phases $t/2+j/4$ saves $568$
+for each column with a prescribed pattern in the second system. The two
+savings concern disjoint sets of columns and phases. The program
+\texttt{full11.py} verifies $98$ rows, one for each $(a,d,\eta)$ with
+$1\le a\le7$ and $1\le d\le 11-a$; the largest bound is less than
+$0.999796$.
 
-\paragraph{Two layers at three.} For mixed profiles let $v$ be the least
-$3$-adic valuation among the nonunits and $i,j$ the numbers of odd and even
-nonunits of valuation exactly $v$. The law $S$ of the unit and nonunit
-counts is coupled to a law $V$ of the same form for the nonunits divided by
-$3^v$ (sizes $i,j,c-i,e-j$): adding, in each of its three columns, the
-unit counts to the higher counts, the average of the three resulting
-transition laws equals the transition law recorded in $S$ (shifting the
-phase by a half shifts the rescaled phase by a half since $3^v$ is odd).
-Only marginal laws are matched. A single minimal-layer nonunit hit
-$Z$ admits only finitely many mixed bonuses: if $9\mid Z$ only $431$ for
-the partner $Z/9$; if $Z=3u$ the singletons $4,5,8,10$ (bonuses
-$568,528,316,568$) and pairs $(1,5),(2,8),(1,10),(4,10)$ (bonuses
-$1000,1000,1000,785$) in units of $u$; for even $Z=6u$ these doubled and
-$(4,5)$ (bonus $1000$). The disjoint-choice maximum over the three columns
-is computed on the $1440$ cells of length $1/1440$ (every relevant endpoint
-denominator divides $1440$), with $2$-adic data clamped to finitely many
-classes. Two minimal-layer nonunit hits have upper score $1582$ when both
-are odd and $2150$ otherwise.
+\paragraph{Two layers at three (stage \texttt{F})} Let $c+c'\ge1$, let
+$\nu$ be the least $3$-adic valuation of a nonunit of $T$, and let $i$ and
+$j$ be the numbers of odd and even nonunits of valuation exactly $\nu$;
+we call them the \emph{minimal layer}. A first system records the counts
+of units and nonunits as in Section~\ref{sec:phases}. A second system of
+the same form is set up for the nonunits divided by $3^{\nu}$, in which
+the $i+j$ elements of the minimal layer are units. For each of the three
+columns of the second system, the counts of its units are added to the
+counts of its nonunits; the average of the three resulting laws equals the
+law of the nonunit counts recorded in the first system, because the
+rescaled phase $3^{\nu}t$ is uniform and, $3^{\nu}$ being odd, adding
+$\frac12$ to $t$ adds $\frac12$ to it. Only marginal laws are matched. The
+upper bounds $F_\rho$ use the following facts about a column which
+contains exactly one nonunit $\zeta$, from the minimal layer. If
+$9\mid\zeta$, the only value above the default is an excess of $431$ for
+the pair $\{\zeta/9,\zeta\}$. If $\zeta=3\xi$ with $3\nmid\xi$, the
+elements which can form with $\zeta$ a pair or triple of larger value are,
+in units of $\xi$, the single elements $4,5,8,10$ (excesses
+$568,528,316,568$) and the pairs $(1,5)$, $(2,8)$, $(1,10)$, $(4,10)$
+(excesses $1000,1000,1000,785$); if $\zeta$ is even, $\zeta=6\xi$, the
+same with all entries doubled, and the pair $(4,5)$ with excess $1000$.
+The largest total excess over disjoint choices in the three columns is
+computed on the $1440$ intervals of length $1/1440$ of the phase $\xi t$
+(every endpoint that occurs has denominator dividing $1440$), the
+$2$-adic valuations being reduced to finitely many cases. A column
+containing exactly two nonunits, both from the minimal layer, has value at
+most $1582$ if both are odd and at most $2150$ otherwise.
 
-\paragraph{The ratio $1\!:\!10$ among even nonunits.} Two even nonunits in
-the minimal layer can have primitive ratio $1\!:\!10$ (for example $6$ and
-$60$), so their pair must be allowed $2150$; a cap of $1582$ would be
-incorrect. Conditional checks recover $1582$: the directed graph
-$b\to10b$ on the minimal layer is a disjoint union of paths; with no edge
-the cap holds, and each marked path of $r$ vertices has an exact orbit law
-computed on $6\cdot10^{r-1}$ cells, fitted into the counts of $V$ without
-independence. Paths may begin at an odd vertex (encoded by negative
-length); after the first vertex all entries are even.
+\paragraph{The ratio $1\!:\!10$ among even nonunits.} Two even nonunits of
+the minimal layer can have reduced ratio $1\!:\!10$, for example $6$ and
+$60$, so that the value $2150$ must be allowed for such a pair. Some
+stages recover the bound $1582$ conditionally. Draw an arrow from $y$ to
+$10y$ whenever both are even nonunits of the minimal layer. The resulting
+directed graph is a disjoint union of paths. If it has no arrow the bound
+$1582$ holds. Otherwise a path with $r$ vertices is marked, and the exact
+joint law of its labels, which is computed on $6\cdot10^{r-1}$ intervals,
+is imposed as a constraint on the second system, without any assumption
+of independence. A path may begin at an odd element; all its other
+elements are even.
 
-\paragraph{Forced partners.} When a mixed gain above a cap of $568$ is
-possible, it requires one of nine exceptional partner pairs among
-$\{1,2,4,5,8,10\}\cdot u$. For a forced subset $F$ the exact law of the
-labels of $F$ together with the phase at which $Z$ hits is computed on the
-$1440$ cells, and each orbit (under column permutations and exchange of
-halves) is given its exact probability. A coverage program checks all
-$64$ support masks.
+\paragraph{Forced partners.} In some stages the total excess in a column
+is first bounded by $568$. A larger excess requires that $T$ contain,
+besides $\zeta=3\xi$, one of nine pairs of elements of
+$\{1,2,4,5,8,10\}\cdot\xi$. For a subset $Q$ of these six elements which is
+assumed present, the exact joint law of the labels of $Q$ and of the phase
+at which $\zeta$ lies in the columns is computed on the $1440$ intervals
+and imposed as a constraint. A separate program checks that the
+certificates cover all $64$ possibilities for the set of elements present.
 
-\paragraph{Coverage.} The stages and their certificates are as follows.
-Profiles are $(m,c,a)$; ``max'' is the largest certified upper bound on
-$\sigma\E h$.
-\begin{center}
-\footnotesize
-\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}p{3.3cm}rrp{5.0cm}l@{}}
+\paragraph{The stages.} Table~\ref{deg1013-tab:stages11} lists the stages
+with the programs which verify them. The column ``profiles'' gives the
+number of count profiles first completed by the stage and the cumulative
+total, and the last column gives the largest upper bound for
+$\sigma\,\E\,h$ obtained from the rows of the stage.
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lp{3.6cm}rrp{5.6cm}l@{}}
 \toprule
-Stage & new & total & programs, rows & max\\
+ & stage & \multicolumn{2}{c}{profiles} & programs and numbers of rows & largest bound\\
 \midrule
-Profile test & 159 & 159 & \texttt{other.py}; 531 rows on $2{,}533{,}593$ states (audit) & $<1$\\
-Eleven units, $a\le7$ & 7 & 166 & \texttt{full11.py}; 98 rows & $<0.999796$\\
-Two-phase savings: $(3,4,0)$, $(3,5,0)$, $(3,6,0)$, $(6,0,4)$, $(9,0,5)$, $(9,0,6)$, $(10,0,7)$ & 7 & 173 & \texttt{seven11.py} & $<2987/3000$\\
-Ten units, one nonunit: $(a,c)=(0,1)$, $(2,0)$, $(3,0)$, $(4,0)$, $(5,0)$, $(6,0)$, $(6,1)$, $(7,1)$, $(1,1)$ & 9 & 182 & \texttt{last11.py}; 112 rows; \texttt{energyA3.py}, \texttt{energyP6.py}, \texttt{testP6.py} & $<0.999797$\\
-$(10,0,1)$ & 1 & 183 & \texttt{zcap11.py}, \texttt{zlink11.py}, \texttt{zfour11.py}, \texttt{zdrop11.py}, \texttt{zforced11.py} & $<0.999190$\\
-Two layers at three and refinements & 139 & 322 & 14 verifier groups, 3623 rows (\texttt{hcheck5.py}, \texttt{hfour5.py}, \texttt{gs5.py}, \texttt{pcheck5.py}, \texttt{hdlb5.py}, \texttt{w5.py}, \texttt{we5.py}, \texttt{depw5.py}, \texttt{depwe5.py}, \texttt{qz5.py}, \texttt{depqz5.py}, \dots); \texttt{coverage.py} & $<0.999940$\\
-$(10,1,4)$, $(10,1,5)$; ratio-ten graphs; $(9,2,2)$ & 9 & 331 & \texttt{vten5.py}, \texttt{coverten5.py} (16+6+55 rows); \texttt{noedge5.py}, \texttt{groupverify5.py}, \texttt{farverify5.py}, \texttt{precise5.py}; \texttt{jointverify5.py} (28 rows) & $<0.999940$\\
-$(8,2,2)$, $(6,3,0)$ & 2 & 333 & \texttt{mixedcheck5.py}; 60+24 and 132+180 rows & $<0.999940$\\
-$(9,0,1)$ & 1 & 334 & \texttt{highct5}, \texttt{p6test5.py}; 31+2 rows & $<0.999905$\\
-$(8,1,2)$ & 1 & 335 & \texttt{verify812.py}; 59+60+1+14 rows & $<0.999939$\\
-$(9,1,2)$ & 1 & 336 & \texttt{verify912.py}; 41+12+3+14+10 rows & $<0.999939$\\
-$(7,1,2)$ & 1 & 337 & \texttt{verify712}; 68+129 ordinary, 3 capped, 11+9 forced & $<0.999939$\\
-$(6,1,2)$ & 1 & 338 & \texttt{s612/verify.py}; 94 rows and one fixed list & $<0.999938$\\
-$(7,2,2)$ & 1 & 339 & \texttt{s722verify.py}; 92+90 rows & $<0.999933$\\
-$(10,1,2)$, $(10,1,3)$ & 2 & 341 & \texttt{s101verify.py}; 172 and 104 rows & $<0.999958$\\
+\texttt{A} & Profile test & 159 & 159 & \texttt{other.py}; 531 rows on $2{,}533{,}593$ states & $<0.999726$\\
+\texttt{B} & Eleven units, $a\le7$ & 7 & 166 & \texttt{full11.py}; 98 rows & $<0.999796$\\
+\texttt{C} & Two-phase savings & 7 & 173 & \texttt{seven11.py}; 7 rows & $<2987/3000$\\
+\texttt{D} & Ten units, one nonunit & 9 & 182 & \texttt{last11.py}; 112 rows; \texttt{energyA3.py}, \texttt{energyP6.py}, \texttt{testP6.py} & $<0.999797$\\
+\texttt{E} & $(10,0,1)$ & 1 & 183 & \texttt{remaining10.py}; 16 rows; \texttt{zcap11.py}, \texttt{zlink11.py}, \texttt{zfour11.py}, \texttt{zdrop11.py}, \texttt{zforced11.py} & $<1$ (see below)\\
+\texttt{F} & Two layers at three & 139 & 322 & 14 verifier groups, 3623 rows (Table~\ref{app1013-tab:groups}) & $<0.999940$\\
+\texttt{G} & $(10,1,4)$, $(10,1,5)$ & 2 & 324 & \texttt{vten5.py}, \texttt{coverten5.py}; $16+6+55$ rows & $<0.999940$\\
+\texttt{H} & $(6,3,2)$ & 1 & 325 & \texttt{noedge5.py}, \texttt{edgefinal5.py}; $4+5+3$ rows & $<0.999919$\\
+\texttt{I} & $(6,1,0)$, $(6,2,2)$, $(7,1,0)$, $(7,1,3)$, $(8,0,1)$ & 5 & 330 & \texttt{groupverify5.py}; 13 rows; \texttt{farverify5.py} with \texttt{precise5.py}; $4+15+6$ rows & $<0.999931$\\
+\texttt{J} & $(9,2,2)$ & 1 & 331 & \texttt{jointverify5.py}; 28 rows & $<0.999906$\\
+\texttt{K} & $(8,2,2)$, $(6,3,0)$ & 2 & 333 & \texttt{mixedcheck5.py}; $60+24$ and $132+180$ rows & $<0.999940$\\
+\texttt{L} & $(9,0,1)$ & 1 & 334 & \texttt{verify901.py}; $31+2+1$ rows; \texttt{ultra6.py} & $<0.999905$\\
+\texttt{M} & $(8,1,2)$ & 1 & 335 & \texttt{verify812.py}; $59+60+1+14$ rows & $<0.999939$\\
+\texttt{N} & $(9,1,2)$ & 1 & 336 & \texttt{verify912.py}; $41+12+3+14+10$ rows & $<0.999939$\\
+\texttt{O} & $(7,1,2)$ & 1 & 337 & \texttt{verify712.py}; $68+129+3+11+9$ rows & $<0.999939$\\
+\texttt{P} & $(6,1,2)$ & 1 & 338 & \texttt{s612/verify.py}; 94 rows and one fixed set & $<0.999938$\\
+\texttt{Q} & $(7,2,2)$ & 1 & 339 & \texttt{s722verify.py}; $92+90$ rows & $<0.999933$\\
+\texttt{R} & $(10,1,2)$, $(10,1,3)$ & 2 & 341 & \texttt{s101verify.py}; 172 and 104 rows & $<0.999958$\\
 \bottomrule
 \end{tabular}
-\end{center}
-The exact maxima for $(6,1,2)$, $(7,2,2)$, $(10,1,2)$ and $(10,1,3)$ are
+\caption{The stages of the proof of Theorem~\ref{thm:deg11}. The stage of
+each individual profile is recorded in Appendix~\ref{app:deg1013}.}\label{deg1013-tab:stages11}
+\end{table}
 
+The exact largest bounds in stages \texttt{P}, \texttt{Q} and
+\texttt{R} are
 \[
-\tfrac{24998449294581}{25000000000000},\quad \tfrac{24998302438637}{25000000000000},\quad \tfrac{149993614245793}{150000000000000}\quad\text{and}\quad \tfrac{37498341698813}{37500000000000}.
+\tfrac{24998449294581}{25000000000000},\quad
+\tfrac{24998302438637}{25000000000000},\quad
+\tfrac{149993614245793}{150000000000000}\quad\text{and}\quad
+\tfrac{37498341698813}{37500000000000},
 \]
-The cumulative totals above are those of the successive replay stages; the assignment of individual profiles to verifier groups is recorded in the archives listed in Appendix~\ref{app:replay}.
+the last two for $(10,1,2)$ and $(10,1,3)$ respectively. In stage
+\texttt{E} the largest bound among the $16$ rows of
+\texttt{remaining10.py} is less than $0.999755$, and the bound for the
+last branch described below is less than $0.999190$; for the other
+branches only the fact that each bound is less than $1$ is recorded.
 
-We record the key facts used in the later stages.
+We add some details on individual stages.
 \begin{itemize}[leftmargin=*]
-\item \emph{Fixed unit lists.} If all four units earn bonuses from a single
-nonunit hit, the primitive unit list lies in \texttt{force}$(4)$, a list of
-$17$ possibilities. For a fixed unit list $W$ of size $m$ and
-$N=11-m$, for real $\lambda$ and $\tau\ge0$ the required mean divided by $3000$ is at most
-$\bigl(\E\max_{0\le q\le N}(Y(q)-\lambda q-\tau\binom q2)+\lambda N/3+\tau(\binom N2+2\cdot
-2.165625)/9\bigr)/3000$, with $Y(q)$ the upper column score at $q$ nonunit
-hits (the energy of the $N\le7$ nonunits is bounded by $A[7]=2.165625$). With $(\lambda,\tau)=(-2450,560)$, $(-2100,525)$, $(-1500,400)$
-and $(-2100,460)$ respectively this gives $9651/10000$ for \texttt{force}$(4)$, $450073/480000$
-and $415889/540000$ for \texttt{force}$(5)$ and \texttt{force}$(6)$, and
-$2466211/2520000$ for the $15$ high-energy four-unit lists of classes
-$(4,4,0)$, $(4,4,2)$ (\texttt{verifyU5.py}).
-\item \emph{High-energy six-entry lists.} In the branch $(a,d,h)=(1,3,1)$ of
-the ten-unit profile with $(a,c)=(1,1)$, and in the branch $j=2$, $d=2$,
-$h=1$ of $(9,0,1)$, a six-entry group $P$ of energy above $1.57$, resp.\ $1.54$, is
-connected under reduced products at most $20$; among $389083$ primitive
-six-entry candidates exactly $11$, resp.\ $16$, exceed the cutoff
-(\texttt{energyP6.py}, \texttt{ultra6.py}), and their exact laws enter as
-potentials (bounds below $0.918$ and $0.999781$).
-\item \emph{The case $(10,0,1)$} (one odd unit $A$, one even nonunit $z$).
-For $h=1$, $d\in\{2,3\}$ fix the $2$-adic valuation $q$ of $z$. The
-$7$-term $A,P$ cross energy uses the smallest denominators
-$4,16,28,28,40,40,52,52$; absence of $4A$ gives a saving $3/13$; otherwise
-absence of the triple $(4,5,6)$ is used; finally the forced configuration
-$z=6u$, $A=5u$, $4u,20u\in P$ has pair energy $-1/5$ and cross term
-$-1/20$.
-\item \emph{Two odd nonunits, $(9,2,2)$.} At a column containing an even
-unit, at most one of two single-nonunit phases can receive a mixed gain;
-all eight allocations of columns to phases are tried.
+\item \emph{Stage \texttt{C}.} The seven profiles are $(3,4,0)$,
+$(3,5,0)$, $(3,6,0)$, $(6,0,4)$, $(9,0,5)$, $(9,0,6)$ and $(10,0,7)$. The
+profile test is strengthened by saving (i) above, applied without
+distinguishing $G_1$ and $G_2$, and by an analogous saving for columns
+which at both phases contain one even unit, one odd nonunit and nothing
+else.
+\item \emph{Stage \texttt{D}.} The nine profiles are $(10,c,a)$ with
+$(c,a)=(1,0)$, $(0,2)$, $(0,3)$, $(0,4)$, $(0,5)$, $(0,6)$, $(1,6)$,
+$(1,7)$ and $(1,1)$. The three systems of Step~5 are augmented by the
+position of the nonunit. For $(10,1,1)$ in the branch $(d,\eta)=(3,1)$ the
+six elements of $G_2$ are treated separately according to whether
+$D(G_2)\le1.57$. If $D(G_2)>1.57$, the set $G_2$ is connected by pairs of
+reduced product at most $20$ (otherwise $D(G_2)\le A[i]+A[6-i]+i(6-i)/21
+<1.57$ for some $i\le3$); among the $389{,}083$ primitive sets of six
+integers so connected, exactly $11$ have energy above $1.57$
+(\texttt{energyP6.py}), and their exact laws enter as constraints
+(\texttt{testP6.py}; bound below $0.918$). A similar but smaller
+enumeration (\texttt{energyA3.py}) is used for $(10,0,3)$ in the branch
+$(d,\eta)=(3,1)$: the only primitive triple of odd units with energy above
+$0.27$ is $(1,7,49)$.
+\item \emph{Stage \texttt{E}}, $(10,0,1)$: one odd unit $x_0$ and one even
+nonunit $\zeta$. For $\eta=2$, and for $\eta=1$ with $d\notin\{2,3\}$,
+the method of stage \texttt{D} applies ($16$ rows). For $\eta=1$ and
+$d\in\{2,3\}$ the cases are distinguished by the $2$-adic valuation of
+$\zeta$, and for $d=2$ further as follows. The set $G_2$ has seven
+elements, and the reduced products of $x_0$ with the elements of $G_2$
+that contribute to the energy are, in increasing order, at least
+$4,16,28,28,40,40,52$, the next possible value being $52$ again. If
+$4x_0\notin T$, the first term $\frac14$ is replaced by $\frac1{52}$, a
+saving of $\frac3{13}$. If $4x_0\in T$ but $T$ contains no triple with
+reduced form $(4,5,6)$, the corresponding excess is deleted. In the
+remaining case $\zeta=6\xi$, $x_0=5\xi$ and $4\xi,20\xi\in G_2$; then the
+pair $\{4\xi,20\xi\}$ contributes $-\frac15$ to the signed energy of $G_2$
+and the pair $\{x_0,4\xi\}$ contributes $-\frac1{20}$ to the signed energy
+between $x_0$ and $G_2$, and the certificate uses these values.
+\item \emph{Stage \texttt{F}.} The $3623$ rows are distributed over
+fourteen groups of certificates, which differ in the refinements used:
+the systems of Step~5 for the units, the sign statistics, and finer
+records of which nonunits in a column belong to the minimal layer. A
+profile $(m,c,a)$ is completed when, for every admissible pair
+$(i,j)\ne(0,0)$, either a row for $(m,c,a,i,j)$ is present or rows for
+$(m,c,a,i,j,d,\eta)$ are present for all $1\le d\le m-a$ and
+$\eta\in\{1,2\}$ (some of the latter being subdivided further).
+Table~\ref{app1013-tab:stageF} records, for each of the $139$ profiles,
+the groups which carry its rows.
+\item \emph{Fixed sets of units} (used in stage \texttt{F}). If the units
+of $T$ form, up to dilation, a known set $U_0$ of $m$ integers, the
+expectation can be bounded directly. For $n'\ge0$ let $\Psi(n')$ be an upper
+bound, depending on $t$, for the sum of the values over the three columns
+when $n'$ nonunits lie in the columns. Since the number of nonunits in the
+columns has mean $(11-m)/3$ and the nonunits have energy at most
+$A[7]=2.165625$ (as $11-m\le7$), for all real $\theta$ and all $\tau\ge0$
+the required mean of the sum over three columns is at most
+\[
+\E\max_{0\le n'\le 11-m}\Bigl(\Psi(n')-\theta n'-\tau\tbinom{n'}2\Bigr)
++\theta\,\frac{11-m}3+\tau\,\frac{\binom{11-m}2+2\cdot2.165625}9 ,
+\]
+which must be at most $3000$. If every unit of a set of four units forms a
+pair or triple of larger value with one nonunit, the set of units is one
+of $17$ explicit sets; for these, $(\theta,\tau)=(-2450,560)$ gives a
+bound of $9651/10000$ for the mean value of $\sigma h$. The analogous
+families of sets of five and of six units, with $(\theta,\tau)=
+(-2100,525)$ and $(-1500,400)$, give $450073/480000$ and $415889/540000$,
+and the $15$ sets of four units of energy above $0.59$ which arise for
+the profiles $(4,4,0)$ and $(4,4,2)$, with $(\theta,\tau)=(-2100,460)$,
+give $2466211/2520000$ (\texttt{verifyU5.py}).
+\item \emph{Stage \texttt{J}}, $(9,2,2)$: two odd nonunits. In a column
+containing an even unit, at most one of two phases, each with a single
+nonunit in the columns, can have a pair or triple of larger value formed
+with that unit; all eight allocations of the columns to the phases are
+tried.
+\item \emph{Stage \texttt{L}}, $(9,0,1)$. Of the $32$ branches, $31$ are
+verified directly. In the last ($j=2$, $d=2$, $\eta=1$) the set $G_2$ has
+six elements. If $D(G_2)\le1.54$ two rows suffice, according to whether
+the two nonunits have reduced ratio $1\!:\!10$. If $D(G_2)>1.54$, the set
+$G_2$ is connected by pairs of reduced product at most $20$; among the
+$389{,}083$ primitive sets exactly $16$ have energy above $1.54$
+(\texttt{ultra6.py}), and their exact laws enter as constraints (bound
+below $0.999781$).
 \end{itemize}
-This proves Theorem~\ref{thm:deg11}.
 
-\begin{remark}[Alternative sufficient conditions]
-Two further sufficient conditions for $5\le k\le 11$, not needed for the
-coverage above, are proved in Section~\ref{sec:deg45}: the inequality holds
-whenever the rational span $W$ of the integer relations with
-coefficients at most $1600$ has $\dim W\le2$ (\texttt{ranktwo.py}; upper
-bounds $134$ and $203$ thousandths for $k=10,11$ before a smoothing error of
-$18000k/801$), and under codimension conditions on $W(H)$ checked in
-\texttt{basis.py} ($k=10$: $H=10000$, codimension $\ge4$, $23$ cases,
-bound $962$; $k=11$: $H=42000$, codimension $\ge4$, $34$ cases, bound
-$990$).
-\end{remark}
+\begin{proof}[Proof of Theorem~\ref{thm:deg11}]
+The stages \texttt{A} to \texttt{R} complete
+$159+7+7+9+1+139+2+1+5+1+2+1+1+1+1+1+1+2=341$ count profiles, and by
+Table~\ref{app1013-tab:deg11} every count profile is treated exactly
+once.
+\end{proof}
 
-\begin{remark}[Corrections recorded in the audit]\label{rem:audit1013}
-\leavevmode
+\begin{remark}[Verification notes]\label{rem:audit1013}
+The independent re-checking of the computations of this section is
+described in Section~\ref{sec:ai}. We record here the points which bear
+on the mathematics.
 \begin{enumerate}[label=(\alph*),leftmargin=*]
-\item Even nonunits of the minimal layer may have primitive ratio
-$1\!:\!10$ (e.g.\ $6,60$, score $2150$); the general verifiers allow $2150$
-and only the conditional graph checks recover $1582$.
-\item Some exploratory lines in the logs of the $(10,0,1)$ branches exceed
-one; they certify no branch and are not used. \texttt{subcases.py} checks
-the successful lines.
-\item For $(7,1,2)$ the archived logs contain only overlapping partial runs
-of the $129$ path rows; the audit ran both halves of \texttt{verify712} in
-full.
-\item The doubled label must be read at $2(t+j/3)$, not at $2t+j/3$ (see
-Section~\ref{sec:phases}); the audit regenerated all $44$ forced laws for
-the $246$ forced rows with this convention.
-\item In the exceptional row $k=m=12$, the cut constant for primes above
-$31$ is $1/37$ here and $1/35$ in the audit; both
-suffice (item (ii) of the proof of Proposition~\ref{prop:k12m12}).
+\item \emph{The ratio $1\!:\!10$ among even nonunits.} An earlier version
+of stage \texttt{F} bounded the value of every pair of nonunits of the
+minimal layer by $1582$. This is incorrect for even nonunits such as $6$
+and $60$. The certificates used here allow $2150$ for such pairs, and the
+bound $1582$ is used only under the conditions stated above.
+\item \emph{The convention for the doubled phase.} The label of an element
+$x$ at the doubled phase is the index $j$ with $x\in S(2(t+j/3))$, and
+not the index with $x\in S(2t+j/3)$; the two differ by $j\mapsto-j$. The
+exact joint laws used for forced partners ($44$ distinct laws, for $246$
+rows) were recomputed with the correct convention.
+\item \emph{Rows which are not used.} Some archived logs of stage
+\texttt{E} contain rows of exploratory branches whose bound exceeds $1$.
+These rows are not part of the proof; the rows which are used are those
+described above, and each has a bound below $1$.
+\item \emph{Stage \texttt{O}.} The archived logs for $(7,1,2)$ record two
+overlapping partial runs of the $129$ rows of the second group; the
+complete verification is obtained by running \texttt{verify712.py} with
+each of its two arguments.
+\item \emph{Independent recomputations.} The table of
+Lemma~\ref{lem:energy-table}, the $72$ sets of
+Proposition~\ref{prop:k12m12} together with the minimum of $L$ over them,
+the certificates of Proposition~\ref{prop:deg1213} and the profile tests
+of stages \texttt{A} and of Step~1 were recomputed by programs written
+independently of those named above; for the $72$ sets the reconstruction
+covers steps (v) to (vii) of the proof.
 \end{enumerate}
 \end{remark}

@@ -2,28 +2,29 @@
 
 **Claim.** Every sum-intersecting family 𝓕 of subsets of [n] satisfies |𝓕| ≤ 2ⁿ⁻², for every n. This is Conjecture 1.2 of A. Berger and N. Mani, [*On sum-intersecting families of positive integers*](https://arxiv.org/abs/2304.14167). The bound is attained by all supersets of {1, 2}.
 
-**Status (20 Dec 2026).**
-- **Complete:** the written proof is complete and every case is computer-checked in exact arithmetic.
-- **Audited:** an independent AI audit (sixteen rounds) passed on every item.
-- **Not refereed and not fully formalised in Lean.** Human scrutiny is welcome: please open an issue.
+**Status (20 Dec 2026): claimed proof, awaiting independent verification.**
+- **Complete:** every degree has either a written proof or a certificate that passes in exact arithmetic. Degrees 1–3 and ≥ 14 are proved in full in the paper, by hand.
+- **Checked so far by program and by automated (AI) audit**, not yet by an independent mathematician and not refereed. The proof was obtained with extensive use of AI agents directed by the author; the paper's Section 11 says exactly what was checked and how.
+- **Independent evidence:** L(T) ≥ 0 was verified directly for every T ⊆ {1,…,30} (`checks/exhaustive30.cpp`, exact arithmetic, written from the multiplier table alone) and by branch and bound for every T ⊆ {1,…,50}.
+- Scrutiny is welcome: please open an issue.
 
-**Start here:** [`paper/berger-mani.pdf`](paper/berger-mani.pdf) is the full paper (41 pages; LaTeX source in `paper/`). For a quick overview, read the 4-page summary [`paper/summary/berger-mani-summary.pdf`](paper/summary/berger-mani-summary.pdf) or [`paper.md`](paper.md).
+**Start here:** [`paper/berger-mani.pdf`](paper/berger-mani.pdf) is the paper (LaTeX source in `paper/`). Sections 1–4 and 8 are short and self-contained; Sections 5–7 and Appendices B–D describe the case analysis and the certificates for degrees 4–13.
 
 ## How the proof works, in one paragraph
 
-Berger and Mani's signed Fourier method reduces the conjecture to one inequality, L(T) ≥ 0, for every finite set T of positive integers. It uses the random sum-free set {x : {xt} ∈ [1/3, 2/3)}. We give an explicit signed multiplier on sets of size ≤ 3 (37 table values) and prove the inequality:
-- **by written arguments** in degrees 1–5 and ≥ 10, with small exact computations;
+Berger and Mani's linear programming method reduces the conjecture to one inequality, L(T) ≥ 0, for every finite set T of positive integers. It uses the random sum-free set {x : {xt} ∈ [1/3, 2/3)}. We give an explicit signed multiplier on sets of size ≤ 3 (37 table values) and prove the inequality:
+- **by hand** in degrees 1–3 and ≥ 14 (one small finite check in degree 3);
+- **by case analysis closed with exact computations**, some of them large, in degrees 4–5 and 10–13;
 - **by 525 exact certificates** in degrees 6–9, one per normalised profile (71 + 105 + 148 + 201).
-
-A separate exhaustive check confirms the multiplier on every ground set up to n = 50.
 
 ## Repository layout
 
 | Path | What it is |
 |---|---|
-| `paper.md` | Readable write-up: statement, method, structure of the proof, audit, credits |
+| `paper/` | The paper (PDF and LaTeX source) |
+| `checks/` | Independent exact check of the multiplier on every subset of {1,…,30}, with its output |
 | `proof/proof-draft.md` | Full proof (long: every case and table) |
-| `proof/audit.md` | Independent adversarial audit, newest review first |
+| `proof/audit.md` | Record of the automated (AI) audit, newest review first |
 | `replay/REPLAY.md` | How to replay every certificate. Start here, then `HOW*.md` |
 | `replay/SHA256SUMS-replay-archives.txt` | Digests of the 11 replay archives and the research archive |
 | `lean/BergerMani-conditional.lean` | Lean 4 check of the reduction (conditional on the numerical bounds) |

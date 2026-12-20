@@ -1,0 +1,339 @@
+\section{Centred triple products: proofs and exception lists}\label{app:deg45}
+
+This appendix contains the proofs of the two analytic estimates of Section~\ref{sec:deg45} (Lemmas~\ref{lem:plane} and~\ref{lem:second}) and the precise statements, with proofs, of the bounds on centred triple products that are quoted there with finite lists of exceptions. Each of the latter has the same shape: an exact computation covers all triples up to a stated maximum, and a written argument covers all larger triples. We state for each list the class of triples, the cutoff and the argument beyond the cutoff.
+
+We use the notation of \S\ref{ssec:45tools}: $\psi=3\cdot\mathbf 1_{[1/3,2/3)}-1$ on $\mathbb R/\mathbb Z$, $\theta(v)=\int_0^1\psi(v_1t)\psi(v_2t)\psi(v_3t)\,dt$ for a triple $v$ of positive integers, and, for an integer vector $r$ with $p(r)=|r_1r_2r_3|$, the plane value $\kappa(r)=-\chi(p(r))/p(r)$ if $p(r)\ne0$ and $3\nmid p(r)$, and $\kappa(r)=0$ otherwise. We write $e(x)=e^{2\pi ix}$ and $\mathbb T=\mathbb R/\mathbb Z$. The function $\psi$ takes the values $-1$ and $2$, has mean zero, and satisfies $\psi(-x)=\psi(x)$ except at $x\in\{1/3,2/3\}$.
+
+\subsection{Three preliminary lemmas}\label{app45-prelim}
+
+\begin{lemma}[Grid identity]\label{lem:app45-grid}
+Let $b\ge1$ be an integer and $y\in\mathbb R$. Then
+\[
+\sum_{j=0}^{b-1}\psi\Bigl(\frac{y+j}{b}\Bigr)=\chi(b)\,\psi(y),
+\]
+where $\chi(b)=0$ if $3\mid b$.
+\end{lemma}
+
+\begin{proof}
+Both sides are $1$-periodic in $y$, so let $0\le y<1$. The number of $j\in\{0,\dots,b-1\}$ with $(y+j)/b\in[1/3,2/3)$ is the number of integers in $[b/3-y,\,2b/3-y)$, namely $\lceil 2b/3-y\rceil-\lceil b/3-y\rceil$. If $b=3q$ this is $q$. If $b=3q+1$ it is $q+\lceil 2/3-y\rceil-\lceil 1/3-y\rceil=q+\mathbf 1_{[1/3,2/3)}(y)$. If $b=3q+2$ it is $q+\lceil 4/3-y\rceil-\lceil 2/3-y\rceil=q+1-\mathbf 1_{[1/3,2/3)}(y)$. The left side of the identity is three times this count minus $b$, which is $0$, $\psi(y)$ and $-\psi(y)$ in the three cases.
+\end{proof}
+
+For a primitive vector $r\in\mathbb Z^3$ let $H_r=\{\vartheta\in\mathbb T^3: r\cdot\vartheta=0\}$, a closed subgroup of $\mathbb T^3$, and let $m_r$ be its normalised Haar measure. Since $r$ is primitive there is a matrix $A\in\mathrm{GL}_3(\mathbb Z)$ with first row $r$. The automorphism $\vartheta\mapsto A\vartheta$ of $\mathbb T^3$ maps $H_r$ onto $\{\varphi:\varphi_1=0\}$. Hence $H_r$ is a two-dimensional torus, and a character $\vartheta\mapsto e(n\cdot\vartheta)$, $n\in\mathbb Z^3$, is trivial on $H_r$ exactly when $n\in\mathbb Zr$.
+
+\begin{lemma}[Identification of the law]\label{lem:app45-law}
+Let $r\in\mathbb Z^3$ be primitive and let $\mu$ be a Borel probability measure on $\mathbb T^3$ with $\int e(n\cdot\vartheta)\,d\mu(\vartheta)=1$ for $n\in\mathbb Zr$ and $=0$ for all other $n\in\mathbb Z^3$. Then $\mu=m_r$.
+\end{lemma}
+
+\begin{proof}
+The integral of a nontrivial character of a compact group against Haar measure vanishes, so by the remark above $m_r$ has the same Fourier coefficients as $\mu$. A finite Borel measure on $\mathbb T^3$ is determined by its Fourier coefficients, because trigonometric polynomials are uniformly dense in the continuous functions.
+\end{proof}
+
+\begin{lemma}[Plane mean]\label{lem:app45-mean}
+Let $r\in\mathbb Z^3$ be primitive with at least two nonzero coordinates. Then each coordinate $\vartheta_i$ is uniformly distributed on $\mathbb T$ under $m_r$, and
+\[
+\int\psi(\vartheta_1)\psi(\vartheta_2)\psi(\vartheta_3)\,dm_r(\vartheta)=\kappa(r).
+\]
+\end{lemma}
+
+\begin{proof}
+The coordinate map $\vartheta\mapsto\vartheta_i$ is a continuous homomorphism from the connected group $H_r$ to $\mathbb T$, so its image is $\{0\}$ or $\mathbb T$. The image is $\{0\}$ only if the $i$th coordinate character is trivial on $H_r$, that is, only if $r=\pm e_i$, which is excluded. Thus the map is onto, and the image of Haar measure under a surjective continuous homomorphism is Haar measure.
+
+Suppose first that some $r_i$ vanishes, say $r_3=0$. Then $H_r=H'\times\mathbb T$ with $H'=\{(\vartheta_1,\vartheta_2):r_1\vartheta_1+r_2\vartheta_2=0\}$, the measure $m_r$ is the product of the two Haar measures, and the integral vanishes because $\int_{\mathbb T}\psi=0$. This agrees with $\kappa(r)=0$.
+
+Now let $p=|r_1r_2r_3|\ne0$. Consider the endomorphism $\rho(\vartheta)=(r_1\vartheta_1,r_2\vartheta_2,r_3\vartheta_3)$ of $\mathbb T^3$ and the subgroup $H_0=\{x\in\mathbb T^3:x_1+x_2+x_3=0\}$. Clearly $\rho(H_r)\subseteq H_0$. Conversely, given $x\in H_0$ choose $\vartheta_i$ with $r_i\vartheta_i=x_i$; then $r\cdot\vartheta=0$. So $\rho$ maps $H_r$ onto $H_0$, and $\rho_*m_r$ is the Haar measure $m_0$ of $H_0$. The kernel $K=\{\vartheta:r_i\vartheta_i=0\text{ for all }i\}$ has $p$ elements and is contained in $H_r$. Since $m_r$ is invariant under translation by $K$, for $f=\psi\otimes\psi\otimes\psi$ we have $\int f\,dm_r=\int\bar f\,dm_r$, where
+\[
+\bar f(\vartheta)=\frac1p\sum_{\eta\in K}f(\vartheta+\eta)=\prod_{i=1}^3\frac1{|r_i|}\sum_{j=0}^{|r_i|-1}\psi\Bigl(\vartheta_i+\frac{j}{|r_i|}\Bigr)=\frac{\chi(p)}{p}\prod_{i=1}^3\psi\bigl(|r_i|\vartheta_i\bigr)
+\]
+by Lemma~\ref{lem:app45-grid} and the multiplicativity of $\chi$. Put $x=\rho(\vartheta)$. Then $\psi(|r_i|\vartheta_i)=\psi(\pm x_i)=\psi(x_i)$ unless $x_i\in\{1/3,2/3\}$, and this exceptional set is $m_0$-null because each coordinate of $H_0$ is uniformly distributed. Therefore
+\[
+\int f\,dm_r=\frac{\chi(p)}{p}\int\psi(x_1)\psi(x_2)\psi(x_3)\,dm_0(x)=\frac{\chi(p)}{p}\,\E\,\psi(X_1)\psi(X_2)\psi(X_1+X_2),
+\]
+where $X_1,X_2$ are independent and uniform on $\mathbb T$ and we used $\psi(-X_1-X_2)=\psi(X_1+X_2)$ almost surely. The three events $X_1\in[1/3,2/3)$, $X_2\in[1/3,2/3)$ and $X_1+X_2\in[1/3,2/3)$ have probability $1/3$ each and are pairwise independent, since $X_1$, $X_2$ and $X_1+X_2$ are pairwise independent. They cannot all hold, by the computation in Lemma~\ref{lem:sumfree}. Expanding the product of the three factors $3\cdot\mathbf 1-1$ gives the expectation $27\cdot0-9\cdot3\cdot\tfrac19+3\cdot3\cdot\tfrac13-1=-1$. Hence $\int f\,dm_r=-\chi(p)/p=\kappa(r)$.
+\end{proof}
+
+\subsection{Proof of the plane estimate (Lemma~\ref{lem:plane})}\label{app45-plane}
+
+The statement is symmetric under permutations of the coordinates, so we may take $k=3$, $i=1$, $j=2$. Since $v$ has positive entries and $r\cdot v=0$, the vector $r$ has at least two nonzero coordinates.
+
+\emph{Step 1: an averaging identity.} Put $w=(r_2,-r_1,0)/v_3$ and let $t$ be uniform on $[0,1)$ and $s$ uniform on $[-1/2,1/2]$, independently. Let $\mu$ be the law of $tv+sw$ modulo $\mathbb Z^3$. For $n\in\mathbb Z^3$,
+\[
+\int e(n\cdot\vartheta)\,d\mu(\vartheta)=\int_0^1e(t\,n\cdot v)\,dt\int_{-1/2}^{1/2}e(s\,n\cdot w)\,ds .
+\]
+The first factor is $1$ if $n\cdot v=0$ and $0$ otherwise. Suppose $n\cdot v=0$. Then $n$ and $r$ are both orthogonal to $v$, so $n\times r=\lambda v$ for some rational $\lambda$, and $\lambda\in\mathbb Z$ because $n\times r$ is integral and $v$ is primitive. The third coordinate of this identity reads $n_1r_2-n_2r_1=\lambda v_3$, that is, $n\cdot w=\lambda$. Hence the second factor is $1$ if $\lambda=0$ and $0$ otherwise, and $\lambda=0$ holds exactly when $n$ is parallel to $r$, that is, when $n\in\mathbb Zr$. By Lemma~\ref{lem:app45-law}, $\mu=m_r$. With
+\[
+\Phi(\alpha_1,\alpha_2)=\int_0^1\psi(v_1t+\alpha_1)\,\psi(v_2t+\alpha_2)\,\psi(v_3t)\,dt ,
+\]
+Fubini's theorem and Lemma~\ref{lem:app45-mean} give
+\begin{equation}\label{eq:app45-avg}
+\int_{-1/2}^{1/2}\Phi\Bigl(\frac{sr_2}{v_3},-\frac{sr_1}{v_3}\Bigr)ds=\kappa(r).
+\end{equation}
+No exchange of an infinite sum with an integral is involved: only single characters are integrated.
+
+\emph{Step 2: a Lipschitz bound.} We claim that for all real $\alpha_1,\alpha_1',\alpha_2$,
+\begin{equation}\label{eq:app45-lip}
+|\Phi(\alpha_1',\alpha_2)-\Phi(\alpha_1,\alpha_2)|\le 3J_1\,|\alpha_1'-\alpha_1| ,
+\end{equation}
+and symmetrically in the second variable with $J_2$. Fix $\alpha_2$ and put $K(t)=\psi(v_2t+\alpha_2)\psi(v_3t)$, a bounded $1$-periodic step function. The set of $t\in\mathbb T$ with $v_1t+\alpha\in[1/3,2/3)$ modulo one is the disjoint union of the arcs $[(1/3-\alpha+q)/v_1,(2/3-\alpha+q)/v_1)$, $q=0,\dots,v_1-1$. Therefore
+\[
+\Phi(\alpha,\alpha_2)=3\sum_{q=0}^{v_1-1}\int_{(1/3-\alpha+q)/v_1}^{(2/3-\alpha+q)/v_1}K(t)\,dt-\int_0^1K(t)\,dt .
+\]
+For $\alpha<\alpha'$, subtracting and substituting $t=(c-\beta+q)/v_1$ in the two families of end pieces ($c=1/3$ and $c=2/3$) gives
+\[
+\Phi(\alpha',\alpha_2)-\Phi(\alpha,\alpha_2)=3\int_\alpha^{\alpha'}\bigl(A_{1/3}(\beta)-A_{2/3}(\beta)\bigr)\,d\beta,\qquad A_c(\beta)=\frac1{v_1}\sum_{q=0}^{v_1-1}K\Bigl(\frac{c-\beta+q}{v_1}\Bigr).
+\]
+Each $A_c(\beta)$ is the average of $K$ over a coset of the grid $\frac1{v_1}\mathbb Z/\mathbb Z$. On such a coset let $\bar x$ and $\bar x'$ be the proportions of points at which $v_2t+\alpha_2$, respectively $v_3t$, lies in $[1/3,2/3)$ modulo one, and let $\bar x''$ be the proportion at which both do. Expanding $K=(3\cdot\mathbf 1-1)(3\cdot\mathbf 1-1)$, the average equals $1-3(\bar x+\bar x')+9\bar x''$ with $0\le\bar x''\le\min(\bar x,\bar x')$. Hence it lies between $1-3(\bar x+\bar x')$ and $1+3\min(\bar x,\bar x')$. As $q$ runs through the residues modulo $v_1$, the numbers $v_2q/v_1$ run $\gcd(v_1,v_2)$ times through the multiples of $1/n$ modulo one, where $n=v_1/\gcd(v_1,v_2)$. A half-open arc of length $1/3$ contains at most $\lceil n/3\rceil$ points of a coset of $\frac1n\mathbb Z/\mathbb Z$. So $\bar x\le A=\lceil n/3\rceil/n$, and in the same way $\bar x'\le B$. Both averages $A_{1/3}(\beta)$ and $A_{2/3}(\beta)$ therefore lie in the interval $[1-3(A+B),\,1+3\min(A,B)]$, and also in $[-2,4]$ since $K$ takes values in $\{-2,1,4\}$. Their difference is at most $J_1=\min(6,3(A+B+\min(A,B)))$ in absolute value, which proves \eqref{eq:app45-lip}.
+
+\emph{Step 3: conclusion.} Since $\theta(v)=\Phi(0,0)$, two applications of \eqref{eq:app45-lip} give $|\Phi(\alpha_1,\alpha_2)-\theta(v)|\le3J_1|\alpha_1|+3J_2|\alpha_2|$. Inserting this in \eqref{eq:app45-avg} and using $\int_{-1/2}^{1/2}|s|\,ds=1/4$,
+\[
+|\kappa(r)-\theta(v)|\le\frac{3\bigl(J_1|r_2|+J_2|r_1|\bigr)}{4v_3}.
+\]
+The second inequality of the lemma follows from $J_1,J_2\le6$. \qed
+
+\begin{corollary}[Pair relations]\label{cor:app45-pair}
+Let $v$ be a primitive triple of positive integers, let $x<y$ be two of its entries and $z$ the third. Put $g=\gcd(x,y)$, $x'=x/g$ and $y'=y/g$. Then
+\[
+|\theta(v)|\le\frac92\min\Bigl(\frac{x'+y'}{z},\ \frac1g\Bigr).
+\]
+In particular $|\theta(v)|\le\frac92(x'y'+1)/M$, where $M$ is the largest entry of $v$.
+\end{corollary}
+
+\begin{proof}
+The relation with coefficient $y'$ at $x$, $-x'$ at $y$ and $0$ at $z$ is primitive and has plane value $0$. Lemma~\ref{lem:plane} with pivot $z$ gives the bound $\frac92(x'+y')/z$, and with pivot $y$ it gives $\frac92y'/y=\frac92/g$. For the last assertion, if $z=M$ use $x'+y'\le x'y'+1$, and if $y=M$ use $1/g=y'/M\le x'y'/M$.
+\end{proof}
+
+\subsection{Proof of the second-derivative estimate (Lemma~\ref{lem:second})}\label{app45-second}
+
+Let $v$ be a primitive triple of positive integers and $r$ a primitive integer vector with $r\cdot v=0$. Choose $u\in\mathbb Z^3$ with $u\cdot v=1$ and put $w=r\times u\in\mathbb Z^3$. Then $v\times w=(v\cdot u)r-(v\cdot r)u=r$, that is,
+\begin{equation}\label{eq:app45-det}
+v_iw_j-v_jw_i=\pm r_k\qquad\text{for }\{i,j,k\}=\{1,2,3\}.
+\end{equation}
+For $c\in\mathbb R^3$ define the $1$-periodic function
+\[
+F_c(s)=\int_0^1\prod_{i=1}^3\psi(v_it+w_is+c_i)\,dt .
+\]
+Thus $F_0(0)=\theta(v)$. Put $V=72\sum_{k}r_k^2/(v_iv_j)$, where in each term $i,j$ are the two indices other than $k$. We show $|\theta(v)-\kappa(r)|\le V/16$, which is the assertion.
+
+\emph{Step 1: the mean of $F_c$.} Let $(t,s)$ be uniform on $[0,1)^2$. For $n\in\mathbb Z^3$ the expectation of $e(n\cdot(tv+sw))$ is $1$ if $n\cdot v=n\cdot w=0$ and $0$ otherwise. The integer vectors orthogonal to $v$ and $w$ are the integer multiples of the primitive vector $r=v\times w$. By Lemma~\ref{lem:app45-law} the law of $tv+sw$ modulo $\mathbb Z^3$ is $m_r$. Hence
+\[
+\int_0^1F_c(s)\,ds=\int\prod_{i=1}^3\psi(\vartheta_i+c_i)\,dm_r(\vartheta)=:G(c),\qquad G(0)=\kappa(r),
+\]
+the last by Lemma~\ref{lem:app45-mean}.
+
+\emph{Step 2: continuity in $c$.} For real numbers with $|a_i|,|b_i|\le2$ we have $|a_1a_2a_3-b_1b_2b_3|\le4\sum_i|a_i-b_i|$, and $\int_{\mathbb T}|\psi(x+\gamma)-\psi(x)|\,dx=6|\gamma|$ for $|\gamma|\le1/3$. Under $m_r$ each coordinate is uniform (Lemma~\ref{lem:app45-mean}), and so is $v_it$ modulo one for uniform $t$. Therefore
+\begin{equation}\label{eq:app45-cont}
+|G(c)-\kappa(r)|\le24\sum_i|c_i|,\qquad|F_c(0)-\theta(v)|\le24\sum_i|c_i|\qquad(|c_i|\le1/3).
+\end{equation}
+
+\emph{Step 3: generic shifts.} Call $c$ \emph{generic} if (a) there are no $(t,s)\in\mathbb R^2$ and $\epsilon\in\{1/3,2/3\}^3$ with $v_it+w_is+c_i\equiv\epsilon_i\pmod1$ for all three $i$, and (b) for every pair $i\ne j$ whose third index $k$ has $r_k=0$, there are no $(t,s)$ and $\epsilon_i,\epsilon_j\in\{1/3,2/3\}$ with $v_it+w_is+c_i\equiv\epsilon_i$ and $v_jt+w_js+c_j\equiv\epsilon_j\pmod 1$. Condition (a) fails only for $c$ in the countable union of planes $\epsilon-\mathbb Rv-\mathbb Rw+\mathbb Z^3$. If $r_k=0$ then by \eqref{eq:app45-det} the vectors $(v_i,v_j)$ and $(w_i,w_j)$ are parallel, so condition (b) fails only when $(c_i,c_j)$ lies in a countable union of lines. Hence the non-generic $c$ form a null set, and generic $c$ exist arbitrarily close to $0$. Fix a generic $c$.
+
+\emph{Step 4: $F_c$ is piecewise affine.} For fixed $s$, the integrand is a step function of $t\in\mathbb T$ whose discontinuities are the \emph{boundary points}
+\[
+\tau_{i,\epsilon,q}(s)=\frac{\epsilon-c_i-w_is+q}{v_i}\pmod 1,\qquad i\in\{1,2,3\},\ \epsilon\in\{\tfrac13,\tfrac23\},\ q\in\mathbb Z/v_i .
+\]
+At a boundary point $\beta$ of coordinate $i$ the $i$th factor jumps, in the direction of increasing $t$, by $j_\beta=+3$ if $\epsilon=1/3$ and by $j_\beta=-3$ if $\epsilon=2/3$. The point moves with velocity $-w_i/v_i$. Two boundary points of the same coordinate never meet. A \emph{crossing} is a pair $(t,s)\in\mathbb T^2$ at which boundary points of two different coordinates $i,j$, of types $\epsilon_i,\epsilon_j$, coincide. This means
+\[
+v_it+w_is\equiv\epsilon_i-c_i,\qquad v_jt+w_js\equiv\epsilon_j-c_j\pmod 1 .
+\]
+By \eqref{eq:app45-det} the integer matrix of this system has determinant $\pm r_k$. If $r_k\ne0$ it induces a surjective endomorphism of $\mathbb T^2$ with kernel of order $|r_k|$, so the system has exactly $|r_k|$ solutions. If $r_k=0$ it has none, by (b). By (a) no three boundary points of three different coordinates coincide. So there are finitely many crossing times $s$ in a period. Between consecutive crossing times the cyclic order of the boundary points is constant, the integrand is constant on each arc between neighbouring boundary points, with a value that does not depend on $s$, and the arc lengths are affine in $s$. Hence $F_c$ is continuous and affine between crossing times. A boundary point $\beta$ of coordinate $i$ moving with velocity $-w_i/v_i$ transfers length at this rate from the arc on its right to the arc on its left, and the values of the integrand on these arcs differ by $-j_\beta K_\beta(s)$, where $K_\beta(s)$ is the product of the two other factors at $\tau_\beta(s)$. Consequently, between crossing times,
+\begin{equation}\label{eq:app45-deriv}
+F_c'(s)=\sum_\beta j_\beta\,\frac{w_{i(\beta)}}{v_{i(\beta)}}\,K_\beta(s),
+\end{equation}
+the sum being over all boundary points, with $i(\beta)$ the coordinate of $\beta$.
+
+\emph{Step 5: the jumps of $F_c'$.} The terms of \eqref{eq:app45-deriv} are constant except at crossing times. Consider a crossing of $\beta$ (coordinate $i$) and $\gamma$ (coordinate $j$), and let $\psi_k\in\{-1,2\}$ be the value of the third factor there; it is locally constant by (a). The relative velocity is $-w_i/v_i+w_j/v_j$, of absolute value $|r_k|/(v_iv_j)$ by \eqref{eq:app45-det}, and it is nonzero. Suppose $\beta$ overtakes $\gamma$ in the direction of increasing $t$. Then the $j$th factor evaluated at $\tau_\beta$ changes from its value to the left of $\gamma$ to its value to the right, a change of $+j_\gamma$, while the $i$th factor evaluated at $\tau_\gamma$ changes by $-j_\beta$. The two affected terms of \eqref{eq:app45-deriv} therefore change in total by
+\[
+j_\beta\frac{w_i}{v_i}\,j_\gamma\psi_k-j_\gamma\frac{w_j}{v_j}\,j_\beta\psi_k=j_\beta j_\gamma\psi_k\Bigl(\frac{w_i}{v_i}-\frac{w_j}{v_j}\Bigr),
+\]
+which has absolute value at most $9\cdot2\cdot|r_k|/(v_iv_j)$. If $\gamma$ overtakes $\beta$ the signs are reversed and the bound is the same. At a given time each boundary point takes part in at most one crossing, so simultaneous crossings contribute additively. For each pair of coordinates $i,j$ there are four choices of types and $|r_k|$ crossings per period for each choice. Hence the total variation of $F_c'$ over one period is at most
+\[
+\sum_k4\,|r_k|\cdot\frac{18\,|r_k|}{v_iv_j}=V .
+\]
+
+\emph{Step 6: from the variation to the estimate.} Let $f=F_c'$. It is a $1$-periodic step function with $\int_0^1f=0$ and total variation at most $V$ over a period. On the circle the variation along each of the two arcs joining a maximum point to a minimum point is at least $\sup f-\inf f$, so $\sup f-\inf f\le V/2$. Let $\bar f$ be the midpoint of the range of $f$, so that $|f-\bar f|\le V/4$. Integration by parts gives $\int_0^1F_c=F_c(1)-\int_0^1sf(s)\,ds$, and $F_c(1)=F_c(0)$. Since $\int_0^1f=0$ and $\int_0^1(s-\tfrac12)\,ds=0$,
+\[
+F_c(0)-\int_0^1F_c(s)\,ds=\int_0^1sf(s)\,ds=\int_0^1\bigl(s-\tfrac12\bigr)\bigl(f(s)-\bar f\bigr)\,ds ,
+\]
+and the right side is at most $\tfrac V4\int_0^1|s-\tfrac12|\,ds=V/16$ in absolute value. With Step~1 this reads $|F_c(0)-G(c)|\le V/16$.
+
+\emph{Step 7: removing the shift.} Let $c\to0$ through generic values. By \eqref{eq:app45-cont}, $F_c(0)\to\theta(v)$ and $G(c)\to\kappa(r)$. Hence $|\theta(v)-\kappa(r)|\le V/16=\tfrac92\sum_kr_k^2/(v_iv_j)$, and $\sum_kr_k^2/(v_iv_j)=(v_1r_1^2+v_2r_2^2+v_3r_3^2)/(v_1v_2v_3)$. \qed
+
+\subsection{Short relations}\label{app45-short}
+
+Throughout the rest of this appendix $v=(a,b,M)$ is a primitive triple with $0<a<b<M$. For an integer vector $r$ write $\ell(r)=|r_1|+|r_2|$ and $p(r)=|r_1r_2r_3|$.
+
+\begin{lemma}[Short relation]\label{lem:app45-short}
+There is a primitive $r\in\mathbb Z^3$ with $r\cdot v=0$, $(r_1,r_2)\ne(0,0)$ and $\ell(r)\le\sqrt{2M}$. For every such $r$,
+\begin{equation}\label{eq:app45-first}
+|\theta(v)-\kappa(r)|\le\frac{9\,\ell(r)}{2M}\le\frac92\sqrt{\frac2M}.
+\end{equation}
+Moreover, for any primitive relation $r$ of $v$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item if $p(r)=1$ then $a+b=M$, so $v$ is additive;
+\item if $p(r)=2$ then $v$ is resonant;
+\item if $p(r)\ne0$ then $p(r)\ge\ell(r)-1$;
+\item if $a$, $b$ and $M$ are all odd then $p(r)$ is even.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The map $(r_1,r_2)\mapsto ar_1+br_2\bmod M$ from $\mathbb Z^2$ to $\mathbb Z/M$ is onto because $\gcd(a,b,M)=1$, so its kernel is a lattice of index $M$. The closed square $|r_1|+|r_2|\le\rho$ is compact, convex and symmetric with area $2\rho^2$. For $\rho=\sqrt{2M}$ the area is $4M$, and Minkowski's theorem gives a nonzero lattice point in it. Put $r_3=-(ar_1+br_2)/M$ and divide $(r_1,r_2,r_3)$ by its gcd. The bound \eqref{eq:app45-first} is Lemma~\ref{lem:plane} with pivot $M$. If $p(r)=1$ the relation is $\pm a\pm b\pm M=0$, and $a<b<M$ leaves only $a+b=M$. If $p(r)=2$ the absolute coefficients are $1,1,2$, so twice one entry is the sum or the difference of the other two. For (iii), $|r_1r_2|\ge|r_1|+|r_2|-1$ when both are nonzero, and $|r_3|\ge1$. For (iv), reduce $r\cdot v=0$ modulo two: $r_1+r_2+r_3$ is even, so some $r_i$ is even.
+\end{proof}
+
+We also record two elementary facts about reduced ratios. Let $x,y,z$ be the entries of the primitive triple $v$ in any order.
+\begin{enumerate}[label=\textup{(R\arabic*)}]
+\item If the pairs $\{x,y\}$ and $\{y,z\}$ have reduced ratios $x':y'$ and $y'':z''$, then $v$ is proportional to $(x'y'',y'y'',y'z'')$, so $M\le\max(x',y')\max(y'',z'')$. In particular, if one pair of $v$ has reduced product $p_0$, then each of the other two pairs has reduced product at least $M/p_0$.
+\item If $v$ has a primitive relation $r$ with $p(r)=4$, then every pair of $v$ has reduced product at least $M/5$. Indeed the absolute coefficients of $r$ are $1,1,4$ or $1,2,2$. Let $g=\gcd(x,y)$ and let $r_z$ be the coefficient at $z$. From $r_zz=-(r_xx+r_yy)$ and $\gcd(g,z)=1$ we get $g\mid r_z$. If $z=M$ then $M\le(|r_x|+|r_y|)\max(x,y)/|r_z|\le5\max(x,y)/g$. If $M\in\{x,y\}$ then $\max(x,y)/g=M/g\ge M/4$.
+\end{enumerate}
+
+\subsection{One-sided bounds with exception lists}\label{app45-lower}
+
+Table~\ref{tab:app45-lists} lists the bounds proved in this subsection. In each case the finite part is an exact computation of the following kind. The program enumerates all triples of the stated class up to the cutoff. For each triple it runs through primitive relations $r$ with $\ell(r)^2\le2M$ and accepts the triple if the bound follows from Lemma~\ref{lem:plane} for one of them, with the proportions $A$ and $B$ in the definition of $J$ rounded up to hundredths and all comparisons in integers. Every triple not accepted in this way is integrated exactly (\texttt{tripleT.cpp}: an integer sweep over the endpoints with denominator $3\operatorname{lcm}(a,b,M)$), and it is written to the exception list if and only if it violates the bound. The exception lists are therefore complete within the computed range, provided the programs are correct; they are part of the archive \texttt{run4d}. The columns of the table give the number of triples enumerated, the number of exact integrations and the number of exceptions.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}l@{\ \ }l@{\ \ }l@{\ \ }l@{\ \ }r@{\ \ }r@{\ \ }r@{}}
+\toprule
+Lemma & Class of triples & Bound & Cutoff & Triples & Integr. & Exc.\\
+\midrule
+\ref{lem:app45-neg450} & non-additive & $\theta\ge-0.45$ & $800$ & $70{,}722{,}262$ & $8{,}725$ & $9$\\
+\ref{lem:app45-oddunit} & odd units & $\theta\ge-0.4$ & $400$ & $378{,}947$ & $748$ & $0$\\
+\ref{lem:app45-low4} & non-additive, $\le1$ nonunit & $\theta\ge-0.22$ or $-0.28$ & $1600$ & $435{,}978{,}340$ & $306{,}989$ & $216$\\
+\ref{lem:app45-lo115} & non-additive units & $\theta\ge-0.115$ & $1800$, $4100$ & $294{,}487{,}052$ & $4{,}076{,}497$ & $50$\\
+\ref{lem:app45-lo160} & non-additive, one nonunit & $\theta\ge-0.160$ & $2050$ & $550{,}532{,}633$ & $891{,}162$ & $100$\\
+\ref{lem:app45-E5} & non-additive units & $\Lambda\le0.280$ or $0.340$ & $1800$ & $248{,}183{,}838$ & $58{,}598$ & $149$\\
+\ref{lem:app45-E5} & non-additive units & $\Lambda'\le0.220$ or $0.280$ & $1800$ & $248{,}183{,}838$ & $123{,}514$ & $14$\\
+\ref{lem:app45-E4odd} & odd, one nonunit & $\Lambda\le0.280$ & $1800$ & $53{,}231{,}865$ & $11{,}695$ & $62$\\
+\bottomrule
+\end{tabular}
+\caption{One-sided bounds on centred triple products. ``Nonunit'' means a multiple of three. The quantities $\Lambda=\beta\sigma-\theta$ and $\Lambda'=\beta'\sigma-\theta$ are defined before Lemma~\ref{lem:app45-E5}.}\label{tab:app45-lists}
+\end{table}
+
+In the proofs, $r$ always denotes a short relation as in Lemma~\ref{lem:app45-short}, with $\ell=\ell(r)$ and $p=p(r)$. A negative plane value $\kappa(r)=-1/p$ requires $p\equiv1\pmod3$, a positive one $\kappa(r)=1/p$ requires $p\equiv2\pmod 3$, and by \eqref{eq:app45-first}
+\begin{equation}\label{eq:app45-lowergen}
+\theta(v)\ge\kappa(r)-\frac{9\ell}{2M}.
+\end{equation}
+
+\begin{lemma}\label{lem:app45-neg450}
+Every non-additive primitive triple satisfies $\theta\ge-0.45$, except the nine triples
+\[
+(2,5,6),\ (4,7,9),\ (2,3,10),\ (1,6,10),\ (2,3,11),\ (1,3,13),\ (1,9,13),\ (1,9,16),\ (3,5,17)
+\]
+of the file \texttt{neg450log}.
+\end{lemma}
+
+\begin{proof}
+For $M\le800$ this is the computation \texttt{neg450.cpp}. Let $M\ge801$. If $\kappa(r)\ge0$ then $\theta\ge-\frac92\sqrt{2/801}>-0.225$. Otherwise $p\equiv1\pmod3$, and $p\ne1$ because $v$ is not additive. If $p=4$ then $\ell\le5$ and $\theta\ge-\frac14-\frac{22.5}{801}>-0.279$. If $p\ge7$ then $\theta\ge-\frac17-\frac92\sqrt{2/801}>-0.368$.
+\end{proof}
+
+\begin{lemma}\label{lem:app45-oddunit}
+Every primitive triple of odd units satisfies $\theta\ge-0.4$.
+\end{lemma}
+
+\begin{proof}
+For $M\le400$ this is the computation \texttt{oddunit.cpp}, which finds no exception. Let $M\ge401$. If $\kappa(r)\ge0$ then $\theta\ge-\frac92\sqrt{2/401}>-0.318$. Otherwise $p\equiv1\pmod 3$ and $p$ is even by Lemma~\ref{lem:app45-short}(iv), so $p\in\{4,10\}$ or $p\ge16$. If $p\in\{4,10\}$ then $\ell\le11$ and $\theta\ge-\frac14-\frac{49.5}{401}>-0.374$. If $p\ge16$ then $\theta\ge-\frac1{16}-\frac92\sqrt{2/401}>-0.381$.
+\end{proof}
+
+\begin{lemma}\label{lem:app45-low4}
+Let $v$ be a non-additive primitive triple with at most one entry divisible by three. If $v$ has no primitive relation with $p=4$ then $\theta(v)\ge-0.22$, and otherwise $\theta(v)\ge-0.28$, except for the $216$ triples of the file \texttt{low4data}. All exceptions have $M\le137$.
+\end{lemma}
+
+\begin{proof}
+For $M\le1600$ this is the computation \texttt{low4.cpp}, which decides the presence of a relation with $p=4$ by testing all coefficient patterns. Let $M\ge1601$. If $\kappa(r)\ge0$ then $\theta\ge-\frac92\sqrt{2/1601}>-0.160$. Otherwise $p\equiv1\pmod 3$ and $p\ne1$. If $p=4$, the weaker bound applies, $\ell\le5$ and $\theta\ge-\frac14-\frac{22.5}{1601}>-0.265$. Let $p\ge7$. If $\ell\le20$ then $\theta\ge-\frac17-\frac{90}{1601}>-0.200$. If $\ell\ge21$ then $p\ge20$ by Lemma~\ref{lem:app45-short}(iii) and $\theta\ge-\frac1{20}-\frac92\sqrt{2/1601}>-0.210$.
+\end{proof}
+
+\begin{lemma}\label{lem:app45-lo115}
+Let $v$ be a non-additive primitive triple of units. Then $\theta(v)\ge-0.115$, unless $v$ has a primitive relation with $p\in\{4,7,10\}$ or $v$ is one of the $50$ triples of the file \texttt{lo115b}. All exceptions have $M\le95$.
+\end{lemma}
+
+\begin{proof}
+The computation \texttt{low115.cpp} covers all such triples with $M\le1800$, and those with $1801\le M\le4100$ that belong to neither of the classes (I) and (II) defined below; these remaining triples all have $a\le500$, as we show. It skips a triple as soon as it meets a relation with $p\in\{4,7,10\}$.
+
+Let $M\ge1801$ and suppose $v$ has no relation with $p\in\{1,4,7,10\}$. For each of the three pairs of $v$ consider its gcd and its smaller reduced entry.
+
+\emph{Class} (I): \emph{every pair has smaller reduced entry at least $10$.} Then each number $n$ entering $J(a)$ and $J(b)$ is at least $10$, so $\lceil n/3\rceil/n\le0.4$ and $J(a),J(b)\le3.6$. Lemma~\ref{lem:plane} then gives $\theta\ge\kappa(r)-2.7\,\ell/M$ for the short relation $r$. If $\kappa(r)\ge0$ this is at least $-2.7\sqrt{2/1801}>-0.090$. Otherwise $p\ge13$. If $\ell\le14$ then $\theta\ge-\frac1{13}-\frac{37.8}{1801}>-0.098$. If $\ell\ge14$ then $p\ge\ell-1$ and $\theta\ge-\frac1{\ell-1}-\frac{2.7\ell}{M}$. The right side is concave in $\ell$ on $[14,\sqrt{2M}]$, so it is at least its value at an endpoint. At $\ell=14$ this is the previous bound, and at $\ell=\sqrt{2M}$ it is $-1/(\sqrt{2M}-1)-2.7\sqrt{2/M}>-0.107$.
+
+\emph{Class} (II): \emph{some pair has smaller reduced entry at most $9$ and gcd at least $55$.} Corollary~\ref{cor:app45-pair} gives $|\theta|\le\frac92\cdot\frac1{55}<0.082$.
+
+\emph{Remaining triples with $M\ge4101$.} Here we use \eqref{eq:app45-lowergen} with the constant $9/2$. If $\kappa(r)\ge0$ then $\theta\ge-\frac92\sqrt{2/4101}>-0.100$. Otherwise $p\ge13$. If $\ell\le14$ then $\theta\ge-\frac1{13}-\frac{63}{4101}>-0.093$. If $\ell\ge14$, the same concavity argument gives the endpoint value $-1/(\sqrt{2M}-1)-\frac92\sqrt{2/M}>-0.111$.
+
+\emph{Remaining triples with $1801\le M\le4100$.} A triple in neither class has a pair with smaller reduced entry at most $9$ and gcd at most $54$. The smaller entry of that pair is at most $9\cdot54=486$, so $a\le486$. These triples are covered by the computation.
+\end{proof}
+
+\begin{lemma}\label{lem:app45-lo160}
+Let $v$ be a non-additive primitive triple with exactly one entry divisible by three. Then $\theta(v)\ge-0.160$, unless $v$ has a primitive relation with $p\in\{4,7\}$ or $v$ is one of the $100$ triples of the file \texttt{lo160}. All exceptions have $M\le161$.
+\end{lemma}
+
+\begin{proof}
+For $M\le2050$ this is the computation \texttt{low160.cpp}. Let $M\ge2051$ and suppose $v$ has no relation with $p\in\{1,4,7\}$. If $\kappa(r)\ge0$ then $\theta\ge-\frac92\sqrt{2/2051}>-0.141$. Otherwise $p\ge10$. If $\ell\le12$ then $\theta\ge-\frac1{10}-\frac{54}{2051}>-0.127$. If $\ell\ge12$ then $p\ge\ell-1$ and $\theta\ge-\frac1{\ell-1}-\frac{9\ell}{2M}$, which is concave in $\ell$. At $\ell=12$ it is at least $-\frac1{11}-\frac{54}{2051}>-0.118$, and at $\ell=\sqrt{2M}$ it is $-1/(\sqrt{2M}-1)-\frac92\sqrt{2/M}>-0.157$.
+\end{proof}
+
+For the next two lemmas let $\sigma(v)$ be the sum of the character terms $\varepsilon$ of the three pairs of $v$ (see \S\ref{ssec:45tools}; a pair containing a multiple of three has $\varepsilon=0$), and put
+\[
+\beta=\frac{3668}{2959},\qquad\beta'=-\frac{82}{4500},\qquad\Lambda(v)=\beta\,\sigma(v)-\theta(v),\qquad\Lambda'(v)=\beta'\sigma(v)-\theta(v).
+\]
+These are the \emph{basic losses} of \S\ref{ssec:5m5}. Note that $|\varepsilon|\le1/p_0$ for a pair of reduced product $p_0$, and that $|\sigma|\le3/2$.
+
+\begin{lemma}\label{lem:app45-E5}
+Let $v$ be a non-additive primitive triple of units.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\Lambda(v)\le0.280$, or $\Lambda(v)\le0.340$ if two entries of $v$ are in the ratio $1:4$, except for the $149$ triples of the file \texttt{E5}. All exceptions have $M\le212$.
+\item $\Lambda'(v)\le0.220$, or $\Lambda'(v)\le0.280$ if $v$ has a primitive relation with $p=4$, except for the $14$ triples of the file \texttt{E5a}. All exceptions have $M\le50$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $M\le1800$ these are the computations \texttt{plan5.cpp} and \texttt{plan5a.cpp}, which apply the search described above to the lower bound for $\theta$ with the rational offset $\beta\sigma$, respectively $\beta'\sigma$. Let $M\ge1801$, and let $p_0$ be the least reduced product of a pair of $v$. Since the entries are distinct units, $p_0\notin\{1,3\}$.
+
+(a) Suppose first $p_0\le60$. By (R1) the other two pairs have $|\varepsilon|\le p_0/M$, and by Corollary~\ref{cor:app45-pair}, $|\theta|\le\frac92(p_0+1)/M$. If $p_0=2$, the pair is a doubling pair with $\varepsilon=-1/2$, and $\Lambda\le\beta(-\frac12+\frac4M)+\frac{13.5}{M}<0$. If $p_0\ge4$ then
+\[
+\Lambda\le\beta\Bigl(\frac1{p_0}+\frac{2p_0}{M}\Bigr)+\frac{9(p_0+1)}{2M}.
+\]
+The right side is convex in $p_0$. At $p_0=4$, where two entries are in the ratio $1:4$, it is less than $0.328$. At $p_0=5$ and at $p_0=60$ it is less than $0.270$ and $0.256$, so it is less than $0.280$ for $5\le p_0\le60$.
+
+Suppose now $p_0>60$, so that $\beta\sigma\le3\beta/60<0.062$. If $\kappa(r)\ge0$ then $-\theta\le\frac92\sqrt{2/1801}<0.150$ and $\Lambda<0.212$. Otherwise $p\equiv1\pmod 3$ and $p\ne1$. If $p=4$ then $\ell(r)\le5$, and by (R2) every pair has reduced product at least $M/5$, so $\beta\sigma\le15\beta/M$ and $\Lambda\le\frac14+\frac{22.5}{M}+\frac{15\beta}{M}<0.273$. If $p\ge7$ and $\ell(r)\le20$ then $\Lambda\le\frac17+\frac{90}{M}+0.062<0.255$. If $\ell(r)\ge21$ then $p\ge20$ and $\Lambda\le\frac1{20}+0.150+0.062=0.262$.
+
+(b) In all cases $|\beta'\sigma|\le\frac{82}{4500}\cdot\frac32<0.028$. If $\kappa(r)\ge0$ then $\Lambda'<0.150+0.028$. If $p=4$, the weaker bound applies, and by (R2) $\Lambda'\le\frac14+\frac{22.5}{M}+\frac{82}{4500}\cdot\frac{15}{M}<0.263$. Let $p\ge7$. If $p_0\le10$ then Corollary~\ref{cor:app45-pair} gives $-\theta\le\frac{49.5}{M}<0.028$ and $\Lambda'<0.056$. If $p_0\ge11$ then $|\beta'\sigma|\le\frac{82}{4500}\cdot\frac3{11}<0.005$, and $-\theta\le\max(\frac17+\frac{90}{M},\frac1{20}+0.150)\le0.200$ as in (a), so $\Lambda'<0.205$.
+\end{proof}
+
+\begin{lemma}\label{lem:app45-E4odd}
+Let $v$ be a primitive triple of odd integers exactly one of which is divisible by three. Then $\Lambda(v)\le0.280$, except for the $62$ triples of the file \texttt{E4odd}. All exceptions have $M\le195$.
+\end{lemma}
+
+\begin{proof}
+For $M\le1800$ this is the computation \texttt{odd4.cpp}. Let $M\ge1801$. Only the pair of units has a nonzero character term, so $\sigma=\varepsilon$ for that pair, and all reduced products are odd. Let $p_0$ be the least reduced product of a pair of $v$; then $p_0\ge3$.
+
+Suppose $p_0\le60$. If the pair attaining $p_0$ is the pair of units then $p_0\ge5$ and, by Corollary~\ref{cor:app45-pair}, $\Lambda\le\beta/p_0+\frac92(p_0+1)/M$, which is convex in $p_0$ and less than $0.263$ at $p_0=5$ and less than $0.174$ at $p_0=60$. Otherwise the pair of units has reduced product at least $M/p_0$ by (R1), and $\Lambda\le(\beta p_0+\frac92(p_0+1))/M\le(60\beta+274.5)/M<0.194$.
+
+Suppose $p_0>60$, so $\beta\sigma<0.021$. By Lemma~\ref{lem:app45-short}(iv), $p(r)$ is even, so the value $p(r)=1$ does not occur. The argument for $p_0>60$ in the proof of Lemma~\ref{lem:app45-E5}(a) applies without change and gives $\Lambda<0.273$.
+\end{proof}
+
+\subsection{Two-sided bounds}\label{app45-two}
+
+\begin{lemma}\label{lem:app45-two}
+Let $v=(a,b,M)$ be a primitive triple with at most one entry divisible by three.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $|\theta(v)|\le0.08$, unless $v$ has a primitive relation $r$ with $0<p(r)\le16$ and $3\nmid p(r)$, or $v$ is one of the $917$ triples of the file \texttt{opt80}.
+\item $|\theta(v)|\le0.05$, unless $v$ has a primitive relation $r$ with $0<p(r)\le20$ and $3\nmid p(r)$, or $v$ is one of the $9529$ triples of the file \texttt{opt50}.
+\end{enumerate}
+Both lists are sufficient sets of exceptions; we do not claim that every listed triple violates the bound in the absence of a short relation of the excluded kind. The exceptions of \textup{(a)} have $M\le749$ and those of \textup{(b)} have $M\le4841$.
+\end{lemma}
+
+\begin{proof}
+(a) We assume that $v$ has no relation of the excluded kind and distinguish three ranges.
+
+\emph{Range $ab\ge32000$.} Let $\mathcal R=\{r\in\mathbb Z^3:r\cdot v=0\}$, a lattice of rank two, with the quadratic form $q(r)=ar_1^2+br_2^2+Mr_3^2$. If $r,r'$ is a basis of $\mathcal R$ then $r\times r'=\pm v$, because the lattice of integer vectors orthogonal to a primitive vector $v$ has covolume $|v|$. In the coordinates $(\sqrt a\,r_1,\sqrt b\,r_2,\sqrt M\,r_3)$ the cross product of the basis vectors is $\pm\sqrt{abM}\,(\sqrt a,\sqrt b,\sqrt M)$, so the lattice has covolume $\sqrt{abM(a+b+M)}$ with respect to $q$. A lattice of rank two has a nonzero vector whose squared length is at most $2/\sqrt3$ times the covolume. Let $r$ be a shortest vector; it is primitive. Lemma~\ref{lem:second} and $a+b+M\le3M$ give
+\[
+|\theta(v)-\kappa(r)|\le\frac92\cdot\frac{q(r)}{abM}\le\frac{9}{\sqrt3}\sqrt{\frac{a+b+M}{abM}}\le\frac{9}{\sqrt{ab}}\le\frac9{\sqrt{32000}}<0.0504 .
+\]
+If $\kappa(r)=0$ we are done. Otherwise $p=p(r)\ge17$. If $p\ge35$ then $|\theta|\le\frac1{35}+0.0504<0.079$. Let $17\le p\le35$ and order the absolute coefficients of $r$ as $\rho_1\ge\rho_2\ge\rho_3\ge1$, with corresponding entries $v_{(1)},v_{(2)},v_{(3)}$ of $v$. The relation gives $\rho_1v_{(1)}\le M(\rho_2+\rho_3)$, hence
+\[
+q(r)\le M\bigl(\rho_1\rho_2+\rho_1\rho_3+\rho_2^2+\rho_3^2\bigr)\le M(3p+1),
+\]
+using $\rho_1\rho_2\le p$, $\rho_1\rho_3\le p$ and $\rho_2^2+\rho_3^2\le p+1$ (if $\rho_3=1$ then $\rho_2^2\le\rho_1\rho_2=p$; if $\rho_3\ge2$ then $\rho_2^2+\rho_3^2\le2\rho_2^2\le\rho_1\rho_2\rho_3=p$). So $|\theta|\le\frac1p+\frac92(3p+1)/32000$, which is convex in $p$ and less than $0.067$ at $p=17$ and at $p=35$.
+
+\emph{Range $M>10000$.} Let $r$ be a short relation (Lemma~\ref{lem:app45-short}). If $\kappa(r)=0$ then $|\theta|\le\frac92\sqrt{2/10000}<0.064$. Otherwise $p\ge17$ and $p\ge\ell-1$. If $\ell\le18$ then $|\theta|\le\frac1{17}+\frac{81}{10000}<0.067$. If $18\le\ell\le65$ then $|\theta|\le\frac1{\ell-1}+\frac{9\ell}{20000}$, which is convex in $\ell$ and at most $0.067$ at both ends. If $\ell\ge65$ then $|\theta|\le\frac1{64}+0.064<0.080$.
+
+\emph{Range $ab<32000$ and $M\le10000$.} This is the computation \texttt{stepopt.cpp} (arguments \texttt{3 10000 80 32000 16}). It visits the $715{,}801{,}922$ triples of this range with at most one entry divisible by three. For each it reduces a basis of $\mathcal R$ with respect to $q$, and also with respect to the Euclidean norm of $(r_1,r_2)$, and tests the basis vectors and their sum and difference. A triple is accepted if one of these primitive relations is of the excluded kind, or yields $|\theta|\le0.08$ by \eqref{eq:app45-first}, by Lemma~\ref{lem:second} or by Lemma~\ref{lem:plane}, all in integer arithmetic. The remaining $3{,}960{,}427$ triples are integrated exactly, and $917$ of them violate the bound.
+
+(b) The proof is the same with the following constants. For $ab\ge80000$ the error is at most $9/\sqrt{80000}<0.0319$; this suffices if $\kappa(r)=0$ or $p\ge56$, and for $22\le p\le56$ the bound $\frac1p+\frac92(3p+1)/80000$ is less than $0.050$ at $p=22$ and $p=56$. (The value $p=21$ gives $\kappa=0$.) For $M>26000$: if $\kappa(r)=0$ then $|\theta|\le\frac92\sqrt{2/26000}<0.040$; if $\ell\le23$ then $|\theta|\le\frac1{22}+\frac{103.5}{26000}<0.0495$; if $23\le\ell\le100$ the convex bound $\frac1{\ell-1}+\frac{9\ell}{52000}$ is at most $0.0495$ at both ends; and if $\ell\ge100$ then $|\theta|\le\frac1{99}+0.040<0.0496$. The range $ab<80000$, $M\le26000$ is the computation \texttt{strong.cpp} (arguments \texttt{3 26000 50 80000 20}), which visits $5{,}307{,}459{,}735$ triples and integrates $27{,}023{,}699$ of them exactly.
+\end{proof}
