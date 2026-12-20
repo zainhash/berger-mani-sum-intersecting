@@ -1,6 +1,6 @@
 # A computer-assisted proof of the Berger–Mani conjecture on sum-intersecting families
 
-**zainhash** (with AI assistance; see §8)
+**Zain Hashmi** (with AI assistance; see §8)
 
 *Draft, 20 December 2026. Not refereed and not formalised in Lean. The written argument and exact certificates were produced and audited by AI agents run by the author.*
 
