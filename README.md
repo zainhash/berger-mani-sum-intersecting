@@ -4,7 +4,7 @@
 
 **Status (20 Dec 2026): claimed proof, awaiting independent verification.**
 - **Complete:** every degree has either a written proof or a certificate that passes in exact arithmetic. Degrees 1–3 and ≥ 14 are proved in full in the paper, by hand.
-- **Checked so far by program and by automated (AI) audit**, not yet by an independent mathematician and not refereed. The proof was obtained with extensive use of AI agents directed by the author; the paper's Section 11 says exactly what was checked and how.
+- **Checked so far by program and by automated (AI) audit**; it awaits independent verification and has not been refereed. The proof was obtained with extensive use of AI agents directed by the author; the paper's Section 11 says exactly what was checked and how.
 - **Independent evidence:** L(T) ≥ 0 was verified directly for every T ⊆ {1,…,30} (`checks/exhaustive30.cpp`, exact arithmetic, written from the multiplier table alone) and by branch and bound for every T ⊆ {1,…,50}.
 - Scrutiny is welcome: please open an issue.
 
